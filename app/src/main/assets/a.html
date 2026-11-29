@@ -562,6 +562,105 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
 @keyframes shFly{0%{transform:translate(0,0);opacity:0;}20%{opacity:.9;}50%{transform:translate(var(--fx),var(--fy));opacity:.4;}80%{opacity:.9;}100%{transform:translate(calc(var(--fx) * -.5),calc(var(--fy) * 1.6));opacity:0;}}
 @keyframes shSweep{from{background-position:0 100%;}to{background-position:0 -140%;}}
 @keyframes shEdge{from{background-position:-100% 0;}to{background-position:200% 0;}}
+/* Weekly build Nov 29: monetization meter, agent crew tile, Tell the crew */
+.ldmoney .mwrap{display:flex;align-items:center;gap:14px;margin-top:6px;}
+.ldmoney .ring{position:relative;flex:none;width:92px;height:92px;}
+.ldmoney .ring svg{width:100%;height:100%;overflow:visible;}
+.ldmoney .ring .tr{fill:none;stroke:rgba(255,255,255,.09);stroke-width:9;}
+.ldmoney .ring .arc{fill:none;stroke:url(#ldMoneyGrad);stroke-width:9;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:calc(100 - var(--to));transform:rotate(-90deg);transform-origin:50% 50%;transform-box:view-box;filter:drop-shadow(0 0 5px var(--p));animation:ldMArc calc(1.6s * var(--ldk)) .25s cubic-bezier(.2,.8,.2,1) both;}
+.ldmoney .ring .orb{transform-origin:50% 50%;transform-box:view-box;transform:rotate(calc(var(--to) * 3.6deg));animation:ldMTip calc(1.6s * var(--ldk)) .25s cubic-bezier(.2,.8,.2,1) both;}
+.ldmoney .ring .orb circle{fill:#e3efe7;transform-origin:center;transform-box:fill-box;filter:drop-shadow(0 0 4px var(--p)) drop-shadow(0 0 8px var(--p));animation:ldMBeat calc(1.8s * var(--ldk)) ease-in-out infinite alternate;}
+.ldmoney .ring .sheen{fill:none;stroke:rgba(255,255,255,.55);stroke-width:9;stroke-linecap:round;stroke-dasharray:4 96;transform:rotate(-90deg);transform-origin:50% 50%;transform-box:view-box;opacity:.0;animation:ldMSheen calc(4.5s * var(--ldk)) 2s ease-in-out infinite;}
+.ldmoney .ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1;}
+.ldmoney .ring .mid b{font:800 22px/1 "Sora",-apple-system,sans-serif;color:#e3efe7;letter-spacing:-.5px;font-variant-numeric:tabular-nums;text-shadow:0 0 14px color-mix(in srgb,var(--p) 50%,transparent);}
+.ldmoney .ring .mid small{display:block;margin-top:3px;font:600 8px "JetBrains Mono",monospace;letter-spacing:1px;color:rgba(227,239,231,.55);text-transform:uppercase;}
+.ldmoney .rows{flex:1;min-width:0;display:grid;gap:7px;}
+.ldmoney .row .tx{display:flex;justify-content:space-between;gap:6px;font:600 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.6);margin-bottom:3px;}
+.ldmoney .row .tx b{color:#e3efe7;font-weight:700;white-space:nowrap;}
+.ldmoney .row.best .tx span::after{content:" ★";color:#fbbf24;}
+.ldmoney .row.dim{opacity:.55;}
+.ldmoney .or{font:600 8px "JetBrains Mono",monospace;letter-spacing:1px;color:rgba(227,239,231,.4);text-align:center;margin:-3px 0 -4px;}
+.ldmoney .hint{margin-top:8px;font:600 11px "IBM Plex Sans",-apple-system,sans-serif;color:rgba(227,239,231,.7);}
+.ldmoney .old{font:600 9px "JetBrains Mono",monospace;padding:3px 7px;border-radius:99px;background:rgba(251,191,36,.18);color:#fbbf24;}
+.ldmoney.done{border-color:rgba(251,191,36,.6);animation:dIn .7s cubic-bezier(.2,.8,.2,1) both,ldMGold calc(2s * var(--ldk)) ease-in-out infinite alternate;}
+.ldmoney.done .ring .arc{stroke:#fbbf24;filter:drop-shadow(0 0 7px #fbbf24);}
+@keyframes ldMArc{from{stroke-dashoffset:calc(100 - var(--from));}}
+@keyframes ldMTip{from{transform:rotate(calc(var(--from) * 3.6deg));}}
+@keyframes ldMBeat{from{transform:scale(.8);}to{transform:scale(1.3);}}
+@keyframes ldMSheen{0%{stroke-dashoffset:100;opacity:0;}15%{opacity:.7;}70%{opacity:.5;}100%{stroke-dashoffset:calc(104 - var(--to));opacity:0;}}
+@keyframes ldMGold{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 0 transparent;}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 30px -6px #fbbf24;}}
+.ldcrew .cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px 4px;margin-top:9px;}
+.ldcrew .ag{display:grid;justify-items:center;gap:4px;min-width:0;}
+.ldcrew .ag i{position:relative;width:12px;height:12px;border-radius:50%;background:#4ade80;opacity:.42;box-shadow:0 0 6px -1px #4ade80;animation:ldCBreath calc(4s * var(--ldk)) ease-in-out infinite;animation-delay:calc(var(--j,0) * -0.37s);}
+.ldcrew .ag em{max-width:100%;font:600 8px/1 "JetBrains Mono",monospace;font-style:normal;color:rgba(227,239,231,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ldcrew .ag.work i{opacity:1;background:var(--p);box-shadow:0 0 10px 1px var(--p);animation:ldCWork calc(1.1s * var(--ldk)) ease-in-out infinite alternate;}
+.ldcrew .ag.work i::before,.ldcrew .ag.work i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--p);animation:ldJvRing calc(1.8s * var(--ldk)) ease-out infinite;}
+.ldcrew .ag.work i::after{animation-delay:calc(.9s * var(--ldk));}
+.ldcrew .ag.work em{color:#e3efe7;}
+.ldcrew .ag.wait i{opacity:1;background:#fbbf24;box-shadow:0 0 8px #fbbf24;animation:ldCBlink calc(1.4s * var(--ldk)) steps(2,jump-none) infinite;}
+.ldcrew .ag.wait em{color:#fbbf24;}
+.ldcrew .ag.off i{opacity:1;background:rgba(255,255,255,.18);box-shadow:none;animation:none;}
+.ldcrew .ag.off em{color:rgba(227,239,231,.3);text-decoration:line-through;}
+.ldcrew .ag.go i{animation:ldCGo .9s cubic-bezier(.2,.9,.25,1.4);}
+.ldcrew .cnt{font:700 9px "JetBrains Mono",monospace;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--p) 22%,transparent);color:#e3efe7;border:1px solid color-mix(in srgb,var(--p) 50%,transparent);}
+.ldcrew .cft{margin-top:9px;font:600 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ldcrew .cft b{color:#e3efe7;}
+@keyframes ldCBreath{0%,100%{opacity:.3;transform:scale(.9);}50%{opacity:.62;transform:scale(1);}}
+@keyframes ldCWork{from{transform:scale(.9);filter:brightness(1);}to{transform:scale(1.15);filter:brightness(1.35);}}
+@keyframes ldCBlink{0%{opacity:1;}100%{opacity:.25;}}
+@keyframes ldCGo{0%{transform:scale(2.2);}100%{transform:scale(1);}}
+.ldorder .obar{display:flex;align-items:center;gap:12px;margin-top:8px;}
+.ldorder .omic{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--p) 70%,#fff 10%),color-mix(in srgb,var(--p) 35%,#06140c));box-shadow:0 0 18px -4px var(--p);animation:ldPulse calc(2.4s * var(--ldk)) infinite;}
+.ldorder .owave{flex:1;display:flex;align-items:center;gap:3px;height:28px;}
+.ldorder .owave i{flex:1;height:30%;border-radius:3px;background:linear-gradient(180deg,var(--p),color-mix(in srgb,var(--p) 30%,transparent));animation:ldOWave calc(1.2s * var(--ldk)) ease-in-out infinite alternate;animation-delay:calc(var(--j,0) * -0.13s);}
+.ldorder .olast{margin-top:8px;font:600 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ldorder .olast b{color:#e3efe7;font-weight:600;}
+@keyframes ldOWave{0%{height:18%;}100%{height:100%;}}
+#dash.m-off .ldmoney .ring .arc{stroke-dashoffset:calc(100 - var(--to));}
+#dash.m-off .ldmoney .ring .orb{transform:rotate(calc(var(--to) * 3.6deg));}
+#dash.m-off .ldmoney .ring .sheen{display:none;}
+#dash.m-calm .ldmoney .ring .sheen{display:none;}
+#dash.m-calm .ldorder .owave i{animation-duration:calc(3s * var(--ldk));}
+@media (prefers-reduced-motion:reduce){.ldmoney *,.ldcrew *,.ldorder *{animation:none!important;}}
+/* Tell the crew sheet (app only) */
+#crewSheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,6,10,0);pointer-events:none;transition:background .3s;}
+#crewSheet.open{background:rgba(2,6,10,.55);pointer-events:auto;}
+#crewSheet .pan{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 18px);border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(14,28,21,.97),rgba(8,15,12,.98));border:1px solid color-mix(in srgb,var(--p) 40%,transparent);border-bottom:0;box-shadow:0 -20px 60px -20px var(--p);transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.25,1.1);color:#e3efe7;font-family:"IBM Plex Sans",-apple-system,sans-serif;}
+#crewSheet.open .pan{transform:none;}
+#crewSheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+#crewSheet .hd b{font:800 17px "Sora",-apple-system,sans-serif;}
+#crewSheet .x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e3efe7;font-size:15px;}
+#crewSheet .sub{margin-top:4px;font-size:12px;color:rgba(227,239,231,.6);}
+#crewSheet .lbl{margin:12px 0 6px;font:600 9px "JetBrains Mono",monospace;letter-spacing:1.2px;text-transform:uppercase;color:rgba(227,239,231,.5);}
+#crewSheet .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+#crewSheet .chips::-webkit-scrollbar{display:none;}
+#crewSheet .chip{flex:none;padding:7px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:rgba(227,239,231,.8);font:600 12px "IBM Plex Sans",-apple-system,sans-serif;transition:background .2s,border-color .2s,transform .2s;}
+#crewSheet .chip.act{background:color-mix(in srgb,var(--p) 30%,transparent);border-color:var(--p);color:#fff;transform:scale(1.04);}
+#crewSheet textarea{width:100%;min-height:92px;resize:vertical;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);color:#e3efe7;font:500 15px/1.4 "IBM Plex Sans",-apple-system,sans-serif;box-sizing:border-box;outline:none;transition:border-color .2s,box-shadow .2s;}
+#crewSheet textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 25%,transparent);}
+#crewSheet .acts{display:flex;gap:10px;margin-top:12px;align-items:center;}
+#crewSheet .mic{position:relative;flex:none;width:56px;height:56px;border-radius:50%;border:0;font-size:22px;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--p) 75%,#fff 10%),color-mix(in srgb,var(--p) 35%,#06140c));box-shadow:0 0 18px -4px var(--p);}
+#crewSheet .mic::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--p);opacity:0;transform:scale(calc(1 + var(--lv,0) * .35));transition:transform .12s;}
+#crewSheet .mic.on{background:radial-gradient(circle at 35% 30%,#fca5a5,#dc2626);box-shadow:0 0 24px -2px #f87171;}
+#crewSheet .mic.on::before{opacity:.8;border-color:#f87171;animation:ldJvRing 1.4s ease-out infinite;}
+#crewSheet .send{flex:1;height:56px;border-radius:18px;border:0;font:800 15px "Sora",-apple-system,sans-serif;color:#06140c;background:linear-gradient(90deg,var(--da,#2dd4bf),var(--p));box-shadow:0 10px 30px -12px var(--p);}
+#crewSheet .send:disabled{opacity:.4;}
+#crewSheet .live{min-height:16px;margin-top:8px;font:600 11px "JetBrains Mono",monospace;color:#f87171;}
+#crewSheet .how{margin-top:10px;font-size:11.5px;line-height:1.45;color:rgba(227,239,231,.55);}
+#crewSheet .rec{display:grid;gap:6px;}
+#crewSheet .rec button{display:flex;gap:8px;align-items:center;text-align:left;width:100%;padding:9px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(227,239,231,.85);font:500 12px "IBM Plex Sans",-apple-system,sans-serif;}
+#crewSheet .rec button span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#crewSheet .rec button em{flex:none;font:600 9px "JetBrains Mono",monospace;font-style:normal;color:rgba(227,239,231,.45);}
+#crewSheet .fly{position:fixed;z-index:62;pointer-events:none;font-size:22px;animation:ldOFly .9s cubic-bezier(.3,.7,.3,1) forwards;}
+@keyframes ldOFly{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1;}100%{transform:translate(var(--fx),-60vh) scale(.5) rotate(25deg);opacity:0;}}
+.ldcrewset{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.ldcrewset button{padding:8px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(227,239,231,.85);font:600 11px "IBM Plex Sans",-apple-system,sans-serif;display:grid;gap:2px;}
+.ldcrewset button em{font:600 9px "JetBrains Mono",monospace;font-style:normal;color:#4ade80;}
+.ldcrewset button.wait em{color:#fbbf24;}
+.ldcrewset button.off{opacity:.6;}
+.ldcrewset button.off em{color:rgba(227,239,231,.5);}
+.ldyprow{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:rgba(227,239,231,.8);}
+.ldyprow small{display:block;font-size:10.5px;color:rgba(227,239,231,.45);}
 </style>
 </head>
 <body>
@@ -985,6 +1084,9 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
       <button class="opt-btn" data-dash-card="cap">Syllabus cap</button>
       <button class="opt-btn" data-dash-card="shift">📅 Shift strip</button>
       <button class="opt-btn" data-dash-card="jarvis">🤖 OpenJarvis pulse</button>
+      <button class="opt-btn" data-dash-card="money">💰 Monetization meter</button>
+      <button class="opt-btn" data-dash-card="crew">🤘 Agent crew</button>
+      <button class="opt-btn" data-dash-card="order">📣 Tell the crew</button>
     </div>
     <div class="sec-label">Card order</div>
     <div class="note">Drag a card by its handle, or use the arrows. The switch turns a card on or off. Your order shows on the wallpaper and in the app, and if the screen can't fit everything, cards at the bottom of your list are left out first.</div>
@@ -1026,6 +1128,19 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
       <button class="opt-btn" data-ld-jvk="issue">Issues only</button>
     </div>
     <div class="note" id="ldJvNote">The newest PR or issue from the repo on GitHub, checked every 15 minutes. When something new lands, the card pulses until you tap it in the app.</div>
+    <div class="sec-label" id="ldMoneySec">💰 Monetization meter</div>
+    <div class="note">Your NuMetal channel's numbers from YouTube Studio (Earn tab). The YouTube Partner Program needs 1,000 subscribers plus either 4,000 public watch hours in the last 12 months or 10 million Shorts views in the last 90 days.</div>
+    <label class="ldyprow"><span>Subscribers<small>goal 1,000</small></span><input class="inp" id="ldYpSubs" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+    <label class="ldyprow"><span>Watch hours<small>last 12 months, goal 4,000</small></span><input class="inp" id="ldYpHours" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+    <label class="ldyprow"><span>Shorts views<small>last 90 days, goal 10M (2.5M works)</small></span><input class="inp" id="ldYpShorts" inputmode="text" placeholder="0" autocomplete="off"></label>
+    <div class="note" id="ldYpNote">Nova can't read YouTube Studio on its own, so type the numbers here. The ring fills toward the closer path and celebrates at 25, 50, 75 and 100%.</div>
+    <div class="sec-label">🤘 Agent crew</div>
+    <div class="note">Each light follows the same schedule NuMetal Agent HQ uses, so it glows and pulses while that agent is due to be running. Tap an agent below to mark it live, waiting on you, or paused.</div>
+    <div class="ldcrewset" id="ldCrewSet"></div>
+    <div class="note">Tapping the card in the app opens Agent HQ on the Team &amp; crew tab.</div>
+    <div class="sec-label">📣 Tell the crew</div>
+    <div class="note">Tap the card, or say "Hey Nova, tell the crew to…". Type or speak the order, then Send copies it and opens Agent HQ: paste it into Send to agents and tap Send there. The mic only listens while you tap it.</div>
+    <button class="opt-btn" id="ldCrewOpenBtn" style="width:100%">📣 Open Tell the crew</button>
     <div class="sec-label">Pinned links</div>
     <div class="grid-2" id="ldPinGrid"></div>
     <div class="sec-label">Goals &amp; checklists</div>
@@ -5131,11 +5246,12 @@ function stopListen() {
 
 // Called from Android: type = partial | final | level | error
 window.onVoice = function (type, text) {
-  if (type === 'level') { targetLevel = Math.max(targetLevel, Math.min(1, Math.max(0, (parseFloat(text) + 2) / 12))); return; }
+  if (type === 'level') { targetLevel = Math.max(targetLevel, Math.min(1, Math.max(0, (parseFloat(text) + 2) / 12))); if (listenMode === 'crew' && $('csMic')) $('csMic').style.setProperty('--lv', targetLevel.toFixed(2)); return; }
   if (!listening) return;
   const m = listenMode;
   if (type === 'partial') {
     if (text) heard(text);
+    if (m === 'crew') { ldCrewHeard(text, false); return; }
     if (m === 'direct' && text) showCaption('', text + '…');
     // Light up as soon as the wake word is heard, before the sentence ends
     if (m === 'wake' && text && findWake(text) && live !== 'listening') {
@@ -5146,13 +5262,16 @@ window.onVoice = function (type, text) {
   if (type === 'final') {
     listening = false;
     heard(text);
+    if (m === 'crew') { ldCrewHeard(text, true); return; }
     if (m === 'wake') handleWake(text); else handleUtterance(text);
     return;
   }
   if (type === 'error') {
     listening = false;
+    if (m === 'crew') ldCrewMicUI(false, text);
     if (text === 'permission') { cfg.voice.handsFree = false; cfg.voice.bgListen = false; saveCfg(); setLive(null); showCaption('', 'Nova needs microphone permission to listen.'); return; }
     if (text === 'unavailable') { setLive(null); showCaption('', 'Speech recognition isn\'t available on this phone. Install or update the Google app.'); return; }
+    if (m === 'crew') return;
     if (m === 'direct') { setLive(null); showCaption('', text === 'no-match' ? 'I didn\'t catch that.' : 'Voice error: ' + text); }
     else if (live === 'listening') setLive(null);
     // Busy or network trouble: wait longer before trying again
@@ -5212,6 +5331,13 @@ function handleWake(text) {
 function handleUtterance(text) {
   text = (text || '').trim();
   if (!text) { setLive(null); resumeHandsFree(500); return; }
+  // "Tell the crew to …" opens the order sheet with the words filled in (Tell the crew card on, app only)
+  const cm = /^(?:hey nova,?\s+)?(?:tell|ask|order)\s+(?:the\s+|my\s+)?crew(?:\s+to)?[,:]?\s*(.*)$/i.exec(text);
+  if (cm && !isWall && !isAgent && dash.cards.order) {
+    showCaption(text, ''); setLive(null);
+    ldCrewOpen(cm[1] ? cm[1].charAt(0).toUpperCase() + cm[1].slice(1) : '', !cm[1]);
+    return;
+  }
   const c = matchCommand(text);
   if (c) {
     showCaption(text, '');
@@ -5470,8 +5596,8 @@ window.onUpdate = function (type, text) {
 // favorites and looks don't carry your list and miles around.
 const DASH_KEY = 'novaDash', DASH_PX_KEY = 'novaDashPx2';
 // Card order: the default is the order the cards were built in; dash.order holds Colin's own order from DASH
-const LD_ORDER_DEFAULT = ['prompt', 'greet', 'sky', 'shift', 'wx', 'goals', 'jarvis', 'wrx', 'clock', 'week', 'prices', 'todo', 'watch', 'pc', 'yt', 'areas', 'cap', 'pins', 'vinyl', 'oil', 'goal'];
-const LD_CARD_NAMES = { prompt: 'Typing prompt', greet: 'Welcome card', sky: 'Living sky clock', wx: 'Weather', goals: 'Goals bar', wrx: 'WRX build & fixes', clock: 'Clock card', week: 'Week calendar', prices: 'Crypto prices', todo: "Today's list", watch: 'Crypto watch list', pc: 'Gaming PC setup', yt: 'YouTube pipeline', areas: 'Progress by area', cap: 'Syllabus cap', pins: 'Pinned links', vinyl: 'Obsidian Dominion vinyl', oil: 'WRX oil change', goal: 'Goal / note', shift: 'Shift strip', jarvis: 'OpenJarvis pulse' };
+const LD_ORDER_DEFAULT = ['prompt', 'greet', 'sky', 'shift', 'wx', 'goals', 'jarvis', 'money', 'crew', 'order', 'wrx', 'clock', 'week', 'prices', 'todo', 'watch', 'pc', 'yt', 'areas', 'cap', 'pins', 'vinyl', 'oil', 'goal'];
+const LD_CARD_NAMES = { prompt: 'Typing prompt', greet: 'Welcome card', sky: 'Living sky clock', wx: 'Weather', goals: 'Goals bar', wrx: 'WRX build & fixes', clock: 'Clock card', week: 'Week calendar', prices: 'Crypto prices', todo: "Today's list", watch: 'Crypto watch list', pc: 'Gaming PC setup', yt: 'YouTube pipeline', areas: 'Progress by area', cap: 'Syllabus cap', pins: 'Pinned links', vinyl: 'Obsidian Dominion vinyl', oil: 'WRX oil change', goal: 'Goal / note', shift: 'Shift strip', jarvis: 'OpenJarvis pulse', money: 'Monetization meter', crew: 'Agent crew', order: 'Tell the crew' };
 function ldOrderList() { const o = (dash.order || []).filter(k => LD_ORDER_DEFAULT.indexOf(k) >= 0); return o.concat(LD_ORDER_DEFAULT.filter(k => o.indexOf(k) < 0)); }
 // Put the built cards in Colin's order; half-width cards that lose their partner go full width
 function ldSortCards(cards) {
@@ -5485,10 +5611,11 @@ function ldSortCards(cards) {
   close();
   return cards;
 }
-const LD_LIVING = { shift: 1, jarvis: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 };
+const LD_LIVING = { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 };
 const DASH_DEFAULTS = { motion: 'full', speed: 1, wxCity: 'New Orleans', wxLat: 29.955, wxLon: -90.075, pins: ['a-homebase', 'a-fbo', 'a-career', 'a-tune'], checks: { 'g-tune': 1, 'g-cmc1': 1 }, win: null, ldv: 0, on: false, pos: 'mid', dense: false, gclock: true, lockAnim: true, lockCards: false, lockClock: false, lockDim: 0.3, op: 0.45, blur: 14, rad: 22, coins: 'xrp, hbar', goal: '', todos: [], oil: { now: '', last: '', every: 5000 },
   shiftTheme: true, words: { work: 'Work', off: 'OFF', wknd: 'Weekend' }, jvRepo: 'open-jarvis/OpenJarvis', jvKind: 'all',
-  cards: { shift: 1, jarvis: 1, greet: 1, clock: 0, week: 1, prices: 1, todo: 1, oil: 1, goal: 1, prompt: 1, sky: 1, wx: 1, goals: 1, wrx: 1, areas: 0, watch: 0, pc: 0, yt: 0, pins: 0, vinyl: 1, cap: 0 } };
+  ypp: { subs: '', hours: '', shorts: '', t: 0, ms: 0 }, crewSt: { social: 'wait', zapier: 'off' }, crewOrders: [],
+  cards: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, greet: 1, clock: 0, week: 1, prices: 1, todo: 1, oil: 1, goal: 1, prompt: 1, sky: 1, wx: 1, goals: 1, wrx: 1, areas: 0, watch: 0, pc: 0, yt: 0, pins: 0, vinyl: 1, cap: 0 } };
 const COIN_IDS = { xrp: 'ripple', hbar: 'hedera-hashgraph', btc: 'bitcoin', eth: 'ethereum', sol: 'solana', doge: 'dogecoin', ada: 'cardano', xlm: 'stellar', link: 'chainlink', ltc: 'litecoin', dot: 'polkadot', avax: 'avalanche-2', shib: 'shiba-inu', bnb: 'binancecoin', sui: 'sui' };
 const CC_URL = 'https://claude.ai/artifact/8P38KRZjgFbQUCc8vNc6ND';
 const DASH_APPS = ['🌌', '🫧', '🧭', '📺', '🏎️', '🐾'];
@@ -5513,6 +5640,14 @@ function loadDash() {
       ins('shift', 'sky', 1); ins('jarvis', 'goals', 3);
     }
     d.ldv = 2;
+  }
+  d.ypp = Object.assign({}, DASH_DEFAULTS.ypp, d.ypp || {});
+  d.crewSt = Object.assign({}, DASH_DEFAULTS.crewSt, d.crewSt || {});
+  if (!Array.isArray(d.crewOrders)) d.crewOrders = [];
+  // Weekly build Nov 29: with his own card order, the three new cards go right under OpenJarvis pulse once
+  if ((d.ldv || 0) < 3) {
+    if (d.order.length) [['money', 'jarvis'], ['crew', 'money'], ['order', 'crew']].forEach(([k, after]) => { if (d.order.indexOf(k) >= 0) return; const i = d.order.indexOf(after); d.order.splice(i >= 0 ? i + 1 : d.order.length, 0, k); });
+    d.ldv = 3;
   }
   return d;
 }
@@ -5544,10 +5679,10 @@ function dashClockHTML() {
 function dashGlassClock() { try { return !!(dash && dash.on && dash.gclock && !isAgent); } catch (e) { return false; } }
 // Keep the cards clear of Nova's clock: move them below (or above) it, and shrink them to fit if needed
 // Cards hidden first when the screen can't fit them all (last in the list goes first)
-const LD_HIDE_ORDER = ['sky', 'shift', 'wx', 'goals', 'jarvis', 'wrx', 'prices', 'prompt', 'vinyl', 'greet', 'clock', 'week', 'todo', 'oil', 'goal', 'yt', 'pc', 'watch', 'areas', 'cap', 'pins'];
+const LD_HIDE_ORDER = ['sky', 'shift', 'wx', 'goals', 'jarvis', 'money', 'crew', 'wrx', 'prices', 'prompt', 'order', 'vinyl', 'greet', 'clock', 'week', 'todo', 'oil', 'goal', 'yt', 'pc', 'watch', 'areas', 'cap', 'pins'];
 const LD_MIN_SCALE = 0.9;
 function ldCardKey(h) {
-  const M = [['class="dcard ldc ldshift', 'shift'], ['class="dcard ldc ldjv', 'jarvis'], ['class="ldterm"', 'prompt'], ['class="dgreet"', 'greet'], ['ldsky', 'sky'], ['ldwx', 'wx'], ['>Goals</span>', 'goals'], ['WRX build', 'wrx'], ['id="dashClock"', 'clock'],
+  const M = [['class="dcard ldc ldmoney', 'money'], ['class="dcard ldc ldcrew', 'crew'], ['class="dcard ldc ldorder', 'order'], ['class="dcard ldc ldshift', 'shift'], ['class="dcard ldc ldjv', 'jarvis'], ['class="ldterm"', 'prompt'], ['class="dgreet"', 'greet'], ['ldsky', 'sky'], ['ldwx', 'wx'], ['>Goals</span>', 'goals'], ['WRX build', 'wrx'], ['id="dashClock"', 'clock'],
     ['class="dweek"', 'week'], [' price</span>', 'prices'], ['class="dtodo"', 'todo'], ['📈', 'watch'], ['🖥️', 'pc'], ['🎵', 'yt'], ['Progress by area', 'areas'], ['ldcap', 'cap'],
     ['ldpins', 'pins'], ['ldvin', 'vinyl'], ['WRX oil change', 'oil'], ['>Goal</span>', 'goal']];
   const m = M.find(x => h.indexOf(x[0]) >= 0); return m ? m[1] : '';
@@ -5676,9 +5811,9 @@ const LD_PINS = [['a-homebase', '🏠', 'Home Base', 'KbGyM5nYNdaZMzVqiWCrAb'], 
   ['a-tasks', '🗂️', 'Tasks', 'S987Ky37y366xL8QZDc4jF'], ['a-offgrid', '🌾', 'Off-grid', 'X4ukcvaBwPfB383AMzq7Hy'], ['a-blackout', '🔦', 'Blackout kit', '8x7zhTpt8FaFxmc9wfZfoo'], ['a-greymane', '🐺', 'Greymane', 'N12e5AAsF6YKfda3FCK6zw']];
 const LD_SYLLABUS = LD_ART + 'BG8atNYaNc5sLPdqYqvNpJ';
 const LD_PRESETS = {
-  living: { shift: 1, jarvis: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 },
-  classic: { shift: 1, jarvis: 0, prompt: 0, greet: 1, sky: 0, clock: 0, week: 1, wx: 0, goals: 0, wrx: 0, prices: 1, todo: 1, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 0, cap: 0, oil: 1, goal: 1 },
-  all: { shift: 1, jarvis: 1, prompt: 1, greet: 1, sky: 1, clock: 0, week: 1, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 1, watch: 1, pc: 1, yt: 1, areas: 1, pins: 1, vinyl: 1, cap: 1, oil: 1, goal: 1 }
+  living: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 },
+  classic: { shift: 1, jarvis: 0, money: 1, crew: 0, order: 0, prompt: 0, greet: 1, sky: 0, clock: 0, week: 1, wx: 0, goals: 0, wrx: 0, prices: 1, todo: 1, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 0, cap: 0, oil: 1, goal: 1 },
+  all: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, prompt: 1, greet: 1, sky: 1, clock: 0, week: 1, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 1, watch: 1, pc: 1, yt: 1, areas: 1, pins: 1, vinyl: 1, cap: 1, oil: 1, goal: 1 }
 };
 let ldStill = false, ldJust = '', ldPrevW = {}, ldSeenWin = (dash.win && dash.win.t) || 0, ldLastMin = -1;
 function ldOpen(u) { if (hasNative('openUrl')) Android.openUrl(u); else window.open(u, '_blank'); }
@@ -5765,6 +5900,9 @@ function ldCardsTop(out, C) {
       (nx ? '<div class="ldnext"><em>Next up</em><span>' + dashEsc(nx[1]) + '</span></div>' : '<div class="ldnext"><em>Done</em><span>Every goal checked off. Legend.</span></div>') + '</div>');
   }
   if (C.jarvis) ldJarvisCard(out);
+  if (C.money) ldMoneyCard(out);
+  if (C.crew) ldCrewCard(out);
+  if (C.order) ldOrderCard(out);
   if (C.wrx) {
     const fix = ldGroup('fix'), stages = ['build1', 'build2', 'build3'].map(ldGroup), cur = stages.find(g => ldDone(g) < g.items.length);
     const fixLeft = fix.items.filter(x => !dash.checks[x[0]] || x[0] === ldJust);
@@ -5984,6 +6122,230 @@ function ldCardSwitched(k) {
   if (k === 'shift') { if (hasNative('calendarStatus') && ldCalStatus() !== 'granted') ldCalConnect(); else refreshShifts(true); }
   if (k === 'jarvis') refreshJarvis(true);
 }
+// ===== Weekly build Nov 29: monetization meter, agent crew tile, Tell the crew =====
+const LD_HQ = LD_ART + 'YY82SvHH6UMqu7Kiv7UXrk';
+// YouTube Partner Program: 1,000 subscribers plus 4,000 public watch hours (12 months) or 10M Shorts views (90 days)
+const LD_YPP = { subs: 1000, hours: 4000, shorts: 10000000 };
+function ldNum(v) {
+  const s = String(v == null ? '' : v).trim().toLowerCase().replace(/[,\s]/g, '');
+  const m = /^(\d*\.?\d+)([km]?)$/.exec(s); if (!m) return NaN;
+  return parseFloat(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : 1);
+}
+function ldShort(n) {
+  if (!isFinite(n)) return '–';
+  return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1000 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(Math.round(n));
+}
+function ldYpp() {
+  const y = dash.ypp || {}, s = ldNum(y.subs), h = ldNum(y.hours), v = ldNum(y.shorts);
+  const pc = (a, g) => isFinite(a) ? Math.max(0, Math.min(100, a / g * 100)) : 0;
+  const ps = pc(s, LD_YPP.subs), ph = pc(h, LD_YPP.hours), pv = pc(v, LD_YPP.shorts), path = Math.max(ph, pv);
+  // Both halves count: subscribers and the closer of the two view paths
+  const pct = ps >= 100 && path >= 100 ? 100 : Math.min(99, Math.floor((ps + path) / 2));
+  return { has: [s, h, v].some(isFinite), s, h, v, ps, ph, pv, best: ph >= pv ? 'h' : 'v', pct };
+}
+let ldMoneyPrev = null;
+function ldMoneyCard(out) {
+  const Y = ldYpp(), from = ldMoneyPrev == null ? 0 : ldMoneyPrev; ldMoneyPrev = Y.pct;
+  const done = Y.pct >= 100, age = dash.ypp.t ? Math.floor((Date.now() - dash.ypp.t) / 864e5) : 0;
+  const row = (k, lbl, v, goal, p, cls) => '<div class="row ' + cls + '"><div class="tx"><span>' + lbl + '</span><b>' + ldShort(v) + ' / ' + ldShort(goal) + '</b></div>' + ldBar('yp' + k, Math.round(p), 'sm') + '</div>';
+  const pathOn = Y.ph > 0 || Y.pv > 0;
+  out.push('<div class="dcard ldc ldmoney' + (done ? ' done' : '') + (isWall ? '"' : ' ldtap" data-ldact="money"') + '>' +
+    '<div class="dhead"><span class="dlbl">' + (done ? '👑' : '💰') + ' NuMetal · Partner Program</span>' + (Y.has && age >= 7 ? '<span class="old">' + age + 'd old</span>' : '') + '</div>' +
+    '<div class="mwrap"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ldMoneyGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>' +
+    '<circle class="tr" cx="50" cy="50" r="42"/><circle class="arc" cx="50" cy="50" r="42" pathLength="100" style="--to:' + Y.pct + ';--from:' + from + '"/>' +
+    (Y.pct > 8 && !done ? '<circle class="sheen" cx="50" cy="50" r="42" pathLength="100" style="--to:' + Y.pct + '"/>' : '') +
+    (Y.pct > 0 ? '<g class="orb" style="--to:' + Y.pct + ';--from:' + from + '"><circle cx="50" cy="8" r="3.4"/></g>' : '') + '</svg>' +
+    '<div class="mid"><b data-n="' + Y.pct + '" data-suf="%">0%</b><small>' + (done ? 'qualified' : 'to YPP') + '</small></div></div>' +
+    '<div class="rows">' + row('s', 'Subscribers', Y.s, LD_YPP.subs, Y.ps, '') +
+    row('h', 'Watch hrs', Y.h, LD_YPP.hours, Y.ph, pathOn ? (Y.best === 'h' ? 'best' : 'dim') : '') +
+    row('v', 'Shorts views', Y.v, LD_YPP.shorts, Y.pv, pathOn ? (Y.best === 'v' ? 'best' : 'dim') : '') + '</div></div>' +
+    (Y.has ? '' : '<div class="hint">' + (isWall ? 'Add your channel numbers in Nova Studio, DASH tab.' : 'Tap to add your channel numbers.') + '</div>') + '</div>');
+}
+function ldYpSave() {
+  const before = ldYpp().pct, bad = [];
+  [['ldYpSubs', 'subs', 'subscribers'], ['ldYpHours', 'hours', 'watch hours'], ['ldYpShorts', 'shorts', 'Shorts views']].forEach(([id, k, nm]) => {
+    const v = $(id).value.trim(); if (v && !isFinite(ldNum(v))) bad.push(nm); else dash.ypp[k] = v;
+  });
+  dash.ypp.t = Date.now();
+  const Y = ldYpp(), ms = [25, 50, 75, 100].filter(m => Y.pct >= m).pop() || 0, cel = ms > (dash.ypp.ms || 0);
+  dash.ypp.ms = ms;
+  saveDash();
+  if (bad.length) { ldToast("Couldn't read " + bad.join(' and ')); return; }
+  if (cel) { ldToast(ms === 100 ? '👑 NuMetal qualifies for the Partner Program!' : '💰 ' + ms + '% of the way to the Partner Program'); ldSparks(innerWidth / 2, innerHeight * 0.35, ms === 100 ? 44 : 26); }
+  else if (Y.pct !== before) ldToast('💰 ' + Y.pct + '% to the Partner Program');
+}
+
+// Agent crew: same roster and schedule as NuMetal Agent HQ (Nov 29)
+const LD_CREW = [['music', 'Music', 'Music agent'], ['art', 'Art', 'Art agent'], ['inbox', 'Inbox', 'Inbox agent'], ['library', 'Library', 'Library builder'], ['longform', 'Mixes', 'Long-form agent'], ['upShorts', 'Shorts', 'Shorts uploader'],
+  ['upLong', 'Upload', 'Long-form uploader'], ['promo', 'Promo', 'Promo agent'], ['social', 'Social', 'Social cross-poster'], ['status', 'Status', 'Status sync'], ['daily', 'Daily', 'Daily manager'], ['competitor', 'Rivals', 'Competitor scout'],
+  ['github', 'GitHub', 'GitHub scout'], ['idea', 'Ideas', 'Idea scout'], ['strategist', 'Strategy', 'Weekly strategist'], ['chief', 'Chief', 'Chief of staff'], ['claude', 'Code', 'Claude Code'], ['zapier', 'Zapier', 'Zapier posters']];
+const LD_CREW_DAILY = [['1:00 AM', 'promo'], ['4:00 AM', 'music'], ['7:00 AM', 'upShorts'], ['8:00 AM', 'daily'], ['11:00 AM', 'upShorts'], ['3:00 PM', 'upShorts'], ['4:00 PM', 'music'], ['7:00 PM', 'upShorts'], ['9:00 PM', 'upLong']];
+const LD_CREW_WEEK = { 1: [['1:00 AM', 'longform'], ['7:00 AM', 'github'], ['8:00 AM', 'idea']], 3: [['8:30 AM', 'competitor']], 4: [['1:00 AM', 'longform']], 6: [['8:30 AM', 'competitor']], 0: [['9:00 AM', 'strategist'], ['12:00 PM', 'chief']] };
+const LD_CREW_LOOPS = { inbox: 15, art: 60, library: 60, status: 60 };
+function ldCrewMins(s) { const m = /(\d+):(\d+)\s*(AM|PM)/.exec(s); if (!m) return -1; let h = +m[1] % 12; if (m[3] === 'PM') h += 12; return h * 60 + +m[2]; }
+function ldCrewRuns(d) { return LD_CREW_DAILY.concat(LD_CREW_WEEK[d] || []); }
+function ldCrewSt(id) { return (dash.crewSt || {})[id] || 'live'; }
+function ldCrewBusy(id, now) {
+  const m = now.getHours() * 60 + now.getMinutes();
+  if (id === 'inbox') return m % 15 < 4;
+  if (LD_CREW_LOOPS[id] === 60) return now.getMinutes() < 6;
+  return ldCrewRuns(now.getDay()).some(([t, x]) => x === id && m >= ldCrewMins(t) && m < ldCrewMins(t) + 20);
+}
+function ldCrewState(id, now) { const s = ldCrewSt(id); return s === 'off' ? 'off' : s === 'wait' ? 'wait' : ldCrewBusy(id, now) ? 'work' : 'idle'; }
+function ldCrewNext(now) {
+  const m = now.getHours() * 60 + now.getMinutes();
+  for (let k = 0; k < 8; k++) {
+    const d = (now.getDay() + k) % 7, l = ldCrewRuns(d).filter(([t, x]) => ldCrewSt(x) === 'live' && (k > 0 || ldCrewMins(t) > m)).sort((a, b) => ldCrewMins(a[0]) - ldCrewMins(b[0]));
+    if (l.length) return { id: l[0][1], at: l[0][0] + (k === 0 ? '' : k === 1 ? ' tomorrow' : ' ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]) };
+  }
+  return null;
+}
+function ldCrewFoot(now) {
+  const w = LD_CREW.filter(a => ldCrewState(a[0], now) === 'work');
+  if (w.length) return '<b>Working:</b> ' + w.map(a => w.length > 2 ? a[1] : a[2]).join(', ');
+  const n = ldCrewNext(now), a = n && LD_CREW.find(x => x[0] === n.id);
+  return a ? 'Next up: <b>' + a[2] + '</b> at ' + n.at : 'All quiet';
+}
+function ldCrewChip(n) { return n ? '⚡ ' + n + ' working' : 'between runs'; }
+function ldCrewCard(out) {
+  const now = new Date(), st = LD_CREW.map(a => ldCrewState(a[0], now)), nw = st.filter(x => x === 'work').length;
+  out.push('<div class="dcard ldc ldcrew' + (isWall ? '"' : ' ldtap" data-ldurl="' + LD_HQ + '#team"') + '><div class="dhead"><span class="dlbl">🤘 Agent crew</span><span class="cnt">' + ldCrewChip(nw) + '</span></div><div class="cgrid">' +
+    LD_CREW.map((a, i) => '<span class="ag ' + st[i] + '" data-ag="' + a[0] + '" style="--j:' + i + '"><i></i><em>' + a[1] + '</em></span>').join('') +
+    '</div><div class="cft">' + ldCrewFoot(now) + '</div></div>');
+}
+// Every 30 seconds the lights change in place, so nothing jumps or re-animates
+function ldCrewTick() {
+  const card = document.querySelector('#dash .ldcrew'); if (!card) return;
+  const now = new Date(); let nw = 0;
+  card.querySelectorAll('[data-ag]').forEach(el => {
+    const s = ldCrewState(el.dataset.ag, now), fresh = s === 'work' && !el.classList.contains('work');
+    if (s === 'work') nw++;
+    el.className = 'ag ' + s + (fresh && dash.motion !== 'off' ? ' go' : '');
+    if (fresh) setTimeout(() => el.classList.remove('go'), 1000);
+  });
+  const c = card.querySelector('.cnt'), f = card.querySelector('.cft');
+  if (c) c.textContent = ldCrewChip(nw);
+  if (f) { const h = ldCrewFoot(now); if (f.innerHTML !== h) f.innerHTML = h; }
+}
+setInterval(() => { if (!paused && dash.on && dash.cards.crew) ldCrewTick(); }, 30 * 1000);
+
+// Tell the crew: speak or type an order; Nova copies it and opens the Send to agents box in Agent HQ
+function ldOrderCard(out) {
+  const L = (dash.crewOrders || [])[0];
+  out.push('<div class="dcard ldc ldorder' + (isWall ? '"' : ' ldtap" data-ldact="crew"') + '><div class="dhead"><span class="dlbl">📣 Tell the crew</span>' + (isWall ? '' : '<span class="dlbl">tap to talk</span>') + '</div>' +
+    '<div class="obar"><span class="omic' + (isWall ? '"' : ' ldtap" data-ldact="crewmic"') + '>🎙️</span><span class="owave">' + Array.from({ length: 16 }, (_, i) => '<i style="--j:' + i + '"></i>').join('') + '</span></div>' +
+    '<div class="olast">' + (L ? 'Last order, ' + ldAgo(new Date(L.at).toISOString()) + ': <b>' + dashEsc(L.t) + '</b>' : isWall ? 'Open Nova to give your crew an order.' : 'Speak or type an order for your agents.') + '</div></div>');
+}
+let ldCrewTo = 'all', ldCrewBase = '';
+function ldCrewTargets() { return [['all', 'All agents'], ['hermes', 'Hermes']].concat(LD_CREW.filter(a => ldCrewSt(a[0]) !== 'off').map(a => [a[0], a[2]])); }
+function ldCrewSheet() {
+  let s = $('crewSheet'); if (s) return s;
+  s = document.createElement('div'); s.id = 'crewSheet';
+  s.innerHTML = '<div class="pan" role="dialog" aria-label="Tell the crew"><div class="hd"><b>📣 Tell the crew</b><button class="x" data-cs="x" aria-label="Close">✕</button></div>' +
+    '<div class="sub">Your order goes to the Send to agents box in NuMetal Agent HQ.</div><div class="lbl">To</div><div class="chips" id="csTo"></div>' +
+    '<div class="lbl">Order</div><textarea id="csTxt" maxlength="600" placeholder="Make three gym Shorts from tonight\'s tracks"></textarea>' +
+    '<div class="live" id="csLive"></div><div class="acts"><button class="mic" id="csMic" aria-label="Speak the order">🎙️</button><button class="send" id="csSend">Send to HQ ➜</button></div>' +
+    '<div class="how">Send copies your order and opens Agent HQ on Team &amp; crew. Paste it into Send to agents and tap Send there. Your PC picks it up on its next 5-minute check.</div>' +
+    '<div class="lbl" id="csRecL">Recent orders</div><div class="rec" id="csRec"></div></div>';
+  document.body.appendChild(s);
+  s.addEventListener('click', e => {
+    if (e.target === s || (e.target.dataset && e.target.dataset.cs === 'x')) { ldCrewClose(); return; }
+    const to = e.target.closest('[data-csto]'); if (to) { ldCrewTo = to.dataset.csto; ldCrewRenderSheet(); return; }
+    const r = e.target.closest('[data-csr]'); if (r) { const o = dash.crewOrders[+r.dataset.csr]; if (o) { $('csTxt').value = o.t; ldCrewTo = o.to || 'all'; ldCrewRenderSheet(); ldCrewSendState(); } }
+  });
+  $('csTxt').addEventListener('input', ldCrewSendState);
+  $('csMic').onclick = () => { if (listening && listenMode === 'crew') { stopListen(); ldCrewMicUI(false); } else ldCrewListen(); };
+  $('csSend').onclick = ldCrewSend;
+  return s;
+}
+function ldCrewRenderSheet() {
+  if (!$('crewSheet')) return;
+  const T = ldCrewTargets(); if (!T.some(t => t[0] === ldCrewTo)) ldCrewTo = 'all';
+  $('csTo').innerHTML = T.map(t => '<button class="chip' + (t[0] === ldCrewTo ? ' act' : '') + '" data-csto="' + t[0] + '">' + dashEsc(t[1]) + '</button>').join('');
+  const R = dash.crewOrders || [];
+  $('csRecL').style.display = R.length ? '' : 'none';
+  $('csRec').innerHTML = R.map((o, i) => '<button data-csr="' + i + '"><span>' + dashEsc(o.t) + '</span><em>' + dashEsc((T.find(t => t[0] === o.to) || ['', 'All'])[1].split(' ')[0]) + ' · ' + ldAgo(new Date(o.at).toISOString()) + '</em></button>').join('');
+}
+function ldCrewSendState() { const b = $('csSend'); if (b) b.disabled = !$('csTxt').value.trim(); }
+function ldCrewMicUI(on, err) {
+  const m = $('csMic'); if (!m) return;
+  m.classList.toggle('on', !!on); m.textContent = on ? '■' : '🎙️';
+  if (!on) m.style.removeProperty('--lv');
+  $('csLive').textContent = on ? '● Listening… say your order' : err === 'no-match' ? "Didn't catch that. Tap the mic and try again." : err ? 'The mic stopped (' + err + ').' : '';
+}
+function ldCrewOpen(text, mic) {
+  if (isWall || isAgent) return;
+  const s = ldCrewSheet(); ldCrewRenderSheet();
+  if (text != null) $('csTxt').value = text;
+  ldCrewSendState(); ldCrewMicUI(false);
+  requestAnimationFrame(() => s.classList.add('open'));
+  if (mic) setTimeout(ldCrewListen, 380);
+}
+function ldCrewClose() {
+  const s = $('crewSheet'); if (!s) return;
+  if (listening && listenMode === 'crew') stopListen();
+  ldCrewMicUI(false); s.classList.remove('open'); $('csTxt').blur();
+  resumeHandsFree(700);
+}
+// The mic only runs while he taps it; hands-free (if it was on) picks back up when the sheet closes
+function ldCrewListen() {
+  ldCrewBase = $('csTxt').value.trim();
+  stopListen(); startListen('crew');
+  ldCrewMicUI(listening && listenMode === 'crew');
+}
+function ldCrewHeard(t, fin) {
+  const el = $('csTxt'); if (!el) return;
+  el.value = (ldCrewBase ? ldCrewBase + ' ' : '') + (t || '').trim();
+  if (fin) { ldCrewMicUI(false); ldCrewBase = ''; }
+  ldCrewSendState();
+}
+function ldCopy(t) {
+  if (hasNative('copyText')) { Android.copyText(t); return; }
+  const fb = () => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); };
+  try { navigator.clipboard.writeText(t).catch(fb); } catch (e) { fb(); }
+}
+function ldCrewSend() {
+  const t = $('csTxt').value.trim(); if (!t) return;
+  if (listening && listenMode === 'crew') stopListen();
+  ldCrewMicUI(false);
+  const tg = ldCrewTargets().find(x => x[0] === ldCrewTo) || ['all', 'All agents'];
+  ldCopy(tg[0] === 'all' ? t : 'For ' + tg[1] + ': ' + t);
+  dash.crewOrders = [{ t: t, to: tg[0], at: Date.now() }].concat((dash.crewOrders || []).filter(o => o.t !== t)).slice(0, 5);
+  saveDash();
+  const b = $('csSend').getBoundingClientRect();
+  if (dash.motion !== 'off') {
+    const f = document.createElement('span'); f.className = 'fly'; f.textContent = '📣'; f.style.left = (b.left + b.width / 2 - 11) + 'px'; f.style.top = (b.top - 6) + 'px'; f.style.setProperty('--fx', (Math.random() * 80 - 40).toFixed(0) + 'px');
+    $('crewSheet').appendChild(f); setTimeout(() => f.remove(), 950);
+    ldSparks(b.left + b.width / 2, b.top + b.height / 2, 18);
+  }
+  ldToast('📋 Copied. Paste it in Send to agents');
+  $('csTxt').value = ''; ldCrewSendState();
+  setTimeout(() => { ldCrewClose(); ldOpen(LD_HQ + '#team'); }, 700);
+}
+(function () { const p = window.onAppPause; window.onAppPause = function () { if (p) p(); ldCrewMicUI(false); }; })();
+// Settings (DASH tab)
+function ldOpenDashSec(id) {
+  if (!$('drawer').classList.contains('open')) $('drawerToggle').click();
+  const t = document.querySelector('[data-tab="dash"]'); if (t) t.click();
+  setTimeout(() => { const el = $(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 360);
+}
+function ldBuildCrewUI() {
+  ['ldYpSubs', 'ldYpHours', 'ldYpShorts'].forEach(id => $(id).onchange = ldYpSave);
+  $('ldCrewSet').onclick = e => {
+    const b = e.target.closest('[data-crewset]'); if (!b) return;
+    const k = b.dataset.crewset, nx = { live: 'wait', wait: 'off', off: 'live' }[ldCrewSt(k)];
+    dash.crewSt[k] = nx; saveDash();
+    ldToast((LD_CREW.find(a => a[0] === k) || [])[2] + ': ' + ({ live: 'live', wait: 'waiting on you', off: 'paused' })[nx]);
+  };
+  $('ldCrewOpenBtn').onclick = () => ldCrewOpen(null, false);
+}
+function ldRenderCrewUI() {
+  if (!$('ldCrewSet')) return;
+  [['ldYpSubs', 'subs'], ['ldYpHours', 'hours'], ['ldYpShorts', 'shorts']].forEach(([id, k]) => { if (document.activeElement !== $(id)) $(id).value = dash.ypp[k] || ''; });
+  if (dash.ypp.t) $('ldYpNote').textContent = 'Updated ' + new Date(dash.ypp.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + ldYpp().pct + '% of the way. Nova can\'t read YouTube Studio on its own, so update these when you check Studio; the card flags them after a week.';
+  $('ldCrewSet').innerHTML = LD_CREW.map(a => { const s = ldCrewSt(a[0]); return '<button class="' + s + '" data-crewset="' + a[0] + '">' + dashEsc(a[2]) + '<em>' + ({ live: '● Live', wait: '◐ Waiting on you', off: '○ Paused' })[s] + '</em></button>'; }).join('');
+  if ($('crewSheet') && $('crewSheet').classList.contains('open')) ldCrewRenderSheet();
+}
 (function () { const r = window.onAppResume; window.onAppResume = function () { if (r) r(); refreshShifts(true); refreshJarvis(false); }; })();
 function ldBuildShiftUI() {
   $('ldCalBtn').onclick = ldCalConnect;
@@ -6115,6 +6477,8 @@ document.addEventListener('click', e => {
   if (isWall || isAgent) return;
   const el = e.target.closest && e.target.closest('#dash [data-ldact], #dash [data-ldc], #dash [data-ldurl], #ldChecks [data-ldc]'); if (!el) return;
   if (el.dataset.ldact === 'cal') { ldCalConnect(); return; }
+  if (el.dataset.ldact === 'money') { ldOpenDashSec('ldMoneySec'); return; }
+  if (el.dataset.ldact === 'crew' || el.dataset.ldact === 'crewmic') { ldCrewOpen(null, el.dataset.ldact === 'crewmic'); return; }
   if (el.dataset.ldjv) ldJvMarkSeen();
   if (el.dataset.ldurl) { ldOpen(el.dataset.ldurl); return; }
   const r = el.getBoundingClientRect(); ldToggle(el.dataset.ldc, r.left + 20, r.top + r.height / 2);
@@ -6172,6 +6536,7 @@ function ldBuildOrderUI() {
 function ldRenderUI() {
   ldRenderOrder();
   ldRenderShiftUI();
+  ldRenderCrewUI();
   const act = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.classList.toggle('act', fn(b)));
   act('[data-ld-motion]', b => b.dataset.ldMotion === dash.motion);
   act('[data-ld-pin]', b => dash.pins.indexOf(b.dataset.ldPin) >= 0);
@@ -6191,6 +6556,7 @@ function ldBuildUI() {
   $('ldWxCity').onchange = e => ldFindCity(e.target.value);
   ldBuildOrderUI();
   ldBuildShiftUI();
+  ldBuildCrewUI();
   $('ldPinGrid').innerHTML = LD_PINS.map(p => '<button class="opt-btn" data-ld-pin="' + p[0] + '">' + p[1] + ' ' + dashEsc(p[2]) + '</button>').join('');
   document.querySelectorAll('[data-ld-pin]').forEach(b => b.onclick = () => { const k = b.dataset.ldPin, i = dash.pins.indexOf(k); if (i >= 0) dash.pins.splice(i, 1); else dash.pins.push(k); saveDash(); });
 }

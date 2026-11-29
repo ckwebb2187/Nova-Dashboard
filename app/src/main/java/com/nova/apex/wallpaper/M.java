@@ -4,6 +4,8 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.app.WallpaperManager;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.IntentFilter;
@@ -441,6 +443,17 @@ public class M extends Activity {
                 } catch (Exception e) {
                     Toast.makeText(M.this, "Couldn't open the link", Toast.LENGTH_SHORT).show();
                 }
+            });
+        }
+
+        // Tell the crew: copies the order so Colin can paste it into his Send to agents box
+        @JavascriptInterface
+        public void copyText(String text) {
+            runOnUiThread(() -> {
+                try {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Order for the crew", text == null ? "" : text));
+                } catch (Exception ignored) { }
             });
         }
 
