@@ -4,6 +4,8 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.app.WallpaperManager;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.IntentFilter;
@@ -48,6 +50,7 @@ public class M extends Activity {
     static final String ACTION_RESUME_LISTEN = "com.nova.apex.wallpaper.RESUME_LISTEN";
     private static final String ACTION_INSTALLED = "com.nova.apex.wallpaper.INSTALL_RESULT";
     private static final int REQ_MIC = 7;
+    private static final int REQ_CAL = 9;
 
     private WebView v;
     private SpeechRecognizer rec;
@@ -177,6 +180,11 @@ public class M extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
+        if (code == REQ_CAL) {
+            boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+            js("window.onCalPerm&&onCalPerm(" + ok + ")");
+            return;
+        }
         if (code != REQ_MIC) return;
         boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
         if (ok && pendingListen) startRec();
@@ -438,6 +446,17 @@ public class M extends Activity {
             });
         }
 
+        // Tell the crew: copies the order so Colin can paste it into his Send to agents box
+        @JavascriptInterface
+        public void copyText(String text) {
+            runOnUiThread(() -> {
+                try {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Order for the crew", text == null ? "" : text));
+                } catch (Exception ignored) { }
+            });
+        }
+
         @JavascriptInterface
         public void showToast(String msg) {
             runOnUiThread(() -> Toast.makeText(M.this, msg, Toast.LENGTH_SHORT).show());
@@ -525,6 +544,37 @@ public class M extends Activity {
             } catch (Exception e) {
                 return "{\"code\":0,\"name\":\"?\"}";
             }
+        }
+
+        // ---- Shift strip: read-only calendar access, asked for only when Colin taps Connect ----
+        @JavascriptInterface
+        public String calendarStatus() {
+            if (Cal.allowed(M.this)) return "granted";
+            return shouldShowRequestPermissionRationale(Manifest.permission.READ_CALENDAR) ? "denied" : "ask";
+        }
+
+        @JavascriptInterface
+        public void requestCalendar() {
+            runOnUiThread(() -> {
+                if (Cal.allowed(M.this)) { js("window.onCalPerm&&onCalPerm(true)"); return; }
+                requestPermissions(new String[]{Manifest.permission.READ_CALENDAR}, REQ_CAL);
+            });
+        }
+
+        @JavascriptInterface
+        public void openAppSettings() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+                } catch (Exception e) {
+                    Toast.makeText(M.this, "Allow Calendar for Nova Apex in Settings > Apps", Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String getShifts(int days, String work, String off, String wknd) {
+            return Cal.shifts(M.this, days, work, off, wknd);
         }
 
         @JavascriptInterface
