@@ -115,6 +115,12 @@ public class S extends WallpaperService {
                 public String calendarStatus() {
                     return Cal.allowed(S.this) ? "granted" : "ask";
                 }
+
+                // Weather card: reads the phone's rough location only if it was already allowed in the app
+                @JavascriptInterface
+                public String getLocation() {
+                    return Loc.last(S.this);
+                }
             }, "Android");
             wv.loadUrl("file:///android_asset/a.html?mode=wallpaper");
             walls.add(wv);
