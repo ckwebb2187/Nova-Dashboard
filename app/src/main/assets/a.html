@@ -1101,8 +1101,8 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
     <div class="slider-row"><span>Speed</span><input type="range" id="rngLdSpeed" min="0.5" max="2" step="0.1"><b id="valLdSpeed"></b></div>
     <div class="note">Full runs every animation. Calm slows the loops and drops the rain, snow and sparkles. Off holds the cards still.</div>
     <div class="sec-label">Weather city</div>
-    <input class="inp" id="ldWxCity" placeholder="New Orleans" autocomplete="off">
-    <div class="note" id="ldWxNote">Live weather from Open-Meteo in °F and mph, refreshed every 20 minutes. Type a city and press Enter to change it.</div>
+    <input class="inp" id="ldWxCity" placeholder="Walker, LA" autocomplete="off">
+    <div class="note" id="ldWxNote">Live weather from Open-Meteo in °F and mph, refreshed every 20 minutes. Type a city (like Walker, LA) and press Enter to change it.</div>
     <div class="sec-label">Shift strip &amp; shift theme</div>
     <div class="note" id="ldCalNote">The shift strip reads your calendar's all-day Work, OFF and weekend days. Nova only asks for calendar access when you tap Connect, and it only reads; it never adds or changes events.</div>
     <div class="grid-2">
@@ -5668,10 +5668,15 @@ function dashSpark(arr) {
 function dashCount(el, instant) {
   const to = parseFloat(el.dataset.n), dec = +el.dataset.dec || 0, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
   const f = v => pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
-  if (instant || !isFinite(to) || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = f(to || 0); return; }
-  const t0 = performance.now();
-  (function step(t) { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); el.textContent = f(to * e); if (k < 1) requestAnimationFrame(step); })(t0);
+  if (instant || !isFinite(to) || paused || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = f(to || 0); return; }
+  const t0 = performance.now(); let done = false;
+  (function step(t) { if (done) return; const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); el.textContent = f(to * e); if (k < 1) requestAnimationFrame(step); else done = true; })(t0);
+  // The wallpaper can stop animation frames mid-count (screen off, lock), which froze numbers partway,
+  // like the weather reading 24° when it was really 59°. Always land on the real number.
+  setTimeout(() => { if (!done) { done = true; el.textContent = f(to); } }, 1250);
 }
+// Snap every counter to its real value, e.g. when the wallpaper wakes back up
+function dashCountSettle() { const d = $('dash'); if (d) d.querySelectorAll('[data-n]').forEach(x => dashCount(x, true)); }
 function dashClockHTML() {
   const n = new Date(), hm = n.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !cfg.clock.h24 }).split(' ');
   return dashEsc(hm[0]) + (hm[1] ? '<small>' + dashEsc(hm[1]) + '</small>' : '');
@@ -6415,14 +6420,19 @@ function refreshWx(force) {
   }).catch(() => { ldWxBusy = false; });
 }
 setInterval(() => { if (!paused) refreshWx(false); }, 60 * 1000);
+const LD_STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming', DC: 'District of Columbia' };
 function ldFindCity(name) {
   name = (name || '').trim(); if (!name) return;
   const note = $('ldWxNote'); if (note) note.textContent = 'Looking up ' + name + '…';
-  httpGet('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + encodeURIComponent(name), { 'Accept': 'application/json' }).then(r => {
+  // "Walker, LA" or "Walker, Louisiana": search the town, then pick the match in that state
+  const parts = name.split(',').map(x => x.trim()).filter(Boolean), town = parts[0], where = (parts[1] || '').toLowerCase();
+  const st = LD_STATES[where.toUpperCase()] || where;
+  httpGet('https://geocoding-api.open-meteo.com/v1/search?count=20&name=' + encodeURIComponent(town), { 'Accept': 'application/json' }).then(r => {
     try {
-      const g = (JSON.parse(r.body).results || [])[0];
+      const all = JSON.parse(r.body).results || [];
+      const g = (st ? all.find(x => (x.admin1 || '').toLowerCase() === st.toLowerCase() || (x.country_code || '').toLowerCase() === st.toLowerCase() || (x.country || '').toLowerCase() === st.toLowerCase()) : null) || all[0];
       if (!g) { if (note) note.textContent = "Couldn't find " + name + '. Try a bigger nearby city.'; return; }
-      dash.wxCity = g.name; dash.wxLat = +g.latitude.toFixed(3); dash.wxLon = +g.longitude.toFixed(3);
+      dash.wxCity = g.name + (g.admin1 ? ', ' + g.admin1 : ''); dash.wxLat = +g.latitude.toFixed(3); dash.wxLon = +g.longitude.toFixed(3);
       saveDash(); refreshWx(true);
       if (note) note.textContent = 'Weather for ' + g.name + (g.admin1 ? ', ' + g.admin1 : '') + '.';
     } catch (e) { if (note) note.textContent = "Couldn't reach the weather service."; }
@@ -6483,7 +6493,7 @@ document.addEventListener('click', e => {
   if (el.dataset.ldurl) { ldOpen(el.dataset.ldurl); return; }
   const r = el.getBoundingClientRect(); ldToggle(el.dataset.ldc, r.left + 20, r.top + r.height / 2);
 });
-(function () { const sp = window.setPaused; window.setPaused = function (b) { sp(b); const d = $('dash'); if (d) d.classList.toggle('ldp', !!b); const f = $('shiftFx'); if (f) f.classList.toggle('ldp', !!b); }; })();
+(function () { const sp = window.setPaused; window.setPaused = function (b) { sp(b); const d = $('dash'); if (d) d.classList.toggle('ldp', !!b); dashCountSettle(); const f = $('shiftFx'); if (f) f.classList.toggle('ldp', !!b); }; })();
 
 function ldRenderOrder() {
   const box = $('ldOrder'); if (!box || box.dataset.dragging) return;
