@@ -1102,7 +1102,7 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
     <div class="note">Full runs every animation. Calm slows the loops and drops the rain, snow and sparkles. Off holds the cards still.</div>
     <div class="sec-label">Weather city</div>
     <input class="inp" id="ldWxCity" placeholder="New Orleans" autocomplete="off">
-    <div class="note" id="ldWxNote">Live weather from Open-Meteo, refreshed every 20 minutes. Type a city and press Enter to change it.</div>
+    <div class="note" id="ldWxNote">Live weather from Open-Meteo in °F and mph, refreshed every 20 minutes. Type a city and press Enter to change it.</div>
     <div class="sec-label">Shift strip &amp; shift theme</div>
     <div class="note" id="ldCalNote">The shift strip reads your calendar's all-day Work, OFF and weekend days. Nova only asks for calendar access when you tap Connect, and it only reads; it never adds or changes events.</div>
     <div class="grid-2">
@@ -5889,9 +5889,9 @@ function ldCardsTop(out, C) {
     const w = readJson(LD_WX_KEY), c = w.data;
     const k = c ? ldWxKind(c.code, c.day) : 'partsun';
     out.push('<div class="dcard ldc ldwx" data-k="' + k + '"><span class="wxbg"></span>' + ldFx(10) + ldWxIcon(k) +
-      '<div><div class="t">' + (c ? '<span data-n="' + Math.round(c.temp) + '">0</span>°' : '--°') + '</div>' +
-      '<div class="ph">' + (c ? ldWxText(c.code) + ' · feels ' + Math.round(c.feel) + '°' : 'Loading weather…') + '</div>' +
-      '<div class="mt">' + (c ? '💧 ' + Math.round(c.hum) + '% · 🌬 ' + Math.round(c.wind) + ' mph · H ' + Math.round(c.hi) + '° L ' + Math.round(c.lo) + '°' : dashEsc(dash.wxCity || '')) + '</div></div></div>');
+      '<div><div class="t">' + (c ? '<span data-n="' + Math.round(c.temp) + '">0</span>°F' : '--°F') + '</div>' +
+      '<div class="ph">' + (c ? ldWxText(c.code) + ' · feels ' + Math.round(c.feel) + '°F' : 'Loading weather…') + '</div>' +
+      '<div class="mt">' + (c ? '💧 ' + Math.round(c.hum) + '% · 🌬 ' + Math.round(c.wind) + ' mph · H ' + Math.round(c.hi) + '°F L ' + Math.round(c.lo) + '°F' : dashEsc(dash.wxCity || '')) + '</div></div></div>');
   }
   if (C.goals) {
     const nx = LD_GROUPS.filter(g => !ldLocked(g)).map(g => g.items.find(x => !dash.checks[x[0]])).find(Boolean);
@@ -6400,7 +6400,7 @@ setInterval(ldTickSky, 1000);
 let ldWxBusy = false;
 function refreshWx(force) {
   if (!dash.on || !dash.cards.wx || ldWxBusy || isAgent) return;
-  const c = readJson(LD_WX_KEY), key = dash.wxLat + ',' + dash.wxLon;
+  const c = readJson(LD_WX_KEY), key = dash.wxLat + ',' + dash.wxLon + ',F';
   if (!force && c.t && Date.now() - c.t < 20 * 60 * 1000 && c.key === key) return;
   ldWxBusy = true;
   httpGet('https://api.open-meteo.com/v1/forecast?latitude=' + dash.wxLat + '&longitude=' + dash.wxLon + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto', { 'Accept': 'application/json' }).then(r => {
