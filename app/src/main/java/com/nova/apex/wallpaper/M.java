@@ -51,6 +51,7 @@ public class M extends Activity {
     private static final String ACTION_INSTALLED = "com.nova.apex.wallpaper.INSTALL_RESULT";
     private static final int REQ_MIC = 7;
     private static final int REQ_CAL = 9;
+    private static final int REQ_LOC = 10;
 
     private WebView v;
     private SpeechRecognizer rec;
@@ -180,6 +181,10 @@ public class M extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
+        if (code == REQ_LOC) {
+            js("window.onLocPerm&&onLocPerm(" + Loc.allowed(this) + ")");
+            return;
+        }
         if (code == REQ_CAL) {
             boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
             js("window.onCalPerm&&onCalPerm(" + ok + ")");
@@ -575,6 +580,26 @@ public class M extends Activity {
         @JavascriptInterface
         public String getShifts(int days, String work, String off, String wknd) {
             return Cal.shifts(M.this, days, work, off, wknd);
+        }
+
+        // ---- Weather card: rough phone location, asked for once ----
+        @JavascriptInterface
+        public String locationStatus() {
+            if (Loc.allowed(M.this)) return "granted";
+            return shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION) ? "denied" : "ask";
+        }
+
+        @JavascriptInterface
+        public void requestLocation() {
+            runOnUiThread(() -> {
+                if (Loc.allowed(M.this)) { js("window.onLocPerm&&onLocPerm(true)"); return; }
+                requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOC);
+            });
+        }
+
+        @JavascriptInterface
+        public String getLocation() {
+            return Loc.last(M.this);
         }
 
         @JavascriptInterface

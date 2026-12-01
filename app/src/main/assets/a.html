@@ -1101,8 +1101,9 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
     <div class="slider-row"><span>Speed</span><input type="range" id="rngLdSpeed" min="0.5" max="2" step="0.1"><b id="valLdSpeed"></b></div>
     <div class="note">Full runs every animation. Calm slows the loops and drops the rain, snow and sparkles. Off holds the cards still.</div>
     <div class="sec-label">Weather city</div>
+    <button class="opt-btn" id="ldWxHere" style="width:100%;margin-bottom:8px">📍 Use my location</button>
     <input class="inp" id="ldWxCity" placeholder="Walker, LA" autocomplete="off">
-    <div class="note" id="ldWxNote">Live weather from Open-Meteo in °F and mph, refreshed every 20 minutes. Type a city (like Walker, LA) and press Enter to change it.</div>
+    <div class="note" id="ldWxNote">Live weather from Open-Meteo in °F and mph, refreshed every 20 minutes. It follows your phone's rough location; without that it uses Walker, LA. Type a city and press Enter to pin a different one.</div>
     <div class="sec-label">Shift strip &amp; shift theme</div>
     <div class="note" id="ldCalNote">The shift strip reads your calendar's all-day Work, OFF and weekend days. Nova only asks for calendar access when you tap Connect, and it only reads; it never adds or changes events.</div>
     <div class="grid-2">
@@ -5612,7 +5613,7 @@ function ldSortCards(cards) {
   return cards;
 }
 const LD_LIVING = { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 };
-const DASH_DEFAULTS = { motion: 'full', speed: 1, wxCity: 'New Orleans', wxLat: 29.955, wxLon: -90.075, pins: ['a-homebase', 'a-fbo', 'a-career', 'a-tune'], checks: { 'g-tune': 1, 'g-cmc1': 1 }, win: null, ldv: 0, on: false, pos: 'mid', dense: false, gclock: true, lockAnim: true, lockCards: false, lockClock: false, lockDim: 0.3, op: 0.45, blur: 14, rad: 22, coins: 'xrp, hbar', goal: '', todos: [], oil: { now: '', last: '', every: 5000 },
+const DASH_DEFAULTS = { motion: 'full', speed: 1, wxCity: 'Walker, Louisiana', wxLat: 30.488, wxLon: -90.862, wxAuto: true, wxV: 0, wxAsked: false, pins: ['a-homebase', 'a-fbo', 'a-career', 'a-tune'], checks: { 'g-tune': 1, 'g-cmc1': 1 }, win: null, ldv: 0, on: false, pos: 'mid', dense: false, gclock: true, lockAnim: true, lockCards: false, lockClock: false, lockDim: 0.3, op: 0.45, blur: 14, rad: 22, coins: 'xrp, hbar', goal: '', todos: [], oil: { now: '', last: '', every: 5000 },
   shiftTheme: true, words: { work: 'Work', off: 'OFF', wknd: 'Weekend' }, jvRepo: 'open-jarvis/OpenJarvis', jvKind: 'all',
   ypp: { subs: '', hours: '', shorts: '', t: 0, ms: 0 }, crewSt: { social: 'wait', zapier: 'off' }, crewOrders: [],
   cards: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, greet: 1, clock: 0, week: 1, prices: 1, todo: 1, oil: 1, goal: 1, prompt: 1, sky: 1, wx: 1, goals: 1, wrx: 1, areas: 0, watch: 0, pc: 0, yt: 0, pins: 0, vinyl: 1, cap: 0 } };
@@ -5641,6 +5642,9 @@ function loadDash() {
     }
     d.ldv = 2;
   }
+  // Nov 30: the weather card was reading a saved place far north of Walker (26°F on a 59°F evening).
+  // Reset it once to Walker, LA and follow the phone's own location from now on.
+  if ((d.wxV || 0) < 1) { d.wxV = 1; d.wxAuto = true; d.wxCity = 'Walker, Louisiana'; d.wxLat = 30.488; d.wxLon = -90.862; }
   d.ypp = Object.assign({}, DASH_DEFAULTS.ypp, d.ypp || {});
   d.crewSt = Object.assign({}, DASH_DEFAULTS.crewSt, d.crewSt || {});
   if (!Array.isArray(d.crewOrders)) d.crewOrders = [];
@@ -5883,7 +5887,7 @@ function ldCardsTop(out, C) {
     const sunX = day ? (mins - 360) / 780 * 100 : ((mins + 300) % 1440) / 660 * 100;
     out.push('<div class="dcard ldc ldsky" id="ldSky" data-sky="' + ldSkyPhase(h) + '"><span class="skyfx"></span><span class="ldorb o1"></span><span class="ldorb o2"></span><span class="ldorb o3"></span>' +
       '<span class="ldstars">' + Array.from({ length: 14 }, (_, i) => '<b style="left:' + ((i * 37 + 11) % 100) + '%;top:' + ((i * 53 + 7) % 90) + '%;animation-delay:' + (-i * .37).toFixed(2) + 's"></b>').join('') + '</span>' +
-      '<div class="dhead"><span class="dlbl">' + dashEsc(dash.wxCity || 'New Orleans') + ' · ' + ldSkyPhase(h) + '</span><span class="dchip">● live</span></div>' +
+      '<div class="dhead"><span class="dlbl">' + dashEsc(ldWxName()) + ' · ' + ldSkyPhase(h) + '</span><span class="dchip">● live</span></div>' +
       '<div class="ldtime" id="ldTime"><span class="hm"><span id="ldHH">' + p.hh + '</span><span class="colon">:</span><span id="ldMM">' + p.mm + '</span></span><span class="ss" id="ldSS">' + p.ss + '</span>' + (p.ap ? '<span class="ap">' + p.ap + '</span>' : '') + '</div>' +
       '<div class="lddate">' + p.n.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div>' +
       '<div class="lddt' + (day ? '' : ' moon') + '"><i style="--x:' + Math.max(0, Math.min(100, sunX)).toFixed(1) + '%"></i></div>' +
@@ -5896,7 +5900,8 @@ function ldCardsTop(out, C) {
     out.push('<div class="dcard ldc ldwx" data-k="' + k + '"><span class="wxbg"></span>' + ldFx(10) + ldWxIcon(k) +
       '<div><div class="t">' + (c ? '<span data-n="' + Math.round(c.temp) + '">0</span>°F' : '--°F') + '</div>' +
       '<div class="ph">' + (c ? ldWxText(c.code) + ' · feels ' + Math.round(c.feel) + '°F' : 'Loading weather…') + '</div>' +
-      '<div class="mt">' + (c ? '💧 ' + Math.round(c.hum) + '% · 🌬 ' + Math.round(c.wind) + ' mph · H ' + Math.round(c.hi) + '°F L ' + Math.round(c.lo) + '°F' : dashEsc(dash.wxCity || '')) + '</div></div></div>');
+      '<div class="mt">' + (c ? '💧 ' + Math.round(c.hum) + '% · 🌬 ' + Math.round(c.wind) + ' mph · H ' + Math.round(c.hi) + '°F L ' + Math.round(c.lo) + '°F' : '') + '</div>' +
+      '<div class="mt">📍 ' + dashEsc(ldWxName()) + '</div></div></div>');
   }
   if (C.goals) {
     const nx = LD_GROUPS.filter(g => !ldLocked(g)).map(g => g.items.find(x => !dash.checks[x[0]])).find(Boolean);
@@ -6403,17 +6408,29 @@ setInterval(ldTickSky, 1000);
 
 // Weather from Open-Meteo, cached so the wallpaper and the app share one fetch
 let ldWxBusy = false;
+// Where the weather is for: the phone's rough location when allowed, otherwise the saved place (Walker, LA by default)
+function ldLocStatus() { try { return hasNative('locationStatus') ? Android.locationStatus() : (hasNative('getLocation') ? 'granted' : 'none'); } catch (e) { return 'none'; } }
+function ldWxPlace() {
+  if (dash.wxAuto && hasNative('getLocation')) {
+    try {
+      const g = JSON.parse(Android.getLocation() || '{}');
+      if (g.perm && isFinite(g.lat) && isFinite(g.lon) && (g.lat || g.lon)) return { lat: +(+g.lat).toFixed(2), lon: +(+g.lon).toFixed(2), name: g.name || 'Your location', src: 'phone' };
+    } catch (e) {}
+  }
+  return { lat: dash.wxLat, lon: dash.wxLon, name: dash.wxCity || 'Walker, Louisiana', src: 'saved' };
+}
+function ldWxName() { const w = readJson(LD_WX_KEY); return (w.data && w.place) || dash.wxCity || 'Walker, Louisiana'; }
 function refreshWx(force) {
   if (!dash.on || !dash.cards.wx || ldWxBusy || isAgent) return;
-  const c = readJson(LD_WX_KEY), key = dash.wxLat + ',' + dash.wxLon + ',F';
+  const pl = ldWxPlace(), c = readJson(LD_WX_KEY), key = pl.lat + ',' + pl.lon + ',F';
   if (!force && c.t && Date.now() - c.t < 20 * 60 * 1000 && c.key === key) return;
   ldWxBusy = true;
-  httpGet('https://api.open-meteo.com/v1/forecast?latitude=' + dash.wxLat + '&longitude=' + dash.wxLon + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto', { 'Accept': 'application/json' }).then(r => {
+  httpGet('https://api.open-meteo.com/v1/forecast?latitude=' + pl.lat + '&longitude=' + pl.lon + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto', { 'Accept': 'application/json' }).then(r => {
     ldWxBusy = false;
     try {
       const j = JSON.parse(r.body), cur = j.current;
       if (r.status === 200 && cur) {
-        localStorage.setItem(LD_WX_KEY, JSON.stringify({ t: Date.now(), key: key, data: { temp: cur.temperature_2m, feel: cur.apparent_temperature, hum: cur.relative_humidity_2m, wind: cur.wind_speed_10m, code: cur.weather_code, day: !!cur.is_day, hi: j.daily.temperature_2m_max[0], lo: j.daily.temperature_2m_min[0] } }));
+        localStorage.setItem(LD_WX_KEY, JSON.stringify({ t: Date.now(), key: key, place: pl.name, src: pl.src, data: { temp: cur.temperature_2m, feel: cur.apparent_temperature, hum: cur.relative_humidity_2m, wind: cur.wind_speed_10m, code: cur.weather_code, day: !!cur.is_day, hi: j.daily.temperature_2m_max[0], lo: j.daily.temperature_2m_min[0] } }));
         renderDash(); renderDashUI();
       }
     } catch (e) {}
@@ -6421,6 +6438,25 @@ function refreshWx(force) {
 }
 setInterval(() => { if (!paused) refreshWx(false); }, 60 * 1000);
 const LD_STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming', DC: 'District of Columbia' };
+function ldUseHere() {
+  dash.wxAuto = true; saveDash();
+  const st = ldLocStatus();
+  if (st === 'ask' && hasNative('requestLocation')) { Android.requestLocation(); return; }
+  if (st === 'denied' && hasNative('openAppSettings')) { Android.openAppSettings(); ldToast('Tap Permissions, then allow Location'); }
+  refreshWx(true); renderDashUI();
+}
+window.onLocPerm = function (ok) {
+  if (ok) ldToast('📍 Weather now follows your location');
+  else ldToast('No location access, so weather stays on ' + (dash.wxCity || 'Walker, Louisiana'));
+  refreshWx(true); renderDash(); renderDashUI();
+};
+// Ask once, the first time the app opens with the weather card on
+function ldAskLocOnce() {
+  if (isWall || isAgent || !dash.on || !dash.cards.wx || !dash.wxAuto || dash.wxAsked || !hasNative('requestLocation')) return;
+  if (ldLocStatus() !== 'ask') return;
+  dash.wxAsked = true; saveDash();
+  Android.requestLocation();
+}
 function ldFindCity(name) {
   name = (name || '').trim(); if (!name) return;
   const note = $('ldWxNote'); if (note) note.textContent = 'Looking up ' + name + '…';
@@ -6432,7 +6468,7 @@ function ldFindCity(name) {
       const all = JSON.parse(r.body).results || [];
       const g = (st ? all.find(x => (x.admin1 || '').toLowerCase() === st.toLowerCase() || (x.country_code || '').toLowerCase() === st.toLowerCase() || (x.country || '').toLowerCase() === st.toLowerCase()) : null) || all[0];
       if (!g) { if (note) note.textContent = "Couldn't find " + name + '. Try a bigger nearby city.'; return; }
-      dash.wxCity = g.name + (g.admin1 ? ', ' + g.admin1 : ''); dash.wxLat = +g.latitude.toFixed(3); dash.wxLon = +g.longitude.toFixed(3);
+      dash.wxCity = g.name + (g.admin1 ? ', ' + g.admin1 : ''); dash.wxLat = +g.latitude.toFixed(3); dash.wxLon = +g.longitude.toFixed(3); dash.wxAuto = false;
       saveDash(); refreshWx(true);
       if (note) note.textContent = 'Weather for ' + g.name + (g.admin1 ? ', ' + g.admin1 : '') + '.';
     } catch (e) { if (note) note.textContent = "Couldn't reach the weather service."; }
@@ -6551,7 +6587,9 @@ function ldRenderUI() {
   act('[data-ld-motion]', b => b.dataset.ldMotion === dash.motion);
   act('[data-ld-pin]', b => dash.pins.indexOf(b.dataset.ldPin) >= 0);
   $('rngLdSpeed').value = dash.speed; $('valLdSpeed').textContent = (+dash.speed).toFixed(1) + '×';
-  if (document.activeElement !== $('ldWxCity')) $('ldWxCity').value = dash.wxCity || '';
+  if (document.activeElement !== $('ldWxCity')) $('ldWxCity').value = dash.wxAuto ? '' : (dash.wxCity || '');
+  { const ls = ldLocStatus(), b = $('ldWxHere'); if (b) { b.classList.toggle('act', !!dash.wxAuto && ls === 'granted'); b.textContent = dash.wxAuto && ls === 'granted' ? '📍 Following your location ✓' : ls === 'denied' ? '⚙️ Allow Location in Settings' : '📍 Use my location'; }
+    const n = $('ldWxNote'); if (n && !/…$/.test(n.textContent)) n.textContent = 'Weather for ' + ldWxName() + (dash.wxAuto && ls === 'granted' ? ' (your location)' : dash.wxAuto ? ' (default until you allow location)' : ' (pinned)') + '. °F and mph from Open-Meteo, refreshed every 20 minutes.'; }
   const T = ldTotals();
   $('ldChecks').innerHTML = '<div class="note">' + T.d + ' of ' + T.n + ' done (' + T.pct + '%).</div>' + LD_GROUPS.map(g => {
     const lk = ldLocked(g);
@@ -6564,6 +6602,7 @@ function ldBuildUI() {
   document.querySelectorAll('[data-ld-preset]').forEach(b => b.onclick = () => { Object.assign(dash.cards, LD_PRESETS[b.dataset.ldPreset]); dash.on = true; saveDash(); refreshPrices(true); refreshWx(false); refreshShifts(true); refreshJarvis(false); ldToast('Layout: ' + b.textContent.trim()); });
   $('rngLdSpeed').oninput = e => { dash.speed = parseFloat(e.target.value); saveDash(); };
   $('ldWxCity').onchange = e => ldFindCity(e.target.value);
+  $('ldWxHere').onclick = ldUseHere;
   ldBuildOrderUI();
   ldBuildShiftUI();
   ldBuildCrewUI();
@@ -6690,7 +6729,7 @@ updateUI();
 renderDash();
 applyLockClasses();
 setTimeout(() => refreshPrices(false), 1500);
-setTimeout(() => refreshWx(false), 1800);
+setTimeout(() => { ldAskLocOnce(); refreshWx(false); }, 1800);
 setTimeout(() => refreshShifts(false), 1200);
 setTimeout(() => refreshJarvis(false), 2200);
 if (!isAgent) {
