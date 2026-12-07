@@ -121,6 +121,42 @@ public class S extends WallpaperService {
                 public String getLocation() {
                     return Loc.last(S.this);
                 }
+
+                // Crew PC heartbeat and upload check on the wallpaper: read-only GET of the two
+                // Google Drive files Colin linked in DASH. Only Google Drive addresses are allowed.
+                @JavascriptInterface
+                public void crewGet(String id, String url) {
+                    new Thread(() -> {
+                        int status = 0;
+                        String out = "";
+                        java.net.HttpURLConnection conn = null;
+                        try {
+                            java.net.URL u = new java.net.URL(url);
+                            String host = u.getHost() == null ? "" : u.getHost().toLowerCase(java.util.Locale.US);
+                            if (!"https".equals(u.getProtocol()) || !(host.equals("drive.usercontent.google.com") || host.equals("drive.google.com") || host.equals("docs.google.com")))
+                                throw new IllegalArgumentException("only Google Drive links");
+                            conn = (java.net.HttpURLConnection) u.openConnection();
+                            conn.setConnectTimeout(15000);
+                            conn.setReadTimeout(30000);
+                            status = conn.getResponseCode();
+                            java.io.InputStream in = status >= 400 ? conn.getErrorStream() : conn.getInputStream();
+                            if (in != null) {
+                                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                                byte[] buf = new byte[8192];
+                                int n;
+                                while ((n = in.read(buf)) > 0 && bo.size() < 512 * 1024) bo.write(buf, 0, n);
+                                in.close();
+                                out = new String(bo.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+                            }
+                        } catch (Exception e) {
+                            out = String.valueOf(e.getMessage());
+                        } finally {
+                            if (conn != null) conn.disconnect();
+                        }
+                        final String js = "window.onHttp&&onHttp(" + org.json.JSONObject.quote(id) + "," + status + "," + org.json.JSONObject.quote(out) + ")";
+                        h.post(() -> { if (walls.contains(wv)) wv.evaluateJavascript(js, null); });
+                    }).start();
+                }
             }, "Android");
             wv.loadUrl("file:///android_asset/a.html?mode=wallpaper");
             walls.add(wv);

@@ -659,6 +659,112 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
 .ldcrewset button.wait em{color:#fbbf24;}
 .ldcrewset button.off{opacity:.6;}
 .ldcrewset button.off em{color:rgba(227,239,231,.5);}
+/* Weekly build Dec 6: crew PC heartbeat, tonight's upload check, Liam's weekend countdown */
+.ldbeat{--hc:#4ade80;}
+.ldbeat.b-late{--hc:#fbbf24;}
+.ldbeat.b-down{--hc:#f87171;border-color:rgba(248,113,113,.55);animation:dIn .7s cubic-bezier(.2,.8,.2,1) both,ldBAlarm calc(1.6s * var(--ldk)) ease-in-out infinite alternate;}
+.ldbeat.b-stale,.ldbeat.b-setup,.ldbeat.b-wait,.ldbeat.b-err{--hc:rgba(227,239,231,.4);}
+.ldbeat .bst{font:700 9px "JetBrains Mono",monospace;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:var(--hc);background:color-mix(in srgb,var(--hc) 16%,transparent);border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);}
+.ldbeat .bwrap{display:flex;align-items:center;gap:14px;margin-top:8px;}
+.ldbeat .heart{position:relative;flex:none;width:54px;height:54px;display:grid;place-items:center;}
+.ldbeat .heart svg{position:relative;z-index:1;width:40px;height:40px;fill:var(--hc);filter:drop-shadow(0 0 6px var(--hc)) drop-shadow(0 0 14px color-mix(in srgb,var(--hc) 60%,transparent));transform-origin:50% 55%;}
+.ldbeat .heart .rip{position:absolute;inset:4px;border-radius:50%;border:2px solid var(--hc);opacity:0;}
+.ldbeat.b-alive .heart svg{animation:ldBLub calc(1.05s * var(--ldk)) ease-in-out infinite;}
+.ldbeat.b-alive .heart .rip{animation:ldBRip calc(2.1s * var(--ldk)) ease-out infinite;}
+.ldbeat.b-alive .heart .r2{animation-delay:calc(1.05s * var(--ldk));}
+.ldbeat.b-late .heart svg{animation:ldBLub calc(2.2s * var(--ldk)) ease-in-out infinite;}
+.ldbeat.b-late .heart .rip{animation:ldBRip calc(4.4s * var(--ldk)) ease-out infinite;}
+.ldbeat.b-down .heart svg{animation:ldBWeak calc(2.8s * var(--ldk)) ease-in-out infinite;}
+.ldbeat.b-wait .heart svg{animation:ldBWait calc(2.4s * var(--ldk)) ease-in-out infinite;}
+.ldbeat .btx{flex:1;min-width:0;}
+.ldbeat .bmain{font:700 15px/1.25 "Sora",-apple-system,sans-serif;color:#e3efe7;}
+.ldbeat .bmain b{color:var(--hc);font-variant-numeric:tabular-nums;}
+.ldbeat .bsub{margin-top:3px;font:600 10.5px/1.35 "IBM Plex Sans",-apple-system,sans-serif;color:rgba(227,239,231,.6);}
+.ldbeat .ekg{display:block;width:100%;height:22px;margin-top:8px;overflow:visible;}
+.ldbeat .ekg path{fill:none;stroke:var(--hc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ldbeat .ekg path.bg{opacity:.16;}
+.ldbeat .ekg path.fg{stroke-dasharray:.22 .78;filter:drop-shadow(0 0 4px var(--hc));animation:ldBEkg calc(2.1s * var(--ldk)) linear infinite;}
+.ldbeat.b-late .ekg path.fg{animation-duration:calc(4.4s * var(--ldk));}
+.ldbeat.b-down .ekg path.fg,.ldbeat.b-stale .ekg path.fg,.ldbeat.b-setup .ekg path.fg,.ldbeat.b-err .ekg path.fg{display:none;}
+.ldbeat.b-down .ekg path.bg{opacity:.5;animation:ldBFlat calc(1.2s * var(--ldk)) steps(2,jump-none) infinite;}
+.ldbeat .bft{margin-top:7px;font:600 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ldbeat .bft b{color:#e3efe7;}
+.ldbeat .bft .warn{color:#fbbf24;}
+@keyframes ldBLub{0%,40%,100%{transform:scale(.92);}10%{transform:scale(1.14);}22%{transform:scale(.98);}30%{transform:scale(1.08);}}
+@keyframes ldBWeak{0%,70%,100%{transform:scale(.88);opacity:.75;}12%{transform:scale(1);opacity:1;}}
+@keyframes ldBWait{0%,100%{opacity:.35;transform:scale(.9);}50%{opacity:.8;transform:scale(1);}}
+@keyframes ldBRip{0%{transform:scale(.7);opacity:.7;}100%{transform:scale(1.7);opacity:0;}}
+@keyframes ldBEkg{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+@keyframes ldBFlat{0%{opacity:.6;}100%{opacity:.2;}}
+@keyframes ldBAlarm{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 0 transparent;}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 28px -6px #f87171;}}
+.ldupl .uchip{font:700 10px "JetBrains Mono",monospace;padding:3px 8px;border-radius:99px;color:#e3efe7;background:color-mix(in srgb,var(--p) 22%,transparent);border:1px solid color-mix(in srgb,var(--p) 50%,transparent);}
+.ldupl .ucd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:7px;font:600 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.6);}
+.ldupl .ucd b{font:800 18px "Sora",-apple-system,sans-serif;color:#e3efe7;font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
+.ldupl .ucd.now b{color:var(--p);animation:ldCBlink calc(1.1s * var(--ldk)) steps(2,jump-none) infinite;}
+.ldupl .utrack{position:relative;height:6px;margin-top:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;}
+.ldupl .utrack i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--p) 30%,transparent),var(--p));box-shadow:0 0 10px var(--p);transition:width 1s linear;}
+.ldupl .utrack i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:ldUSweep calc(2.6s * var(--ldk)) ease-in-out infinite;}
+.ldupl .unext{margin-top:10px;padding:9px 10px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);}
+.ldupl .unext.short{border-color:rgba(251,191,36,.55);animation:ldULit calc(1.5s * var(--ldk)) ease-in-out infinite alternate;}
+.ldupl .unext .ur{display:flex;align-items:center;gap:8px;}
+.ldupl .unext em{flex:none;font:600 8px "JetBrains Mono",monospace;font-style:normal;letter-spacing:1px;text-transform:uppercase;color:rgba(227,239,231,.5);}
+.ldupl .unext .ut{flex:1;min-width:0;font:700 13px "Sora",-apple-system,sans-serif;color:#e3efe7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ldupl .ulen{flex:none;font:800 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:99px;color:#06140c;background:#4ade80;box-shadow:0 0 10px -2px #4ade80;}
+.ldupl .ulen.short{background:#fbbf24;box-shadow:0 0 12px -1px #fbbf24;}
+.ldupl .ulen.unk{background:rgba(255,255,255,.16);color:#e3efe7;box-shadow:none;}
+.ldupl .umeter{position:relative;height:5px;margin-top:8px;border-radius:99px;background:rgba(255,255,255,.08);}
+.ldupl .umeter i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:inherit;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:ldUFill calc(1.3s * var(--ldk)) cubic-bezier(.2,.8,.2,1) both;}
+.ldupl .unext.short .umeter i{background:#fbbf24;box-shadow:0 0 8px #fbbf24;}
+.ldupl .umeter::after{content:"1 hr";position:absolute;right:0;top:-13px;font:600 8px "JetBrains Mono",monospace;color:rgba(227,239,231,.4);}
+.ldupl .uwhy{margin-top:6px;font:600 10px "IBM Plex Sans",-apple-system,sans-serif;color:#fbbf24;}
+.ldupl .uq{display:flex;gap:5px;margin-top:9px;overflow:hidden;}
+.ldupl .uq span{flex:none;display:grid;justify-items:center;gap:2px;min-width:38px;padding:5px 6px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font:700 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.85);animation:ldUIn .6s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(var(--j,0) * 70ms);}
+.ldupl .uq span em{font:600 8px "JetBrains Mono",monospace;font-style:normal;color:#4ade80;}
+.ldupl .uq span.short{border-color:rgba(251,191,36,.7);background:rgba(251,191,36,.12);box-shadow:0 0 10px -3px #fbbf24;animation:ldUIn .6s cubic-bezier(.2,.9,.25,1.2) both,ldULit calc(1.5s * var(--ldk)) ease-in-out infinite alternate;animation-delay:calc(var(--j,0) * 70ms),calc(var(--j,0) * -0.2s);}
+.ldupl .uq span.short em{color:#fbbf24;}
+.ldupl .uq span.unk em{color:rgba(227,239,231,.45);}
+.ldupl .uft{margin-top:8px;font:600 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ldupl .uft b{color:#e3efe7;}
+.ldupl .uft .warn{color:#f87171;}
+.ldupl .hint{margin-top:9px;font:600 11px "IBM Plex Sans",-apple-system,sans-serif;color:rgba(227,239,231,.7);}
+@keyframes ldUSweep{0%{transform:translateX(-100%);}60%,100%{transform:translateX(100%);}}
+@keyframes ldULit{from{box-shadow:0 0 0 0 transparent;}to{box-shadow:0 0 16px -3px #fbbf24;}}
+@keyframes ldUFill{from{width:0;}}
+@keyframes ldUIn{from{opacity:0;transform:translateY(6px) scale(.9);}}
+.ldliam{--qa:#2dd4bf;--qb:#4ade80;--qc:#a78bfa;overflow:hidden;}
+.ldliam::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--qr,0deg),var(--qa),var(--qb),var(--qc),var(--qa));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;pointer-events:none;animation:ldQSpin calc(6s * var(--ldk)) linear infinite;}
+@property --qr{syntax:"<angle>";initial-value:0deg;inherits:false;}
+.ldliam .lsrc{font:600 9px "JetBrains Mono",monospace;color:rgba(227,239,231,.5);}
+.ldliam .lwrap{display:flex;align-items:center;gap:14px;margin-top:8px;}
+.ldliam .lorb{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;font-size:26px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),rgba(6,20,12,.7));box-shadow:0 0 22px -4px var(--qa),inset 0 0 12px rgba(167,139,250,.35);}
+.ldliam .lorb::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from var(--qr,0deg),var(--qa),var(--qb),var(--qc),transparent 70%,var(--qa));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:ldQSpin calc(3s * var(--ldk)) linear infinite;}
+.ldliam .lorb span{animation:ldQFloat calc(3.2s * var(--ldk)) ease-in-out infinite alternate;}
+.ldliam .lcd{flex:1;min-width:0;display:flex;gap:6px;}
+.ldliam .lcd span{flex:1;min-width:0;display:grid;justify-items:center;padding:6px 2px 5px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(167,139,250,.25);box-shadow:inset 0 0 10px -4px var(--qc);}
+.ldliam .lcd b{font:800 20px/1 "Sora",-apple-system,sans-serif;color:#e3efe7;font-variant-numeric:tabular-nums;text-shadow:0 0 10px var(--qa),0 0 18px color-mix(in srgb,var(--qc) 60%,transparent);display:inline-block;}
+.ldliam .lcd b.flip{animation:ldQFlip .45s cubic-bezier(.2,.9,.25,1.2);}
+.ldliam .lcd em{margin-top:3px;font:600 7.5px "JetBrains Mono",monospace;font-style:normal;letter-spacing:1px;text-transform:uppercase;color:rgba(227,239,231,.5);}
+.ldliam .lhere{flex:1;min-width:0;}
+.ldliam .lhere b{display:block;font:800 19px "Sora",-apple-system,sans-serif;background:linear-gradient(90deg,var(--qa),var(--qb),var(--qc),var(--qa));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ldQShine calc(3s * var(--ldk)) linear infinite;}
+.ldliam .lhere small{font:600 10.5px "IBM Plex Sans",-apple-system,sans-serif;color:rgba(227,239,231,.65);}
+.ldliam .lwhen{margin-top:8px;font:600 10.5px "IBM Plex Sans",-apple-system,sans-serif;color:rgba(227,239,231,.7);}
+.ldliam .lwhen b{color:#e3efe7;}
+.ldliam .ldots{display:flex;gap:4px;margin-top:8px;}
+.ldliam .ldots i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.1);}
+.ldliam .ldots i.p{background:linear-gradient(90deg,var(--qa),var(--qb));box-shadow:0 0 6px -1px var(--qb);}
+.ldliam .ldots i.t{background:#e3efe7;box-shadow:0 0 8px var(--qa);animation:ldCBlink calc(1.2s * var(--ldk)) steps(2,jump-none) infinite;}
+.ldliam .ldots i.w{background:linear-gradient(90deg,var(--qc),#c4b5fd);box-shadow:0 0 8px -1px var(--qc);}
+.ldliam .conn{margin-top:9px;}
+@keyframes ldQSpin{to{--qr:360deg;}}
+@keyframes ldQFloat{from{transform:translateY(2px) rotate(-6deg);}to{transform:translateY(-3px) rotate(6deg);}}
+@keyframes ldQFlip{0%{transform:rotateX(90deg);opacity:.2;}100%{transform:none;opacity:1;}}
+@keyframes ldQShine{to{background-position:-200% 0;}}
+#dash.m-calm .ldbeat .heart .rip,#dash.m-calm .ldliam .ldots i.t{animation:none;}
+#dash.m-calm .ldupl .utrack i::after{display:none;}
+#dash.m-off .ldupl .umeter i{width:var(--w);}
+@media (prefers-reduced-motion:reduce){.ldbeat *,.ldupl *,.ldliam *,.ldliam::after{animation:none!important;}}
+.ldlinks label{display:block;margin-top:8px;font-size:12.5px;color:rgba(227,239,231,.8);}
+.ldlinks label small{display:block;margin-bottom:4px;font-size:10.5px;color:rgba(227,239,231,.45);}
 .ldyprow{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:rgba(227,239,231,.8);}
 .ldyprow small{display:block;font-size:10.5px;color:rgba(227,239,231,.45);}
 </style>
@@ -1087,6 +1193,9 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
       <button class="opt-btn" data-dash-card="money">💰 Monetization meter</button>
       <button class="opt-btn" data-dash-card="crew">🤘 Agent crew</button>
       <button class="opt-btn" data-dash-card="order">📣 Tell the crew</button>
+      <button class="opt-btn" data-dash-card="beat">💚 Crew PC heartbeat</button>
+      <button class="opt-btn" data-dash-card="upl">📼 Tonight's upload</button>
+      <button class="opt-btn" data-dash-card="liam">🥽 Liam's weekend</button>
     </div>
     <div class="sec-label">Card order</div>
     <div class="note">Drag a card by its handle, or use the arrows. The switch turns a card on or off. Your order shows on the wallpaper and in the app, and if the screen can't fit everything, cards at the bottom of your list are left out first.</div>
@@ -1142,6 +1251,22 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
     <div class="sec-label">📣 Tell the crew</div>
     <div class="note">Tap the card, or say "Hey Nova, tell the crew to…". Type or speak the order, then Send copies it and opens Agent HQ: paste it into Send to agents and tap Send there. The mic only listens while you tap it.</div>
     <button class="opt-btn" id="ldCrewOpenBtn" style="width:100%">📣 Open Tell the crew</button>
+    <div class="sec-label" id="ldCrewDataSec">💚 Crew PC heartbeat &amp; 📼 Tonight's upload</div>
+    <div class="note">Your crew PC saves <b>ops.json</b> (every couple of minutes) and <b>status.md</b> (about hourly) to Google Drive. Nova reads those two files, read-only, through their share links. In Drive, tap ⋮ on each file, then Share, set General access to "Anyone with the link" as Viewer, copy the link and paste it here. Anyone who has a link can read that file, so keep the links to yourself.</div>
+    <div class="ldlinks">
+      <label><small>ops.json link: heartbeat and when the long upload runs</small><input class="inp" id="ldOpsLink" placeholder="https://drive.google.com/file/d/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label><small>status.md link: which mix posts next and how long it runs</small><input class="inp" id="ldStatusLink" placeholder="https://drive.google.com/file/d/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <button class="opt-btn" id="ldOpsCheck" style="width:100%;margin-top:8px">🔄 Check the crew PC now</button>
+    <div class="note" id="ldOpsNote">The heart beats green while the PC checks in, slows and turns amber when it's late, and goes red if it's been quiet for 45 minutes. Nova checks every 3 minutes while the dashboard is on screen and never sends anything to the PC.</div>
+    <div class="sec-label" id="ldLiamSec">🥽 Liam's weekend</div>
+    <div class="note">The countdown looks for all-day calendar events with this word in the title (only their dates are read). Without calendar access, or more than a month out, it follows the every-other-weekend pattern below.</div>
+    <div class="grid-3" style="margin-top:8px">
+      <input class="inp" id="ldLiamWord" placeholder="Liam" maxlength="24" autocomplete="off" aria-label="Word in the calendar event">
+      <input class="inp" id="ldLiamAnchor" type="date" aria-label="A Friday his weekend starts">
+      <input class="inp" id="ldLiamPick" type="time" aria-label="Pickup time">
+    </div>
+    <div class="note" id="ldLiamNote">Left to right: the word in the event, any Friday his weekend starts, and pickup time (blank counts down to the start of Friday). The pattern repeats every 2 weeks for 3 days.</div>
     <div class="sec-label">Pinned links</div>
     <div class="grid-2" id="ldPinGrid"></div>
     <div class="sec-label">Goals &amp; checklists</div>
@@ -5597,8 +5722,8 @@ window.onUpdate = function (type, text) {
 // favorites and looks don't carry your list and miles around.
 const DASH_KEY = 'novaDash', DASH_PX_KEY = 'novaDashPx2';
 // Card order: the default is the order the cards were built in; dash.order holds Colin's own order from DASH
-const LD_ORDER_DEFAULT = ['prompt', 'greet', 'sky', 'shift', 'wx', 'goals', 'jarvis', 'money', 'crew', 'order', 'wrx', 'clock', 'week', 'prices', 'todo', 'watch', 'pc', 'yt', 'areas', 'cap', 'pins', 'vinyl', 'oil', 'goal'];
-const LD_CARD_NAMES = { prompt: 'Typing prompt', greet: 'Welcome card', sky: 'Living sky clock', wx: 'Weather', goals: 'Goals bar', wrx: 'WRX build & fixes', clock: 'Clock card', week: 'Week calendar', prices: 'Crypto prices', todo: "Today's list", watch: 'Crypto watch list', pc: 'Gaming PC setup', yt: 'YouTube pipeline', areas: 'Progress by area', cap: 'Syllabus cap', pins: 'Pinned links', vinyl: 'Obsidian Dominion vinyl', oil: 'WRX oil change', goal: 'Goal / note', shift: 'Shift strip', jarvis: 'OpenJarvis pulse', money: 'Monetization meter', crew: 'Agent crew', order: 'Tell the crew' };
+const LD_ORDER_DEFAULT = ['prompt', 'greet', 'sky', 'shift', 'liam', 'wx', 'goals', 'jarvis', 'money', 'crew', 'beat', 'upl', 'order', 'wrx', 'clock', 'week', 'prices', 'todo', 'watch', 'pc', 'yt', 'areas', 'cap', 'pins', 'vinyl', 'oil', 'goal'];
+const LD_CARD_NAMES = { prompt: 'Typing prompt', greet: 'Welcome card', sky: 'Living sky clock', wx: 'Weather', goals: 'Goals bar', wrx: 'WRX build & fixes', clock: 'Clock card', week: 'Week calendar', prices: 'Crypto prices', todo: "Today's list", watch: 'Crypto watch list', pc: 'Gaming PC setup', yt: 'YouTube pipeline', areas: 'Progress by area', cap: 'Syllabus cap', pins: 'Pinned links', vinyl: 'Obsidian Dominion vinyl', oil: 'WRX oil change', goal: 'Goal / note', shift: 'Shift strip', jarvis: 'OpenJarvis pulse', money: 'Monetization meter', crew: 'Agent crew', order: 'Tell the crew', beat: 'Crew PC heartbeat', upl: "Tonight's upload", liam: "Liam's weekend" };
 function ldOrderList() { const o = (dash.order || []).filter(k => LD_ORDER_DEFAULT.indexOf(k) >= 0); return o.concat(LD_ORDER_DEFAULT.filter(k => o.indexOf(k) < 0)); }
 // Put the built cards in Colin's order; half-width cards that lose their partner go full width
 function ldSortCards(cards) {
@@ -5612,11 +5737,12 @@ function ldSortCards(cards) {
   close();
   return cards;
 }
-const LD_LIVING = { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 };
+const LD_LIVING = { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 };
 const DASH_DEFAULTS = { motion: 'full', speed: 1, wxCity: 'Walker, Louisiana', wxLat: 30.488, wxLon: -90.862, wxAuto: true, wxV: 0, wxAsked: false, pins: ['a-homebase', 'a-fbo', 'a-career', 'a-tune'], checks: { 'g-tune': 1, 'g-cmc1': 1 }, win: null, ldv: 0, on: false, pos: 'mid', dense: false, gclock: true, lockAnim: true, lockCards: false, lockClock: false, lockDim: 0.3, op: 0.45, blur: 14, rad: 22, coins: 'xrp, hbar', goal: '', todos: [], oil: { now: '', last: '', every: 5000 },
   shiftTheme: true, words: { work: 'Work', off: 'OFF', wknd: 'Weekend' }, jvRepo: 'open-jarvis/OpenJarvis', jvKind: 'all',
   ypp: { subs: '', hours: '', shorts: '', t: 0, ms: 0 }, crewSt: { social: 'wait', zapier: 'off' }, crewOrders: [],
-  cards: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, greet: 1, clock: 0, week: 1, prices: 1, todo: 1, oil: 1, goal: 1, prompt: 1, sky: 1, wx: 1, goals: 1, wrx: 1, areas: 0, watch: 0, pc: 0, yt: 0, pins: 0, vinyl: 1, cap: 0 } };
+  opsLink: '', statusLink: '', liam: { word: 'Liam', anchor: '2026-12-11', every: 14, len: 3, pick: '' },
+  cards: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, greet: 1, clock: 0, week: 1, prices: 1, todo: 1, oil: 1, goal: 1, prompt: 1, sky: 1, wx: 1, goals: 1, wrx: 1, areas: 0, watch: 0, pc: 0, yt: 0, pins: 0, vinyl: 1, cap: 0 } };
 const COIN_IDS = { xrp: 'ripple', hbar: 'hedera-hashgraph', btc: 'bitcoin', eth: 'ethereum', sol: 'solana', doge: 'dogecoin', ada: 'cardano', xlm: 'stellar', link: 'chainlink', ltc: 'litecoin', dot: 'polkadot', avax: 'avalanche-2', shib: 'shiba-inu', bnb: 'binancecoin', sui: 'sui' };
 const CC_URL = 'https://claude.ai/artifact/8P38KRZjgFbQUCc8vNc6ND';
 const DASH_APPS = ['🌌', '🫧', '🧭', '📺', '🏎️', '🐾'];
@@ -5653,6 +5779,13 @@ function loadDash() {
     if (d.order.length) [['money', 'jarvis'], ['crew', 'money'], ['order', 'crew']].forEach(([k, after]) => { if (d.order.indexOf(k) >= 0) return; const i = d.order.indexOf(after); d.order.splice(i >= 0 ? i + 1 : d.order.length, 0, k); });
     d.ldv = 3;
   }
+  d.liam = Object.assign({}, DASH_DEFAULTS.liam, d.liam || {});
+  // Weekly build Dec 6: with his own card order, Liam's weekend goes under the shift strip and the
+  // heartbeat and upload check go under the agent crew, once
+  if ((d.ldv || 0) < 4) {
+    if (d.order.length) [['liam', 'shift'], ['beat', 'crew'], ['upl', 'beat']].forEach(([k, after]) => { if (d.order.indexOf(k) >= 0) return; const i = d.order.indexOf(after); d.order.splice(i >= 0 ? i + 1 : d.order.length, 0, k); });
+    d.ldv = 4;
+  }
   return d;
 }
 let dash = loadDash();
@@ -5688,10 +5821,10 @@ function dashClockHTML() {
 function dashGlassClock() { try { return !!(dash && dash.on && dash.gclock && !isAgent); } catch (e) { return false; } }
 // Keep the cards clear of Nova's clock: move them below (or above) it, and shrink them to fit if needed
 // Cards hidden first when the screen can't fit them all (last in the list goes first)
-const LD_HIDE_ORDER = ['sky', 'shift', 'wx', 'goals', 'jarvis', 'money', 'crew', 'wrx', 'prices', 'prompt', 'order', 'vinyl', 'greet', 'clock', 'week', 'todo', 'oil', 'goal', 'yt', 'pc', 'watch', 'areas', 'cap', 'pins'];
+const LD_HIDE_ORDER = ['sky', 'shift', 'wx', 'goals', 'jarvis', 'money', 'crew', 'beat', 'upl', 'wrx', 'prices', 'prompt', 'order', 'liam', 'vinyl', 'greet', 'clock', 'week', 'todo', 'oil', 'goal', 'yt', 'pc', 'watch', 'areas', 'cap', 'pins'];
 const LD_MIN_SCALE = 0.9;
 function ldCardKey(h) {
-  const M = [['class="dcard ldc ldmoney', 'money'], ['class="dcard ldc ldcrew', 'crew'], ['class="dcard ldc ldorder', 'order'], ['class="dcard ldc ldshift', 'shift'], ['class="dcard ldc ldjv', 'jarvis'], ['class="ldterm"', 'prompt'], ['class="dgreet"', 'greet'], ['ldsky', 'sky'], ['ldwx', 'wx'], ['>Goals</span>', 'goals'], ['WRX build', 'wrx'], ['id="dashClock"', 'clock'],
+  const M = [['class="dcard ldc ldbeat', 'beat'], ['class="dcard ldc ldupl', 'upl'], ['class="dcard ldc ldliam', 'liam'], ['class="dcard ldc ldmoney', 'money'], ['class="dcard ldc ldcrew', 'crew'], ['class="dcard ldc ldorder', 'order'], ['class="dcard ldc ldshift', 'shift'], ['class="dcard ldc ldjv', 'jarvis'], ['class="ldterm"', 'prompt'], ['class="dgreet"', 'greet'], ['ldsky', 'sky'], ['ldwx', 'wx'], ['>Goals</span>', 'goals'], ['WRX build', 'wrx'], ['id="dashClock"', 'clock'],
     ['class="dweek"', 'week'], [' price</span>', 'prices'], ['class="dtodo"', 'todo'], ['📈', 'watch'], ['🖥️', 'pc'], ['🎵', 'yt'], ['Progress by area', 'areas'], ['ldcap', 'cap'],
     ['ldpins', 'pins'], ['ldvin', 'vinyl'], ['WRX oil change', 'oil'], ['>Goal</span>', 'goal']];
   const m = M.find(x => h.indexOf(x[0]) >= 0); return m ? m[1] : '';
@@ -5820,9 +5953,9 @@ const LD_PINS = [['a-homebase', '🏠', 'Home Base', 'KbGyM5nYNdaZMzVqiWCrAb'], 
   ['a-tasks', '🗂️', 'Tasks', 'S987Ky37y366xL8QZDc4jF'], ['a-offgrid', '🌾', 'Off-grid', 'X4ukcvaBwPfB383AMzq7Hy'], ['a-blackout', '🔦', 'Blackout kit', '8x7zhTpt8FaFxmc9wfZfoo'], ['a-greymane', '🐺', 'Greymane', 'N12e5AAsF6YKfda3FCK6zw']];
 const LD_SYLLABUS = LD_ART + 'BG8atNYaNc5sLPdqYqvNpJ';
 const LD_PRESETS = {
-  living: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 },
-  classic: { shift: 1, jarvis: 0, money: 1, crew: 0, order: 0, prompt: 0, greet: 1, sky: 0, clock: 0, week: 1, wx: 0, goals: 0, wrx: 0, prices: 1, todo: 1, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 0, cap: 0, oil: 1, goal: 1 },
-  all: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, prompt: 1, greet: 1, sky: 1, clock: 0, week: 1, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 1, watch: 1, pc: 1, yt: 1, areas: 1, pins: 1, vinyl: 1, cap: 1, oil: 1, goal: 1 }
+  living: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 },
+  classic: { shift: 1, jarvis: 0, money: 1, crew: 0, order: 0, beat: 1, upl: 0, liam: 1, prompt: 0, greet: 1, sky: 0, clock: 0, week: 1, wx: 0, goals: 0, wrx: 0, prices: 1, todo: 1, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 0, cap: 0, oil: 1, goal: 1 },
+  all: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, prompt: 1, greet: 1, sky: 1, clock: 0, week: 1, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 1, watch: 1, pc: 1, yt: 1, areas: 1, pins: 1, vinyl: 1, cap: 1, oil: 1, goal: 1 }
 };
 let ldStill = false, ldJust = '', ldPrevW = {}, ldSeenWin = (dash.win && dash.win.t) || 0, ldLastMin = -1;
 function ldOpen(u) { if (hasNative('openUrl')) Android.openUrl(u); else window.open(u, '_blank'); }
@@ -5894,6 +6027,7 @@ function ldCardsTop(out, C) {
       '<div class="ldst' + (+p.ss >= 50 ? ' low' : '') + '" id="ldSecT"><i style="--w:' + (+p.ss / 59 * 100).toFixed(1) + '%"></i></div></div>');
   }
   if (C.shift) ldShiftCard(out);
+  if (C.liam) ldLiamCard(out);
   if (C.wx) {
     const w = readJson(LD_WX_KEY), c = w.data;
     const k = c ? ldWxKind(c.code, c.day) : 'partsun';
@@ -5912,6 +6046,8 @@ function ldCardsTop(out, C) {
   if (C.jarvis) ldJarvisCard(out);
   if (C.money) ldMoneyCard(out);
   if (C.crew) ldCrewCard(out);
+  if (C.beat) ldBeatCard(out);
+  if (C.upl) ldUplCard(out);
   if (C.order) ldOrderCard(out);
   if (C.wrx) {
     const fix = ldGroup('fix'), stages = ['build1', 'build2', 'build3'].map(ldGroup), cur = stages.find(g => ldDone(g) < g.items.length);
@@ -6131,6 +6267,8 @@ function ldCardSwitched(k) {
   if (!dash.cards[k]) return;
   if (k === 'shift') { if (hasNative('calendarStatus') && ldCalStatus() !== 'granted') ldCalConnect(); else refreshShifts(true); }
   if (k === 'jarvis') refreshJarvis(true);
+  if (k === 'beat' || k === 'upl') refreshCrewOps(true);
+  if (k === 'liam') { if (hasNative('calendarStatus') && ldCalStatus() !== 'granted') ldCalConnect(); else refreshLiam(true); }
 }
 // ===== Weekly build Nov 29: monetization meter, agent crew tile, Tell the crew =====
 const LD_HQ = LD_ART + 'YY82SvHH6UMqu7Kiv7UXrk';
@@ -6356,6 +6494,293 @@ function ldRenderCrewUI() {
   $('ldCrewSet').innerHTML = LD_CREW.map(a => { const s = ldCrewSt(a[0]); return '<button class="' + s + '" data-crewset="' + a[0] + '">' + dashEsc(a[2]) + '<em>' + ({ live: '● Live', wait: '◐ Waiting on you', off: '○ Paused' })[s] + '</em></button>'; }).join('');
   if ($('crewSheet') && $('crewSheet').classList.contains('open')) ldCrewRenderSheet();
 }
+
+// ===== Weekly build Dec 6: crew PC heartbeat, tonight's upload check, Liam's weekend countdown =====
+// The crew PC writes ops.json (every couple of minutes) and status.md (about hourly) to Google Drive.
+// Nova reads them, read-only, through the share links Colin pastes in DASH. Nothing is ever sent to the PC,
+// and nothing here touches the mic, audio, notifications or alarms.
+var LD_OPS_KEY = 'novaCrewOps', LD_LIAM_KEY = 'novaLiam';
+var ldOpsBusy = false, ldBeatLast = '';
+function ldDriveUrl(s) {
+  s = String(s || '').trim(); if (!s) return '';
+  const m = /\/d\/([\w-]{20,})/.exec(s) || /[?&]id=([\w-]{20,})/.exec(s) || /^([\w-]{25,})$/.exec(s);
+  if (m) return 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t';
+  return /^https:\/\/[^\s]+$/i.test(s) ? s : '';
+}
+// The app reads through its own bridge; the wallpaper has a Drive-only reader of its own
+function ldCrewGet(url) {
+  if (hasNative('httpGet')) return httpGet(url, {});
+  if (hasNative('crewGet')) return new Promise(resolve => { const id = 'w' + (++httpSeq); pendingHttp[id] = resolve; Android.crewGet(id, url); });
+  return httpGet(url, {});
+}
+// The PC writes its own local time with no zone (Central, same as the phone)
+function ldLocalTs(s) {
+  s = String(s || ''); const m = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d))?/.exec(s); if (!m) return 0;
+  if (/(z|[+-]\d\d:?\d\d)$/i.test(s)) { const t = Date.parse(s); return isFinite(t) ? t : 0; }
+  return new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)).getTime();
+}
+function ldParseOps(txt) {
+  const j = JSON.parse(txt); if (!j || typeof j !== 'object' || !j.updated) throw new Error('not ops');
+  const A = j.agents || {}, up = A.upLong || {}, lv = j.levels || {}, mins = {};
+  (j.activity || []).forEach(a => { const m = /^mix (\d+) - (.+?) \((\d+(?:\.\d+)?) min/i.exec(String(a && a.msg || '')); if (m && mins[+m[1]] == null) mins[+m[1]] = +m[3]; });
+  return { upd: ldLocalTs(j.updated), longNext: ldLocalTs(up.next), longLast: ldLocalTs(up.finished || up.last), longTitle: String(up.title || '').slice(0, 140),
+    mixQ: lv.mix_queue ? +lv.mix_queue.v : null, today: lv.uploads_today ? +lv.uploads_today.v : null,
+    bad: Object.keys(A).filter(k => /failed|stalled|error/i.test(String(A[k] && A[k].state || ''))).slice(0, 4), mins: mins };
+}
+function ldParseStatus(txt) {
+  txt = String(txt || '').replace(/\\([\\#_\-[\]()*.>|!])/g, '$1');
+  const q = /Long\/mix files:\s*\d+\s*:\s*([^\n]+)/i.exec(txt), mins = {};
+  let m;
+  const r1 = /queued (\d+) - .+?\.(?:mp4|mkv|mov)\s*:\s*(\d+(?:\.\d+)?) min/gi; while ((m = r1.exec(txt))) mins[+m[1]] = +m[2];
+  const r2 = /\bmix (\d+) - .+? \((\d+(?:\.\d+)?) min/gi; while ((m = r2.exec(txt))) mins[+m[1]] = +m[2];
+  const queue = (q ? q[1].split(';') : []).map(f => {
+    const x = /^\s*(\d+)\s*-\s*(.+?)(?:\.(?:mp4|mkv|mov))?\s*$/i.exec(f); if (!x) return null;
+    const n = +x[1], inName = /(\d+(?:\.\d+)?)\s*min/i.exec(x[2]);
+    return { n: n, name: x[2].trim().slice(0, 80), min: mins[n] != null ? mins[n] : inName ? +inName[1] : null };
+  }).filter(Boolean).sort((a, b) => a.n - b.n);
+  const u = /Updated:\s*(\d{4}-\d\d-\d\d[ T]\d\d:\d\d)/i.exec(txt);
+  return { queue: queue, supd: u ? ldLocalTs(u[1]) : 0 };
+}
+function ldDriveErr(r) {
+  if (!r || !r.status) return "Couldn't reach Google Drive";
+  if (r.status === 401 || r.status === 403 || /^\s*<(!doctype|html)/i.test(r.body || '')) return "Drive won't share that file yet. Set it to Anyone with the link";
+  if (r.status === 404) return "Drive couldn't find that file. Check the link";
+  if (r.status >= 400) return 'Drive answered ' + r.status;
+  return '';
+}
+function ldOpsKey() { return ldDriveUrl(dash.opsLink) + '|' + ldDriveUrl(dash.statusLink); }
+function ldOps() { const c = readJson(LD_OPS_KEY); return c.key === ldOpsKey() ? c : {}; }
+function refreshCrewOps(force) {
+  if (isAgent || !dash.on || !(dash.cards.beat || dash.cards.upl) || ldOpsBusy) return;
+  const u1 = ldDriveUrl(dash.opsLink), u2 = ldDriveUrl(dash.statusLink); if (!u1 && !u2) return;
+  const key = u1 + '|' + u2, c = readJson(LD_OPS_KEY);
+  if (!force && c.t && c.key === key && Date.now() - c.t < 3 * 60 * 1000) return;
+  ldOpsBusy = true;
+  const get = u => u ? ldCrewGet(u) : Promise.resolve(null);
+  // status.md only changes about hourly, so it's read every 15 minutes
+  const wantS = u2 && dash.cards.upl && (force || c.key !== key || !c.sT || Date.now() - c.sT > 15 * 60 * 1000);
+  Promise.all([get(u1), wantS ? get(u2) : Promise.resolve(null)]).then(([a, b]) => {
+    ldOpsBusy = false;
+    const o = readJson(LD_OPS_KEY).key === key ? readJson(LD_OPS_KEY) : { key: key };
+    o.t = Date.now();
+    if (a) { const e = ldDriveErr(a); o.err = e; if (!e) { try { Object.assign(o, ldParseOps(a.body)); o.tOk = Date.now(); } catch (x) { o.err = "That link isn't the crew's ops.json"; } } }
+    if (b) {
+      o.sT = Date.now(); const e = ldDriveErr(b); o.serr = e;
+      if (!e) { const st = ldParseStatus(b.body); if (st.queue.length || st.supd) { o.queue = st.queue; o.supd = st.supd; o.sOk = Date.now(); } else o.serr = "That link isn't the crew's status.md"; }
+    }
+    try { localStorage.setItem(LD_OPS_KEY, JSON.stringify(o)); } catch (x) {}
+    ldBeatCheck(); renderDash(); renderDashUI();
+  }).catch(() => { ldOpsBusy = false; });
+}
+setInterval(() => { if (!paused) refreshCrewOps(false); }, 60 * 1000);
+(function () { const r = window.onAppResume; window.onAppResume = function () { if (r) r(); refreshCrewOps(false); refreshLiam(false); }; })();
+function ldSince(ms) {
+  const m = Math.max(0, Math.round(ms / 60000));
+  if (m < 1) return 'under a minute';
+  if (m < 60) return m + ' min';
+  const h = Math.floor(m / 60), d = Math.floor(h / 24);
+  return d ? d + 'd ' + (h % 24) + 'h' : h + 'h ' + String(m % 60).padStart(2, '0') + 'm';
+}
+function ldClock(t) { const d = new Date(t), td = new Date(); const tm = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !cfg.clock.h24 }); return d.toDateString() === td.toDateString() ? tm : d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + tm; }
+// alive: checked in within 12 minutes; late: within 45; down: quieter than that.
+// If Nova itself hasn't reached Drive for 20 minutes it says so instead of guessing red.
+function ldBeat() {
+  const c = ldOps(), now = Date.now();
+  if (!ldDriveUrl(dash.opsLink)) return { s: 'setup', c: c };
+  if (!c.tOk) return { s: c.err ? 'err' : 'wait', c: c };
+  if (!c.upd) return { s: 'err', c: Object.assign({}, c, { err: "ops.json has no time in it" }) };
+  const age = now - c.upd, seen = now - c.tOk;
+  if (seen > 20 * 60 * 1000) return { s: 'stale', c: c, age: age, seen: seen };
+  return { s: age < 12 * 60000 ? 'alive' : age < 45 * 60000 ? 'late' : 'down', c: c, age: age, seen: seen };
+}
+// One toast when the PC drops or comes back (app only, never a sound or notification)
+function ldBeatCheck() {
+  const s = ldBeat().s, was = ldBeatLast; ldBeatLast = s;
+  if (isWall || !was || !dash.on || !dash.cards.beat) return;
+  if (s === 'down' && (was === 'alive' || was === 'late')) ldToast('💔 Crew PC went quiet');
+  if ((s === 'alive' || s === 'late') && (was === 'down' || was === 'stale')) { ldToast('💚 Crew PC is back online'); ldSparks(innerWidth / 2, innerHeight * 0.38, 24); }
+}
+var LD_HEART = 'M12 21.2s-7.6-4.7-9.7-9.4C.8 8.4 2.9 4.4 6.7 4.4c2.2 0 3.6 1.3 5.3 3.3 1.7-2 3.1-3.3 5.3-3.3 3.8 0 5.9 4 4.4 7.4C19.6 16.5 12 21.2 12 21.2z';
+var LD_CREW_NAME = { music: 'Music', art: 'Art', inbox: 'Inbox', library: 'Library', longform: 'Mixes', upShorts: 'Shorts uploader', upLong: 'Long uploader', promo: 'Promo', stats: 'Stats', status: 'Status', backup: 'Backup brain', router: 'AI router', commands: 'Commands' };
+function ldBeatCard(out) {
+  const B = ldBeat(), c = B.c, s = B.s;
+  const chip = { alive: '● online', late: '◐ running late', down: '✕ offline', stale: '? not checked', setup: 'not linked', wait: 'checking…', err: "can't read" }[s];
+  let main = '', sub = '', foot = '';
+  if (s === 'alive' || s === 'late') {
+    main = 'Last seen <b data-ago="' + c.upd + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>';
+    sub = s === 'late' ? 'Slower than usual. It normally checks in every couple of minutes.' : 'Checking in every couple of minutes';
+  } else if (s === 'down') {
+    main = 'Quiet for <b data-ago="' + c.upd + '">' + ldSince(B.age) + '</b>';
+    sub = 'Last heard ' + ldClock(c.upd) + '. Check sleep, power or a Windows update restart.';
+  } else if (s === 'stale') {
+    main = 'Last heard <b data-ago="' + c.upd + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>';
+    sub = "Nova hasn't reached Drive since " + ldClock(c.tOk) + (isWall ? '. Opening Nova checks again.' : '. Checking again…');
+  } else if (s === 'setup') {
+    main = 'Link the crew PC';
+    sub = isWall ? "Paste ops.json's share link in Nova Studio, DASH tab." : "Tap to paste ops.json's share link.";
+  } else if (s === 'err') { main = "Can't read the heartbeat"; sub = dashEsc(c.err || '') + (isWall ? '' : '. Tap to check the link.'); }
+  else { main = 'Listening for the crew PC…'; sub = 'Reading ops.json from Drive'; }
+  if (c.tOk && s !== 'setup') {
+    const bad = (c.bad || []).map(k => LD_CREW_NAME[k] || k);
+    foot = bad.length ? '<span class="warn">⚠ ' + dashEsc(bad.join(', ')) + (bad.length > 1 ? ' need' : ' needs') + ' a look</span>'
+      : '<b>' + (c.today != null ? c.today : '–') + '</b> uploads today · <b>' + (c.mixQ != null ? c.mixQ : '–') + '</b> mixes queued';
+  }
+  const tap = isWall ? '"' : ' ldtap" data-ldact="' + (s === 'setup' || s === 'err' ? 'opsset' : 'beat') + '"';
+  out.push('<div class="dcard ldc ldbeat b-' + s + tap + '><div class="dhead"><span class="dlbl">💚 Crew PC · NuMetal</span><span class="bst">' + chip + '</span></div>' +
+    '<div class="bwrap"><div class="heart"><span class="rip"></span><span class="rip r2"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + LD_HEART + '"/></svg></div>' +
+    '<div class="btx"><div class="bmain">' + main + '</div><div class="bsub">' + sub + '</div></div></div>' +
+    '<svg class="ekg" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path class="bg" vector-effect="non-scaling-stroke" d="' + (s === 'down' ? 'M0 12 H200' : LD_EKG) + '"/><path class="fg" pathLength="1" vector-effect="non-scaling-stroke" d="' + LD_EKG + '"/></svg>' +
+    (foot ? '<div class="bft">' + foot + '</div>' : '') + '</div>');
+}
+
+// Tonight's upload: the long-form slot (9 PM on the crew schedule), what's next in line and how long it runs.
+// Anything under an hour lights up amber, since his rule is full-hour long-form uploads only.
+function ldUplSlot(c) {
+  const now = Date.now();
+  if (c.longNext && c.longNext > now - 20 * 60000) return c.longNext;
+  const t = ldCrewMins((LD_CREW_DAILY.find(x => x[1] === 'upLong') || ['9:00 PM'])[0]), d = new Date();
+  d.setHours(Math.floor(t / 60), t % 60, 0, 0);
+  if (d.getTime() < now - 20 * 60000) d.setDate(d.getDate() + 1);
+  return d.getTime();
+}
+function ldUplShort(m) { return m != null && m < 59.5; }
+function ldUplLen(m) { return m == null ? '?' : m >= 10 ? Math.round(m) + ' min' : m.toFixed(1).replace(/\.0$/, '') + ' min'; }
+function ldUplCard(out) {
+  const c = ldOps(), slot = ldUplSlot(c), now = Date.now(), d = new Date(slot), today = d.toDateString() === new Date().toDateString();
+  const hasS = !!ldDriveUrl(dash.statusLink), Q = (c.queue || []).map(x => Object.assign({}, x, { min: x.min != null ? x.min : c.mins && c.mins[x.n] != null ? c.mins[x.n] : null }));
+  const nx = Q[0], posting = slot <= now, beat = ldBeat().s;
+  const pct = Math.max(2, Math.min(100, 100 - (slot - now) / (24 * 3600 * 1000) * 100));
+  let h = '<div class="dcard ldc ldupl' + (isWall ? '"' : ' ldtap" data-ldact="' + (hasS && nx ? 'beat' : 'opsset') + '"') + '><div class="dhead"><span class="dlbl">📼 ' + (today ? "Tonight's" : d.getDate() === new Date(now + 864e5).getDate() ? "Tomorrow's" : d.toLocaleDateString('en-US', { weekday: 'long' }) + "'s") + ' long upload</span><span class="uchip">' +
+    d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !cfg.clock.h24 }) + '</span></div>' +
+    '<div class="ucd' + (posting ? ' now' : '') + '"><span>' + (posting ? 'Posting now' : 'Posts in') + '</span><b id="ldUplCd" data-t="' + slot + '">' + (posting ? '● live' : ldDur(slot - now)) + '</b></div>' +
+    '<div class="utrack"><i style="--w:' + pct.toFixed(1) + '%"></i></div>';
+  if (nx) {
+    const sh = ldUplShort(nx.min), w = nx.min == null ? 0 : Math.min(100, nx.min / 60 * 100);
+    h += '<div class="unext' + (sh ? ' short' : '') + '"><div class="ur"><em>Next in line</em><span class="ut">' + dashEsc(nx.name) + '</span><span class="ulen ' + (nx.min == null ? 'unk' : sh ? 'short' : 'ok') + '">' + ldUplLen(nx.min) + '</span></div>' +
+      '<div class="umeter"><i style="--w:' + w.toFixed(1) + '%"></i></div>' +
+      (sh ? '<div class="uwhy">⚠ Under an hour. Your rule says hold short mixes and stitch them into a full hour.</div>' : nx.min == null ? '<div class="uwhy" style="color:rgba(227,239,231,.55)">Length not in the PC\'s recent log yet</div>' : '') + '</div>';
+    const rest = Q.slice(1, 8);
+    if (rest.length) h += '<div class="uq">' + rest.map((x, i) => '<span class="' + (x.min == null ? 'unk' : ldUplShort(x.min) ? 'short' : 'ok') + '" style="--j:' + i + '">' + String(x.n).padStart(2, '0') + '<em>' + (x.min == null ? '?' : ldUplLen(x.min).replace(' min', 'm')) + '</em></span>').join('') + '</div>';
+    const nShort = Q.filter(x => ldUplShort(x.min)).length;
+    h += '<div class="uft">' + (beat === 'down' ? '<span class="warn">✕ Crew PC is offline, so this slot gets missed</span>'
+      : '<b>' + Q.length + '</b> waiting · <b>' + nShort + '</b> under an hour' + (c.supd ? ' · as of ' + ldClock(c.supd) : '')) + '</div>';
+  } else if (hasS && c.serr) h += '<div class="hint">' + dashEsc(c.serr) + '.</div>';
+  else if (hasS && c.sOk) h += '<div class="hint">No mixes waiting in the ready folder. Nothing posts until the crew makes one.</div>';
+  else if (hasS) h += '<div class="hint">Reading the mix queue…</div>';
+  else h += '<div class="hint">' + (isWall ? "Link the crew's status.md in Nova Studio, DASH tab, to see which mix posts and how long it runs." : "Tap to link the crew's status.md and see which mix posts and how long it runs.") + '</div>';
+  out.push(h + '</div>');
+}
+
+// Liam's weekend: from the phone calendar (all-day events with "Liam" in the title; only their dates are read),
+// falling back to the every-other-weekend pattern set in DASH
+function ldLiamWord() { return String(dash.liam.word || '').trim() || 'Liam'; }
+function refreshLiam(force) {
+  if (isAgent || !dash.on || !dash.cards.liam || !hasNative('getShifts')) return;
+  const key = ldLiamWord() + '@' + ldYmd(new Date()), c = readJson(LD_LIAM_KEY);
+  if (!force && c.t && c.key === key && Date.now() - c.t < (c.perm ? 15 * 60 * 1000 : 60 * 1000)) return;
+  let j; try { j = JSON.parse(Android.getShifts(31, '', '', ldLiamWord())); } catch (e) { return; }
+  const nv = { t: Date.now(), key: key, perm: !!j.perm, days: j.days || {} };
+  const changed = JSON.stringify([!!c.perm, c.days || {}, c.key]) !== JSON.stringify([nv.perm, nv.days, nv.key]);
+  try { localStorage.setItem(LD_LIAM_KEY, JSON.stringify(nv)); } catch (e) {}
+  if (changed) { renderDash(); renderDashUI(); }
+}
+setInterval(() => { if (!paused) refreshLiam(false); }, 60 * 1000);
+(function () { const p = window.onCalPerm; window.onCalPerm = function (ok) { if (p) p(ok); refreshLiam(true); }; })();
+function ldLiamPickMins() { const m = /^(\d{1,2}):(\d\d)/.exec(String(dash.liam.pick || '')); return m ? Math.min(23, +m[1]) * 60 + Math.min(59, +m[2]) : 0; }
+function ldLiamNext() {
+  const c = readJson(LD_LIAM_KEY), n = new Date(), L = dash.liam;
+  const mk = (off, len, src) => {
+    const s0 = ldDayAt(n, off), start = new Date(s0.getTime()); start.setMinutes(ldLiamPickMins());
+    const end = ldDayAt(n, off + len);
+    return { off: off, len: len, src: src, day0: s0, start: start, end: end, here: n >= start && n < end, day: Math.max(1, Math.min(len, Math.round((ldDayAt(n, 0) - s0) / 864e5) + 1)) };
+  };
+  if (c.perm && c.key === ldLiamWord() + '@' + ldYmd(n) && c.days) {
+    const on = i => !!((c.days[ldYmd(ldDayAt(n, i))] || 0) & 4);
+    let i = 0; while (i < 32 && !on(i)) i++;
+    if (i < 32) {
+      let s = i; while (s > -6 && on(s - 1)) s--;
+      let e = i; while (e < 40 && on(e + 1)) e++;
+      const v = mk(s, e - s + 1, 'cal');
+      if (n < v.end) return v;
+    }
+  }
+  const a = /^(\d{4})-(\d\d)-(\d\d)$/.exec(L.anchor || ''); if (!a) return null;
+  const every = Math.max(7, Math.min(28, +L.every || 14)), len = Math.max(1, Math.min(6, +L.len || 3));
+  const diff = Math.round((ldDayAt(n, 0) - new Date(+a[1], a[2] - 1, +a[3])) / 864e5);
+  let off = -(((diff % every) + every) % every);
+  if (-off >= len) off += every;
+  return mk(off, len, 'pattern');
+}
+function ldLiamParts(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; }
+function ldLiamCard(out) {
+  const v = ldLiamNext(), c = readJson(LD_LIAM_KEY), n = new Date();
+  let h = '<div class="dcard ldc ldliam' + (isWall ? '"' : ' ldtap" data-ldact="' + (v ? 'liam' : 'liamset') + '"') + '><div class="dhead"><span class="dlbl">🥽 Liam\'s weekend</span>' +
+    (v ? '<span class="lsrc">' + (v.src === 'cal' ? '📅 from your calendar' : '↻ every other weekend') + '</span>' : '') + '</div>';
+  if (!v) h += '<div class="lwhen">Set a Friday his weekend starts in DASH, or connect your calendar.</div>';
+  else if (v.here) {
+    h += '<div class="lwrap"><div class="lorb"><span>🎮</span></div><div class="lhere"><b>Liam\'s here</b><small>Day ' + v.day + ' of ' + v.len + ' · <span id="ldLiamCd" data-t="' + v.end.getTime() + '" data-here="1">' + ldDur(v.end - n) + '</span> left</small></div></div>';
+  } else {
+    const p = ldLiamParts(v.start - n);
+    h += '<div class="lwrap"><div class="lorb"><span>🥽</span></div><div class="lcd" id="ldLiamCd" data-t="' + v.start.getTime() + '">' +
+      [['days', p[0]], ['hrs', p[1]], ['min', p[2]], ['sec', p[3]]].map((x, i) => '<span><b data-u="' + i + '">' + (i ? String(x[1]).padStart(2, '0') : x[1]) + '</b><em>' + x[0] + '</em></span>').join('') + '</div></div>';
+    h += '<div class="lwhen">' + (v.off === 1 ? '<b>Tomorrow</b>' : v.off === 0 ? '<b>Today</b>' : '<b>' + v.day0.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + '</b>') +
+      (ldLiamPickMins() ? ' at ' + v.start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !cfg.clock.h24 }) : '') + ' · ' + v.len + ' day' + (v.len > 1 ? 's' : '') + ' together</div>';
+  }
+  // Two weeks as dots: where today sits between his weekends
+  if (v) {
+    const every = v.src === 'cal' ? 14 : Math.max(7, Math.min(28, +dash.liam.every || 14)), lastStart = v.here ? v.off : v.off - every;
+    h += '<div class="ldots">' + Array.from({ length: every }, (_, i) => { const rel = lastStart + i, cls = rel === 0 ? 't' : rel < v.len + lastStart ? 'w' : rel < 0 ? 'p' : ''; return '<i class="' + cls + '"></i>'; }).join('') + '</div>';
+  }
+  if (!isWall && v && v.src !== 'cal' && !c.perm && hasNative('requestCalendar')) h += '<button class="conn ldtap" data-ldact="cal">' + (ldCalDenied ? '⚙️ Allow Calendar in Settings' : '📅 Use my calendar') + '</button>';
+  out.push(h + '</div>');
+}
+function ldLiamTap(el) {
+  const v = ldLiamNext(); if (!v) { ldOpenDashSec('ldLiamSec'); return; }
+  const r = el.getBoundingClientRect(), days = Math.ceil((v.start - Date.now()) / 864e5);
+  ldToast(v.here ? '🎮 Enjoy the weekend with Liam' : days <= 1 ? '🥽 Liam\'s weekend starts ' + (v.off === 0 ? 'today' : 'tomorrow') + '!' : '🥽 ' + days + ' days till Liam\'s weekend');
+  ldSparks(r.left + r.width / 2, r.top + r.height / 2, 26);
+}
+// Countdowns tick every second; the heartbeat's "ago" and its state every 30 seconds
+function ldTickWeekly() {
+  if (paused || isAgent || !dash.on) return;
+  const u = $('ldUplCd');
+  if (u) { const ms = +u.dataset.t - Date.now(); if (ms <= 0 && (!/live/.test(u.textContent) || ms < -20 * 60000)) { renderDash(); return; } if (ms > 0) u.textContent = ldDur(ms); }
+  const l = $('ldLiamCd'); if (!l) return;
+  const ms = +l.dataset.t - Date.now();
+  if (ms <= 0) { renderDash(); return; }
+  if (l.dataset.here) { l.textContent = ldDur(ms); return; }
+  const p = ldLiamParts(ms);
+  l.querySelectorAll('b[data-u]').forEach(b => { const i = +b.dataset.u, t = i ? String(p[i]).padStart(2, '0') : String(p[i]); if (b.textContent !== t) { b.textContent = t; if (dash.motion !== 'off') { b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); } } });
+}
+setInterval(ldTickWeekly, 1000);
+setInterval(() => {
+  if (paused || isAgent || !dash.on || !(dash.cards.beat || dash.cards.upl)) return;
+  const card = document.querySelector('#dash .ldbeat'), s = ldBeat().s;
+  if (card && !card.classList.contains('b-' + s)) { ldBeatCheck(); renderDash(); return; }
+  document.querySelectorAll('#dash [data-ago]').forEach(b => { b.textContent = ldSince(Date.now() - +b.dataset.ago) + (b.dataset.agosuf || ''); });
+}, 30 * 1000);
+function ldBuildWeeklyUI() {
+  const save = () => { dash.opsLink = $('ldOpsLink').value.trim(); dash.statusLink = $('ldStatusLink').value.trim(); saveDash(); refreshCrewOps(true); };
+  $('ldOpsLink').onchange = save; $('ldStatusLink').onchange = save;
+  $('ldOpsCheck').onclick = () => { save(); ldToast('💚 Checking the crew PC…'); };
+  $('ldLiamWord').onchange = e => { dash.liam.word = e.target.value.trim() || 'Liam'; saveDash(); refreshLiam(true); };
+  $('ldLiamAnchor').onchange = e => { dash.liam.anchor = /^\d{4}-\d\d-\d\d$/.test(e.target.value) ? e.target.value : DASH_DEFAULTS.liam.anchor; saveDash(); };
+  $('ldLiamPick').onchange = e => { dash.liam.pick = e.target.value || ''; saveDash(); };
+}
+function ldRenderWeeklyUI() {
+  if (!$('ldOpsLink')) return;
+  [['ldOpsLink', dash.opsLink], ['ldStatusLink', dash.statusLink], ['ldLiamWord', dash.liam.word], ['ldLiamAnchor', dash.liam.anchor], ['ldLiamPick', dash.liam.pick]].forEach(([id, v]) => { if (document.activeElement !== $(id)) $(id).value = v || ''; });
+  const c = ldOps(), B = ldBeat(), bits = [];
+  if (dash.opsLink && !ldDriveUrl(dash.opsLink)) bits.push("The ops.json link doesn't look like a Drive link.");
+  else if (B.s === 'err') bits.push('ops.json: ' + (B.c.err || "can't read it") + '.');
+  else if (c.tOk) bits.push('ops.json read ' + ldAgo(new Date(c.tOk).toISOString()) + ': the PC last checked in ' + ldClock(c.upd) + '.');
+  if (dash.statusLink && !ldDriveUrl(dash.statusLink)) bits.push("The status.md link doesn't look like a Drive link.");
+  else if (c.serr) bits.push('status.md: ' + c.serr + '.');
+  else if (c.sOk) bits.push('status.md read ' + ldAgo(new Date(c.sOk).toISOString()) + ': ' + (c.queue || []).length + ' mixes in the queue.');
+  const n = $('ldOpsNote'); if (n && bits.length) n.textContent = bits.join(' ');
+  const v = ldLiamNext(), ln = $('ldLiamNote');
+  if (ln && v) ln.textContent = 'Next: ' + v.day0.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + ', ' + v.len + ' days, ' + (v.src === 'cal' ? 'from your calendar.' : 'from the every-other-weekend pattern.') + ' Fields: the word in the event, any Friday his weekend starts, and pickup time (blank counts down to the start of that day).';
+}
 (function () { const r = window.onAppResume; window.onAppResume = function () { if (r) r(); refreshShifts(true); refreshJarvis(false); }; })();
 function ldBuildShiftUI() {
   $('ldCalBtn').onclick = ldCalConnect;
@@ -6524,6 +6949,10 @@ document.addEventListener('click', e => {
   const el = e.target.closest && e.target.closest('#dash [data-ldact], #dash [data-ldc], #dash [data-ldurl], #ldChecks [data-ldc]'); if (!el) return;
   if (el.dataset.ldact === 'cal') { ldCalConnect(); return; }
   if (el.dataset.ldact === 'money') { ldOpenDashSec('ldMoneySec'); return; }
+  if (el.dataset.ldact === 'opsset') { ldOpenDashSec('ldCrewDataSec'); return; }
+  if (el.dataset.ldact === 'liamset') { ldOpenDashSec('ldLiamSec'); return; }
+  if (el.dataset.ldact === 'liam') { ldLiamTap(el); return; }
+  if (el.dataset.ldact === 'beat') { ldOpen(LD_HQ); return; }
   if (el.dataset.ldact === 'crew' || el.dataset.ldact === 'crewmic') { ldCrewOpen(null, el.dataset.ldact === 'crewmic'); return; }
   if (el.dataset.ldjv) ldJvMarkSeen();
   if (el.dataset.ldurl) { ldOpen(el.dataset.ldurl); return; }
@@ -6583,6 +7012,7 @@ function ldRenderUI() {
   ldRenderOrder();
   ldRenderShiftUI();
   ldRenderCrewUI();
+  ldRenderWeeklyUI();
   const act = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.classList.toggle('act', fn(b)));
   act('[data-ld-motion]', b => b.dataset.ldMotion === dash.motion);
   act('[data-ld-pin]', b => dash.pins.indexOf(b.dataset.ldPin) >= 0);
@@ -6599,13 +7029,14 @@ function ldRenderUI() {
 }
 function ldBuildUI() {
   document.querySelectorAll('[data-ld-motion]').forEach(b => b.onclick = () => { dash.motion = b.dataset.ldMotion; saveDash(); });
-  document.querySelectorAll('[data-ld-preset]').forEach(b => b.onclick = () => { Object.assign(dash.cards, LD_PRESETS[b.dataset.ldPreset]); dash.on = true; saveDash(); refreshPrices(true); refreshWx(false); refreshShifts(true); refreshJarvis(false); ldToast('Layout: ' + b.textContent.trim()); });
+  document.querySelectorAll('[data-ld-preset]').forEach(b => b.onclick = () => { Object.assign(dash.cards, LD_PRESETS[b.dataset.ldPreset]); dash.on = true; saveDash(); refreshPrices(true); refreshWx(false); refreshShifts(true); refreshJarvis(false); refreshCrewOps(false); refreshLiam(false); ldToast('Layout: ' + b.textContent.trim()); });
   $('rngLdSpeed').oninput = e => { dash.speed = parseFloat(e.target.value); saveDash(); };
   $('ldWxCity').onchange = e => ldFindCity(e.target.value);
   $('ldWxHere').onclick = ldUseHere;
   ldBuildOrderUI();
   ldBuildShiftUI();
   ldBuildCrewUI();
+  ldBuildWeeklyUI();
   $('ldPinGrid').innerHTML = LD_PINS.map(p => '<button class="opt-btn" data-ld-pin="' + p[0] + '">' + p[1] + ' ' + dashEsc(p[2]) + '</button>').join('');
   document.querySelectorAll('[data-ld-pin]').forEach(b => b.onclick = () => { const k = b.dataset.ldPin, i = dash.pins.indexOf(k); if (i >= 0) dash.pins.splice(i, 1); else dash.pins.push(k); saveDash(); });
 }
@@ -6705,7 +7136,7 @@ window.setLock = function (locked, animate, preview) {
 };
 
 window.syncConfig = function () {
-  dash = loadDash(); renderDash(); applyLockClasses(); setTimeout(layoutDash, 60); ldCatchUp(); refreshWx(false); refreshShifts(false); refreshJarvis(false);
+  dash = loadDash(); renderDash(); applyLockClasses(); setTimeout(layoutDash, 60); ldCatchUp(); refreshWx(false); refreshShifts(false); refreshJarvis(false); refreshCrewOps(false); refreshLiam(false);
   const old = cfg;
   cfg = loadCfg();
   if (cfg.particles !== old.particles) buildParticles();
@@ -6732,6 +7163,7 @@ setTimeout(() => refreshPrices(false), 1500);
 setTimeout(() => { ldAskLocOnce(); refreshWx(false); }, 1800);
 setTimeout(() => refreshShifts(false), 1200);
 setTimeout(() => refreshJarvis(false), 2200);
+setTimeout(() => { refreshLiam(false); refreshCrewOps(false); }, 2600);
 if (!isAgent) {
   setInterval(tickClock, 1000);
   startLoop();
