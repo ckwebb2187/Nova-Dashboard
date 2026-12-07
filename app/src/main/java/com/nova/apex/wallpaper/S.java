@@ -123,7 +123,7 @@ public class S extends WallpaperService {
                 }
 
                 // Crew PC heartbeat and upload check on the wallpaper: read-only GET of the two
-                // Google Drive files Colin linked in DASH. Only Google Drive addresses are allowed.
+                // Google Drive files Colin linked in DASH, and his channel's public uploads feed. Only those hosts are allowed.
                 @JavascriptInterface
                 public void crewGet(String id, String url) {
                     new Thread(() -> {
@@ -133,7 +133,7 @@ public class S extends WallpaperService {
                         try {
                             java.net.URL u = new java.net.URL(url);
                             String host = u.getHost() == null ? "" : u.getHost().toLowerCase(java.util.Locale.US);
-                            if (!"https".equals(u.getProtocol()) || !(host.equals("drive.usercontent.google.com") || host.equals("drive.google.com") || host.equals("docs.google.com")))
+                            if (!"https".equals(u.getProtocol()) || !(host.equals("drive.usercontent.google.com") || host.equals("drive.google.com") || host.equals("docs.google.com") || host.equals("www.youtube.com")))
                                 throw new IllegalArgumentException("only Google Drive links");
                             conn = (java.net.HttpURLConnection) u.openConnection();
                             conn.setConnectTimeout(15000);

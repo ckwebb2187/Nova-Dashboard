@@ -1252,13 +1252,13 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
     <div class="note">Tap the card, or say "Hey Nova, tell the crew to…". Type or speak the order, then Send copies it and opens Agent HQ: paste it into Send to agents and tap Send there. The mic only listens while you tap it.</div>
     <button class="opt-btn" id="ldCrewOpenBtn" style="width:100%">📣 Open Tell the crew</button>
     <div class="sec-label" id="ldCrewDataSec">💚 Crew PC heartbeat &amp; 📼 Tonight's upload</div>
-    <div class="note">Your crew PC saves <b>ops.json</b> (every couple of minutes) and <b>status.md</b> (about hourly) to Google Drive. Nova reads those two files, read-only, through their share links. In Drive, tap ⋮ on each file, then Share, set General access to "Anyone with the link" as Viewer, copy the link and paste it here. Anyone who has a link can read that file, so keep the links to yourself.</div>
+    <div class="note">Both cards work on their own: the heart follows your channel's public uploads (a Short goes up at 7 and 11 AM and 3 and 7 PM, so a missed slot means the PC or its uploader stopped), and the upload card shows the 9 PM countdown and the last long upload. Optional extras: the PC's exact check-in time comes from <b>ops.json</b>, and which mix posts next comes from <b>status.md</b>. Nova can only read those Drive files through a share link set to "Anyone with the link", so leave these blank unless you want that.</div>
     <div class="ldlinks">
-      <label><small>ops.json link: heartbeat and when the long upload runs</small><input class="inp" id="ldOpsLink" placeholder="https://drive.google.com/file/d/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <label><small>status.md link: which mix posts next and how long it runs</small><input class="inp" id="ldStatusLink" placeholder="https://drive.google.com/file/d/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label><small>ops.json link (optional): the PC's exact check-in time</small><input class="inp" id="ldOpsLink" placeholder="https://drive.google.com/file/d/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label><small>status.md link (optional): which mix posts next and how long it runs</small><input class="inp" id="ldStatusLink" placeholder="https://drive.google.com/file/d/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     </div>
     <button class="opt-btn" id="ldOpsCheck" style="width:100%;margin-top:8px">🔄 Check the crew PC now</button>
-    <div class="note" id="ldOpsNote">The heart beats green while the PC checks in, slows and turns amber when it's late, and goes red if it's been quiet for 45 minutes. Nova checks every 3 minutes while the dashboard is on screen and never sends anything to the PC.</div>
+    <div class="note" id="ldOpsNote">The heart beats green while uploads are on time, slows and turns amber after one missed slot, and goes red after two. Nova never sends anything to the PC.</div>
     <div class="sec-label" id="ldLiamSec">🥽 Liam's weekend</div>
     <div class="note">The countdown looks for all-day calendar events with this word in the title (only their dates are read). Without calendar access, or more than a month out, it follows the every-other-weekend pattern below.</div>
     <div class="grid-3" style="margin-top:8px">
@@ -1302,11 +1302,12 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
       <button class="opt-btn" id="btnCheckUpdate">Check for updates</button>
       <button class="opt-btn" data-vt="autoUpdate">Check on launch</button>
     </div>
+    <button class="opt-btn" id="btnAutoInstall" style="width:100%;margin-top:8px">⚡ Install updates by themselves</button>
     <div id="updateBox" style="display:none;margin-top:10px">
       <div class="note" id="updateText" style="color:#cbd5e1;font-size:12px;white-space:pre-line"></div>
       <button class="apply-btn" id="btnInstallUpdate" style="margin-top:10px">DOWNLOAD &amp; INSTALL</button>
     </div>
-    <div class="note">Updates come from the newest build on GitHub. The first time, Android asks you to allow Nova Apex to install apps — say yes. Your settings and API keys stay when you update.</div>
+    <div class="note">Updates come from the newest build on GitHub. With "Install updates by themselves" on, Nova checks every few hours and right after you leave the app, then installs new builds in the background, never while Nova is on screen. On Android 12 and up that needs no tap once Nova has installed itself one time; if Android still wants a tap, a quiet notification asks for it once. Your settings and API keys stay when you update.</div>
   </div>
 
   <button class="apply-btn" id="applyBtn">SET AS LIVE WALLPAPER</button>
@@ -5153,7 +5154,15 @@ function buildUI() {
   $('applyBtn').onclick = () => runAction('apply', '', true);
   $('btnCheckUpdate').onclick = () => checkUpdate(false);
   $('btnInstallUpdate').onclick = installUpdate;
+  $('btnAutoInstall').onclick = () => {
+    if (!hasNative('setAutoInstall')) { showCaption('', 'Automatic updates work inside the Nova app'); return; }
+    const on = !ldAutoOn(); Android.setAutoInstall(on); renderAutoBtn();
+    showCaption('', on ? 'Updates now install by themselves' : 'Automatic updates off. Check for updates installs them.');
+  };
+  renderAutoBtn();
 }
+function ldAutoOn() { try { return hasNative('autoInstall') ? !!Android.autoInstall() : false; } catch (e) { return false; } }
+function renderAutoBtn() { const b = $('btnAutoInstall'); if (!b) return; const on = ldAutoOn(); b.classList.toggle('act', on); b.textContent = on ? '⚡ Updates install by themselves ✓' : '⚡ Install updates by themselves'; }
 
 // Nova can't resist a button press: it looks, leans, hops and gobbles sparkles from it
 document.addEventListener('pointerdown', e => {
@@ -5650,7 +5659,7 @@ window.setVoiceLevel = function (rms) {
 window.pulseNow = function () { pulse(); };
 
 // ===== In-app updates =====
-const RELEASES = 'https://api.github.com/repos/ckwebb2187/NovaApex_LiveWallpaper_Android_Project.zip/releases/latest';
+const RELEASES = 'https://api.github.com/repos/ckwebb2187/Nova-Dashboard/releases/latest';
 let latest = null;
 
 function myVersion() {
@@ -5697,7 +5706,7 @@ async function checkUpdate(silent) {
   latest = { code: code, url: asset.browser_download_url, notes: (rel.body || '').split('\n')[0] };
   const mb = (asset.size / 1048576).toFixed(1);
   showUpdate('Build ' + code + ' is available (' + mb + ' MB).' + (latest.notes ? '\n' + latest.notes : ''), true);
-  if (silent) showCaption('', 'Update available: build ' + code + '. Open ⚙ › APP to install.');
+  if (silent) showCaption('', ldAutoOn() ? 'Build ' + code + ' installs by itself when you leave Nova.' : 'Update available: build ' + code + '. Open ⚙ › APP to install.');
 }
 
 function installUpdate() {
@@ -5711,7 +5720,7 @@ function installUpdate() {
 // Called from Android while updating: progress | installing | done | error
 window.onUpdate = function (type, text) {
   if (type === 'progress') $('updateText').textContent = 'Downloading… ' + (text >= 0 ? text + '%' : '');
-  else if (type === 'installing') $('updateText').textContent = 'Confirm the install in the Android prompt.';
+  else if (type === 'installing') $('updateText').textContent = 'Installing… Nova restarts by itself when it finishes.';
   else if (type === 'error') { $('btnInstallUpdate').disabled = false; $('updateText').textContent = 'Update failed: ' + text; }
   else if (type === 'done') $('updateText').textContent = 'Installed. Reopen the app.';
 };
@@ -6267,7 +6276,7 @@ function ldCardSwitched(k) {
   if (!dash.cards[k]) return;
   if (k === 'shift') { if (hasNative('calendarStatus') && ldCalStatus() !== 'granted') ldCalConnect(); else refreshShifts(true); }
   if (k === 'jarvis') refreshJarvis(true);
-  if (k === 'beat' || k === 'upl') refreshCrewOps(true);
+  if (k === 'beat' || k === 'upl') { refreshCrewOps(true); refreshYtFeed(true); }
   if (k === 'liam') { if (hasNative('calendarStatus') && ldCalStatus() !== 'granted') ldCalConnect(); else refreshLiam(true); }
 }
 // ===== Weekly build Nov 29: monetization meter, agent crew tile, Tell the crew =====
@@ -6582,16 +6591,56 @@ function ldSince(ms) {
   return d ? d + 'd ' + (h % 24) + 'h' : h + 'h ' + String(m % 60).padStart(2, '0') + 'm';
 }
 function ldClock(t) { const d = new Date(t), td = new Date(); const tm = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !cfg.clock.h24 }); return d.toDateString() === td.toDateString() ? tm : d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + tm; }
-// alive: checked in within 12 minutes; late: within 45; down: quieter than that.
-// If Nova itself hasn't reached Drive for 20 minutes it says so instead of guessing red.
+// The channel's public uploads feed needs nothing from Colin: his PC posts a Short at 7 and 11 AM and 3 and 7 PM,
+// so every missed slot is a sign the PC (or its uploader) has stopped. Shared cache, read every 10 minutes.
+var LD_YT_FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCwpqYUNtVF2XIGcNKyGZzrw', LD_YT_KEY = 'novaYtFeed', ldYtBusy = false;
+function ldXmlText(s) { return String(s || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); }
+function ldParseFeed(xml) {
+  return String(xml || '').split('<entry>').slice(1).map(e => {
+    const t = ldXmlText((/<title>([\s\S]*?)<\/title>/.exec(e) || [])[1]), at = Date.parse((/<published>([^<]+)<\/published>/.exec(e) || [])[1] || '');
+    return t && isFinite(at) ? { t: t.slice(0, 140), at: at, sh: /#shorts\b/i.test(t) || /\/shorts\//.test(e) } : null;
+  }).filter(Boolean).sort((a, b) => b.at - a.at).slice(0, 15);
+}
+function refreshYtFeed(force) {
+  if (isAgent || !dash.on || !(dash.cards.beat || dash.cards.upl) || ldYtBusy) return;
+  const c = readJson(LD_YT_KEY);
+  if (!force && c.t && Date.now() - c.t < 10 * 60 * 1000) return;
+  ldYtBusy = true;
+  ldCrewGet(LD_YT_FEED).then(r => {
+    ldYtBusy = false;
+    const o = readJson(LD_YT_KEY); o.t = Date.now();
+    const items = r && r.status === 200 ? ldParseFeed(r.body) : [];
+    if (items.length) { o.items = items; o.tOk = Date.now(); o.err = ''; } else o.err = r && r.status ? "YouTube's feed answered " + r.status : "Couldn't reach YouTube";
+    try { localStorage.setItem(LD_YT_KEY, JSON.stringify(o)); } catch (x) {}
+    ldBeatCheck(); renderDash(); renderDashUI();
+  }).catch(() => { ldYtBusy = false; });
+}
+setInterval(() => { if (!paused) refreshYtFeed(false); }, 60 * 1000);
+(function () { const r = window.onAppResume; window.onAppResume = function () { if (r) r(); refreshYtFeed(false); }; })();
+function ldShortSlots() { return LD_CREW_DAILY.filter(x => x[1] === 'upShorts').map(x => ldCrewMins(x[0])).sort((a, b) => a - b); }
+// Shorts slots that came and went (with 25 minutes' grace) since the last upload, newest last
+function ldMissedSlots(last, now) {
+  const out = [], S = ldShortSlots(), d = new Date(last);
+  for (let k = 0; k < 10; k++) {
+    S.forEach(m => { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k, Math.floor(m / 60), m % 60).getTime(); if (t > last + 30 * 60000 && t < now - 25 * 60000) out.push(t); });
+  }
+  return out;
+}
+// With an ops.json link that reads fine, the PC's own check-ins drive the heart (alive: within 12 minutes; late: within 45;
+// down: quieter). Otherwise the channel's uploads do (alive: every Short on time; late: one missed; down: two or more).
+// If Nova itself hasn't reached its source for a while it says so instead of guessing red.
 function ldBeat() {
   const c = ldOps(), now = Date.now();
-  if (!ldDriveUrl(dash.opsLink)) return { s: 'setup', c: c };
-  if (!c.tOk) return { s: c.err ? 'err' : 'wait', c: c };
-  if (!c.upd) return { s: 'err', c: Object.assign({}, c, { err: "ops.json has no time in it" }) };
-  const age = now - c.upd, seen = now - c.tOk;
-  if (seen > 20 * 60 * 1000) return { s: 'stale', c: c, age: age, seen: seen };
-  return { s: age < 12 * 60000 ? 'alive' : age < 45 * 60000 ? 'late' : 'down', c: c, age: age, seen: seen };
+  if (ldDriveUrl(dash.opsLink) && c.tOk && c.upd) {
+    const age = now - c.upd, seen = now - c.tOk;
+    if (seen > 20 * 60 * 1000) return { src: 'ops', s: 'stale', c: c, age: age, seen: seen };
+    return { src: 'ops', s: age < 12 * 60000 ? 'alive' : age < 45 * 60000 ? 'late' : 'down', c: c, age: age, seen: seen };
+  }
+  const y = readJson(LD_YT_KEY), last = y.items && y.items[0];
+  if (!y.tOk || !last) return { src: 'yt', s: y.err ? 'err' : 'wait', c: c, y: y };
+  const seen = now - y.tOk, miss = ldMissedSlots(last.at, now), age = now - last.at;
+  if (seen > 40 * 60 * 1000) return { src: 'yt', s: 'stale', c: c, y: y, last: last, age: age, miss: miss, seen: seen };
+  return { src: 'yt', s: miss.length === 0 ? 'alive' : miss.length === 1 ? 'late' : 'down', c: c, y: y, last: last, age: age, miss: miss, seen: seen };
 }
 // One toast when the PC drops or comes back (app only, never a sound or notification)
 function ldBeatCheck() {
@@ -6602,30 +6651,40 @@ function ldBeatCheck() {
 }
 var LD_HEART = 'M12 21.2s-7.6-4.7-9.7-9.4C.8 8.4 2.9 4.4 6.7 4.4c2.2 0 3.6 1.3 5.3 3.3 1.7-2 3.1-3.3 5.3-3.3 3.8 0 5.9 4 4.4 7.4C19.6 16.5 12 21.2 12 21.2z';
 var LD_CREW_NAME = { music: 'Music', art: 'Art', inbox: 'Inbox', library: 'Library', longform: 'Mixes', upShorts: 'Shorts uploader', upLong: 'Long uploader', promo: 'Promo', stats: 'Stats', status: 'Status', backup: 'Backup brain', router: 'AI router', commands: 'Commands' };
+function ldSlotName(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !cfg.clock.h24 }).replace(':00', ''); }
 function ldBeatCard(out) {
-  const B = ldBeat(), c = B.c, s = B.s;
-  const chip = { alive: '● online', late: '◐ running late', down: '✕ offline', stale: '? not checked', setup: 'not linked', wait: 'checking…', err: "can't read" }[s];
+  const B = ldBeat(), c = B.c, s = B.s, yt = B.src === 'yt';
+  const chip = { alive: '● online', late: '◐ running late', down: '✕ offline', stale: '? not checked', wait: 'checking…', err: "can't read" }[s];
   let main = '', sub = '', foot = '';
-  if (s === 'alive' || s === 'late') {
-    main = 'Last seen <b data-ago="' + c.upd + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>';
-    sub = s === 'late' ? 'Slower than usual. It normally checks in every couple of minutes.' : 'Checking in every couple of minutes';
-  } else if (s === 'down') {
-    main = 'Quiet for <b data-ago="' + c.upd + '">' + ldSince(B.age) + '</b>';
-    sub = 'Last heard ' + ldClock(c.upd) + '. Check sleep, power or a Windows update restart.';
-  } else if (s === 'stale') {
-    main = 'Last heard <b data-ago="' + c.upd + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>';
-    sub = "Nova hasn't reached Drive since " + ldClock(c.tOk) + (isWall ? '. Opening Nova checks again.' : '. Checking again…');
-  } else if (s === 'setup') {
-    main = 'Link the crew PC';
-    sub = isWall ? "Paste ops.json's share link in Nova Studio, DASH tab." : "Tap to paste ops.json's share link.";
-  } else if (s === 'err') { main = "Can't read the heartbeat"; sub = dashEsc(c.err || '') + (isWall ? '' : '. Tap to check the link.'); }
-  else { main = 'Listening for the crew PC…'; sub = 'Reading ops.json from Drive'; }
-  if (c.tOk && s !== 'setup') {
+  if (yt) {
+    const L = B.last;
+    if (s === 'alive') { main = 'Last upload <b data-ago="' + L.at + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>'; sub = 'Every Short went up on schedule'; }
+    else if (s === 'late') { main = 'Missed the <b>' + ldSlotName(B.miss[0]) + '</b> upload'; sub = 'Last upload ' + ldClock(L.at) + '. One more miss turns this red.'; }
+    else if (s === 'down') { main = 'Quiet for <b data-ago="' + L.at + '">' + ldSince(B.age) + '</b>'; sub = B.miss.length + ' uploads missed in a row, last one ' + ldClock(L.at) + '. Check sleep, power or a Windows update restart.'; }
+    else if (s === 'stale') { main = 'Last upload <b data-ago="' + L.at + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>'; sub = "Nova hasn't reached YouTube since " + ldClock(B.y.tOk) + (isWall ? '. Opening Nova checks again.' : '. Checking again…'); }
+    else if (s === 'err') { main = "Can't read the channel"; sub = dashEsc(B.y.err || '') + '. Trying again soon.'; }
+    else { main = 'Listening for the crew PC…'; sub = "Reading your channel's uploads"; }
+    if (B.y && B.y.items) {
+      const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+      const nT = B.y.items.filter(x => x.at >= d0.getTime()).length;
+      foot = '<b>' + nT + '</b> upload' + (nT === 1 ? '' : 's') + ' today · from your channel\'s public feed';
+    }
+  } else {
+    if (s === 'alive' || s === 'late') {
+      main = 'Last seen <b data-ago="' + c.upd + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>';
+      sub = s === 'late' ? 'Slower than usual. It normally checks in every couple of minutes.' : 'Checking in every couple of minutes';
+    } else if (s === 'down') {
+      main = 'Quiet for <b data-ago="' + c.upd + '">' + ldSince(B.age) + '</b>';
+      sub = 'Last heard ' + ldClock(c.upd) + '. Check sleep, power or a Windows update restart.';
+    } else {
+      main = 'Last heard <b data-ago="' + c.upd + '" data-agosuf=" ago">' + ldSince(B.age) + ' ago</b>';
+      sub = "Nova hasn't reached Drive since " + ldClock(c.tOk) + (isWall ? '. Opening Nova checks again.' : '. Checking again…');
+    }
     const bad = (c.bad || []).map(k => LD_CREW_NAME[k] || k);
     foot = bad.length ? '<span class="warn">⚠ ' + dashEsc(bad.join(', ')) + (bad.length > 1 ? ' need' : ' needs') + ' a look</span>'
       : '<b>' + (c.today != null ? c.today : '–') + '</b> uploads today · <b>' + (c.mixQ != null ? c.mixQ : '–') + '</b> mixes queued';
   }
-  const tap = isWall ? '"' : ' ldtap" data-ldact="' + (s === 'setup' || s === 'err' ? 'opsset' : 'beat') + '"';
+  const tap = isWall ? '"' : ' ldtap" data-ldact="beat"';
   out.push('<div class="dcard ldc ldbeat b-' + s + tap + '><div class="dhead"><span class="dlbl">💚 Crew PC · NuMetal</span><span class="bst">' + chip + '</span></div>' +
     '<div class="bwrap"><div class="heart"><span class="rip"></span><span class="rip r2"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + LD_HEART + '"/></svg></div>' +
     '<div class="btx"><div class="bmain">' + main + '</div><div class="bsub">' + sub + '</div></div></div>' +
@@ -6667,8 +6726,21 @@ function ldUplCard(out) {
   } else if (hasS && c.serr) h += '<div class="hint">' + dashEsc(c.serr) + '.</div>';
   else if (hasS && c.sOk) h += '<div class="hint">No mixes waiting in the ready folder. Nothing posts until the crew makes one.</div>';
   else if (hasS) h += '<div class="hint">Reading the mix queue…</div>';
-  else h += '<div class="hint">' + (isWall ? "Link the crew's status.md in Nova Studio, DASH tab, to see which mix posts and how long it runs." : "Tap to link the crew's status.md and see which mix posts and how long it runs.") + '</div>';
+  else h += ldUplFromFeed(beat === 'down');
   out.push(h + '</div>');
+}
+// Without status.md: the last long upload from the channel's public feed, its length read from the title
+function ldMixMins(t) { const m = /(\d+(?:\.\d+)?)\s*min/i.exec(t || ''); if (m) return +m[1]; return /full hour|\b1 ?hour|one hour/i.test(t || '') ? 60 : null; }
+function ldUplFromFeed(beatDown) {
+  const y = readJson(LD_YT_KEY), L = (y.items || []).find(x => !x.sh);
+  let h = '';
+  if (L) {
+    const m = ldMixMins(L.t), sh = ldUplShort(m), w = m == null ? 0 : Math.min(100, m / 60 * 100);
+    h += '<div class="unext' + (sh ? ' short' : '') + '"><div class="ur"><em>Last long upload</em><span class="ut">' + dashEsc(L.t.split('|')[0].trim()) + '</span><span class="ulen ' + (m == null ? 'unk' : sh ? 'short' : 'ok') + '">' + ldUplLen(m) + '</span></div>' +
+      '<div class="umeter"><i style="--w:' + w.toFixed(1) + '%"></i></div>' + (sh ? '<div class="uwhy">⚠ Went up at ' + ldUplLen(m) + ' (' + ldClock(L.at) + '). Your rule is full hours only.</div>' : '') + '</div>';
+  } else if (!y.tOk) h += '<div class="hint">Reading your channel\'s uploads…</div>';
+  h += '<div class="uft">' + (beatDown ? '<span class="warn">✕ Crew PC looks offline, so this slot may be missed</span>' : (L ? 'Posted ' + ldClock(L.at) + ' · ' : '') + 'the queue shows once status.md is linked') + '</div>';
+  return h;
 }
 
 // Liam's weekend: from the phone calendar (all-day events with "Liam" in the title; only their dates are read),
@@ -6762,7 +6834,7 @@ setInterval(() => {
 function ldBuildWeeklyUI() {
   const save = () => { dash.opsLink = $('ldOpsLink').value.trim(); dash.statusLink = $('ldStatusLink').value.trim(); saveDash(); refreshCrewOps(true); };
   $('ldOpsLink').onchange = save; $('ldStatusLink').onchange = save;
-  $('ldOpsCheck').onclick = () => { save(); ldToast('💚 Checking the crew PC…'); };
+  $('ldOpsCheck').onclick = () => { save(); refreshYtFeed(true); ldToast('💚 Checking the crew PC…'); };
   $('ldLiamWord').onchange = e => { dash.liam.word = e.target.value.trim() || 'Liam'; saveDash(); refreshLiam(true); };
   $('ldLiamAnchor').onchange = e => { dash.liam.anchor = /^\d{4}-\d\d-\d\d$/.test(e.target.value) ? e.target.value : DASH_DEFAULTS.liam.anchor; saveDash(); };
   $('ldLiamPick').onchange = e => { dash.liam.pick = e.target.value || ''; saveDash(); };
@@ -6770,9 +6842,11 @@ function ldBuildWeeklyUI() {
 function ldRenderWeeklyUI() {
   if (!$('ldOpsLink')) return;
   [['ldOpsLink', dash.opsLink], ['ldStatusLink', dash.statusLink], ['ldLiamWord', dash.liam.word], ['ldLiamAnchor', dash.liam.anchor], ['ldLiamPick', dash.liam.pick]].forEach(([id, v]) => { if (document.activeElement !== $(id)) $(id).value = v || ''; });
-  const c = ldOps(), B = ldBeat(), bits = [];
+  const c = ldOps(), y = readJson(LD_YT_KEY), bits = [];
+  if (y.tOk && y.items && y.items[0]) bits.push('Channel feed read ' + ldAgo(new Date(y.tOk).toISOString()) + ': last upload ' + ldClock(y.items[0].at) + '.');
+  else if (y.err) bits.push('Channel feed: ' + y.err + '.');
   if (dash.opsLink && !ldDriveUrl(dash.opsLink)) bits.push("The ops.json link doesn't look like a Drive link.");
-  else if (B.s === 'err') bits.push('ops.json: ' + (B.c.err || "can't read it") + '.');
+  else if (dash.opsLink && c.err) bits.push('ops.json: ' + c.err + '.');
   else if (c.tOk) bits.push('ops.json read ' + ldAgo(new Date(c.tOk).toISOString()) + ': the PC last checked in ' + ldClock(c.upd) + '.');
   if (dash.statusLink && !ldDriveUrl(dash.statusLink)) bits.push("The status.md link doesn't look like a Drive link.");
   else if (c.serr) bits.push('status.md: ' + c.serr + '.');
@@ -7029,7 +7103,7 @@ function ldRenderUI() {
 }
 function ldBuildUI() {
   document.querySelectorAll('[data-ld-motion]').forEach(b => b.onclick = () => { dash.motion = b.dataset.ldMotion; saveDash(); });
-  document.querySelectorAll('[data-ld-preset]').forEach(b => b.onclick = () => { Object.assign(dash.cards, LD_PRESETS[b.dataset.ldPreset]); dash.on = true; saveDash(); refreshPrices(true); refreshWx(false); refreshShifts(true); refreshJarvis(false); refreshCrewOps(false); refreshLiam(false); ldToast('Layout: ' + b.textContent.trim()); });
+  document.querySelectorAll('[data-ld-preset]').forEach(b => b.onclick = () => { Object.assign(dash.cards, LD_PRESETS[b.dataset.ldPreset]); dash.on = true; saveDash(); refreshPrices(true); refreshWx(false); refreshShifts(true); refreshJarvis(false); refreshCrewOps(false); refreshYtFeed(false); refreshLiam(false); ldToast('Layout: ' + b.textContent.trim()); });
   $('rngLdSpeed').oninput = e => { dash.speed = parseFloat(e.target.value); saveDash(); };
   $('ldWxCity').onchange = e => ldFindCity(e.target.value);
   $('ldWxHere').onclick = ldUseHere;
@@ -7136,7 +7210,7 @@ window.setLock = function (locked, animate, preview) {
 };
 
 window.syncConfig = function () {
-  dash = loadDash(); renderDash(); applyLockClasses(); setTimeout(layoutDash, 60); ldCatchUp(); refreshWx(false); refreshShifts(false); refreshJarvis(false); refreshCrewOps(false); refreshLiam(false);
+  dash = loadDash(); renderDash(); applyLockClasses(); setTimeout(layoutDash, 60); ldCatchUp(); refreshWx(false); refreshShifts(false); refreshJarvis(false); refreshCrewOps(false); refreshYtFeed(false); refreshLiam(false);
   const old = cfg;
   cfg = loadCfg();
   if (cfg.particles !== old.particles) buildParticles();
@@ -7163,7 +7237,7 @@ setTimeout(() => refreshPrices(false), 1500);
 setTimeout(() => { ldAskLocOnce(); refreshWx(false); }, 1800);
 setTimeout(() => refreshShifts(false), 1200);
 setTimeout(() => refreshJarvis(false), 2200);
-setTimeout(() => { refreshLiam(false); refreshCrewOps(false); }, 2600);
+setTimeout(() => { refreshLiam(false); refreshCrewOps(false); refreshYtFeed(false); }, 2600);
 if (!isAgent) {
   setInterval(tickClock, 1000);
   startLoop();

@@ -70,6 +70,7 @@ public class M extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        U.schedule(this);
         v = new WebView(this);
         WebSettings s = v.getSettings();
         s.setJavaScriptEnabled(true);
@@ -376,6 +377,9 @@ public class M extends Activity {
                 // Hand the file to Android's installer; it asks the user to confirm
                 PackageInstaller pi = getPackageManager().getPackageInstaller();
                 PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                params.setAppPackageName(getPackageName());
+                // Android 12+: no confirm tap once Nova is the app that installs itself
+                if (Build.VERSION.SDK_INT >= 31) params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
                 int sid = pi.createSession(params);
                 try (PackageInstaller.Session session = pi.openSession(sid)) {
                     try (InputStream in = new FileInputStream(apk); OutputStream out = session.openWrite("nova", 0, apk.length())) {
@@ -606,6 +610,17 @@ public class M extends Activity {
         public void installUpdate(String url) {
             downloadAndInstall(url);
         }
+
+        // Automatic updates switch (APP tab), on by default
+        @JavascriptInterface
+        public boolean autoInstall() {
+            return U.auto(M.this);
+        }
+
+        @JavascriptInterface
+        public void setAutoInstall(boolean on) {
+            U.setAuto(M.this, on);
+        }
     }
 
     @Override
@@ -637,6 +652,7 @@ public class M extends Activity {
     protected void onStop() {
         super.onStop();
         showOverLock(false);
+        U.soon(this);   // a newer build, if there is one, installs once he's left the app
     }
 
     @Override

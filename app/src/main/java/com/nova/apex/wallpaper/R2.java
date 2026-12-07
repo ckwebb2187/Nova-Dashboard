@@ -14,6 +14,7 @@ import android.os.Build;
 public class R2 extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
+        U.schedule(c);   // keep the automatic update check running after a restart or update
         if (!c.getSharedPreferences(L.PREFS, Context.MODE_PRIVATE).getBoolean("enabled", false)) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26) {
