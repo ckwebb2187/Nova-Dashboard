@@ -763,6 +763,107 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
 #dash.m-calm .ldupl .utrack i::after{display:none;}
 #dash.m-off .ldupl .umeter i{width:var(--w);}
 @media (prefers-reduced-motion:reduce){.ldbeat *,.ldupl *,.ldliam *,.ldliam::after{animation:none!important;}}
+/* Weekly build Dec 13: Christmas streak countdown, crew fuel gauge */
+.ldxmas{--xg:#4ade80;--xr:#f87171;--xa:#fde68a;overflow:hidden;}
+.ldxmas .xsky{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none;background:radial-gradient(45% 60% at 12% 18%,rgba(74,222,128,.18),transparent 70%),radial-gradient(40% 55% at 92% 12%,rgba(248,113,113,.15),transparent 70%);}
+.ldxmas .xsky::before{content:"";position:absolute;inset:-30%;background:radial-gradient(30% 40% at 30% 70%,rgba(74,222,128,.12),transparent 70%),radial-gradient(25% 35% at 75% 60%,rgba(248,113,113,.1),transparent 70%);animation:ldXAur calc(9s * var(--ldk)) ease-in-out infinite alternate;}
+.ldxmas .xsky b{position:absolute;top:-8px;width:var(--s,4px);height:var(--s,4px);border-radius:50%;background:#f8fafc;opacity:.7;box-shadow:0 0 6px rgba(255,255,255,.7);animation:ldXSnow calc(var(--d,9s) * var(--ldk)) linear infinite;animation-delay:var(--dl,0s);}
+.ldxmas .xchip{font:700 9px "JetBrains Mono",monospace;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:#e3efe7;background:color-mix(in srgb,var(--xg) 18%,transparent);border:1px solid color-mix(in srgb,var(--xg) 50%,transparent);box-shadow:0 0 12px -4px var(--xg);}
+.ldxmas .xchip.hot{animation:ldXHot calc(1.6s * var(--ldk)) ease-in-out infinite alternate;}
+.ldxmas .xwrap{display:flex;align-items:center;gap:14px;margin-top:6px;}
+.ldxmas .xtree{position:relative;flex:none;width:56px;height:62px;}
+.ldxmas .xtree svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(74,222,128,.45));}
+.ldxmas .xtree .tr{fill:url(#ldXmasTree);transform-origin:50% 100%;transform-box:view-box;animation:ldXSway calc(4s * var(--ldk)) ease-in-out infinite alternate;}
+.ldxmas .xtree .st{fill:#fde68a;transform-origin:50% 50%;transform-box:fill-box;filter:drop-shadow(0 0 4px #fde68a) drop-shadow(0 0 9px #fbbf24);animation:ldXStar calc(2.4s * var(--ldk)) ease-in-out infinite;}
+.ldxmas .xtree .bl{animation:ldXBlink calc(1.4s * var(--ldk)) steps(2,jump-none) infinite;animation-delay:calc(var(--j) * -.35s);}
+.ldxmas .xcd{flex:1;min-width:0;}
+.ldxmas .xcd .big{display:flex;align-items:baseline;gap:8px;}
+.ldxmas .xcd .big b{font:800 38px/1 "Sora",-apple-system,sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--xg),#bbf7d0,var(--xr),var(--xg));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ldQShine calc(4s * var(--ldk)) linear infinite;filter:drop-shadow(0 0 10px rgba(74,222,128,.35));}
+.ldxmas .xcd .big span{font:700 13px/1.2 "Sora",-apple-system,sans-serif;color:#e3efe7;}
+.ldxmas .xcd small{display:block;margin-top:4px;font:700 11px "JetBrains Mono",monospace;color:rgba(227,239,231,.65);font-variant-numeric:tabular-nums;}
+.ldxmas .xcd small b{color:#bbf7d0;}
+.ldxmas .xcd .xmerry{font:800 20px/1.15 "Sora",-apple-system,sans-serif;background:linear-gradient(90deg,var(--xr),var(--xa),var(--xg),var(--xr));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ldQShine calc(3s * var(--ldk)) linear infinite;}
+.ldxmas .xorn{position:relative;display:flex;justify-content:space-between;gap:2px;margin-top:10px;padding-top:4px;height:46px;}
+.ldxmas .xorn>svg{position:absolute;left:0;right:0;top:0;width:100%;height:12px;overflow:visible;}
+.ldxmas .xorn>svg path{fill:none;stroke:#fbbf24;stroke-width:1.4;opacity:.55;filter:drop-shadow(0 0 3px #fbbf24);}
+.ldxmas .xorn .o{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;}
+.ldxmas .xorn .o::before{content:"";width:1px;height:var(--h,7px);background:rgba(251,191,36,.55);}
+.ldxmas .xorn .o i{position:relative;display:block;width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.04);border:1.5px solid rgba(227,239,231,.22);}
+.ldxmas .xorn .o i::before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:4px;margin-left:-3px;border-radius:1px 1px 0 0;background:rgba(227,239,231,.35);}
+.ldxmas .xorn .o em{margin-top:3px;font:600 7.5px "JetBrains Mono",monospace;font-style:normal;color:rgba(227,239,231,.45);}
+.ldxmas .xorn .o.lit{animation:ldXSwing calc(2.6s * var(--ldk)) ease-in-out infinite alternate;animation-delay:calc(var(--j) * -.37s);}
+.ldxmas .xorn .o.lit i{border-color:#86efac;background:radial-gradient(circle at 35% 30%,#f0fdf4 0 8%,#4ade80 30%,#15803d 75%,#052e16);box-shadow:0 0 10px #4ade80,0 0 20px -2px rgba(74,222,128,.7);animation:ldXGlow calc(1.8s * var(--ldk)) ease-in-out infinite alternate;animation-delay:calc(var(--j) * -.21s);}
+.ldxmas .xorn .o.lit i::before{background:#fde68a;}
+.ldxmas .xorn .o.lit i::after{content:"";position:absolute;left:3px;top:2px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.9;animation:ldXGlint calc(2.2s * var(--ldk)) ease-in-out infinite;animation-delay:calc(var(--j) * -.5s);}
+.ldxmas .xorn .o.lit em{color:#bbf7d0;}
+.ldxmas .xorn .o.new i{animation:ldXPop .9s cubic-bezier(.2,.9,.25,1.4) both,ldXGlow calc(1.8s * var(--ldk)) .9s ease-in-out infinite alternate;}
+.ldxmas .xorn .o.today i{border:1.5px dashed #fde68a;animation:ldXWait calc(1.3s * var(--ldk)) ease-in-out infinite alternate;}
+.ldxmas .xorn .o.today em{color:#fde68a;}
+.ldxmas .xorn .o.miss i{border-color:rgba(248,113,113,.45);background:radial-gradient(circle at 35% 30%,rgba(248,113,113,.25),rgba(60,10,10,.5));}
+.ldxmas .xorn .o.unk i{opacity:.45;border-style:dotted;}
+.ldxmas .xorn .o.fut i{opacity:.55;}
+.ldxmas .xft{margin-top:4px;font:600 10px "JetBrains Mono",monospace;color:rgba(227,239,231,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ldxmas .xft b{color:#e3efe7;}
+@keyframes ldXAur{from{transform:translate(-6%,2%) rotate(-4deg);}to{transform:translate(6%,-3%) rotate(5deg) scale(1.1);}}
+@keyframes ldXSnow{from{transform:translate(0,0);}to{transform:translate(var(--x,10px),190px);}}
+@keyframes ldXHot{from{box-shadow:0 0 6px -4px var(--xg);}to{box-shadow:0 0 16px -2px var(--xg);}}
+@keyframes ldXSway{from{transform:rotate(-2.5deg);}to{transform:rotate(2.5deg);}}
+@keyframes ldXStar{0%,100%{transform:scale(.85) rotate(0deg);opacity:.85;}50%{transform:scale(1.18) rotate(18deg);opacity:1;}}
+@keyframes ldXBlink{0%{opacity:1;}100%{opacity:.25;}}
+@keyframes ldXSwing{from{transform:rotate(-7deg);}to{transform:rotate(7deg);}}
+@keyframes ldXGlow{from{box-shadow:0 0 6px #4ade80,0 0 12px -4px rgba(74,222,128,.5);}to{box-shadow:0 0 12px #4ade80,0 0 26px -2px rgba(74,222,128,.85);}}
+@keyframes ldXGlint{0%,70%,100%{opacity:.25;transform:scale(.6);}80%{opacity:1;transform:scale(1.2);}}
+@keyframes ldXPop{0%{transform:scale(.2);filter:brightness(3);}60%{transform:scale(1.35);}100%{transform:none;filter:none;}}
+@keyframes ldXWait{from{box-shadow:0 0 0 0 transparent;opacity:.6;}to{box-shadow:0 0 12px -2px #fde68a;opacity:1;}}
+.ldfuel{--fc:#4ade80;}
+.ldfuel.f-low{--fc:#fbbf24;}
+.ldfuel.f-crit,.ldfuel.f-out{--fc:#f87171;}
+.ldfuel.f-out{border-color:rgba(248,113,113,.5);animation:dIn .7s cubic-bezier(.2,.8,.2,1) both,ldBAlarm calc(1.8s * var(--ldk)) ease-in-out infinite alternate;}
+.ldfuel .fchip{font:700 9px "JetBrains Mono",monospace;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:var(--fc);background:color-mix(in srgb,var(--fc) 14%,transparent);border:1px solid color-mix(in srgb,var(--fc) 45%,transparent);}
+.ldfuel .fwrap{display:flex;align-items:center;gap:14px;margin-top:6px;}
+.ldfuel .fring{position:relative;flex:none;width:92px;height:92px;}
+.ldfuel .fring svg{width:100%;height:100%;overflow:visible;}
+.ldfuel .fring .tr{fill:none;stroke:rgba(255,255,255,.08);stroke-width:8;}
+.ldfuel .fring .tk{fill:none;stroke:rgba(255,255,255,.28);stroke-width:8;stroke-dasharray:.6 13.6857;transform:rotate(-90deg);transform-origin:50% 50%;transform-box:view-box;}
+.ldfuel .fring .arc{fill:none;stroke:var(--fc);stroke-width:8;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:calc(100 - var(--to));transform:rotate(-90deg);transform-origin:50% 50%;transform-box:view-box;filter:drop-shadow(0 0 5px var(--fc)) drop-shadow(0 0 10px color-mix(in srgb,var(--fc) 50%,transparent));animation:ldFArc calc(1.6s * var(--ldk)) .2s cubic-bezier(.2,.8,.2,1) both;transition:stroke .6s;}
+.ldfuel .fring .orb{transform-origin:50% 50%;transform-box:view-box;transform:rotate(calc(var(--to) * 3.6deg));animation:ldFTip calc(1.6s * var(--ldk)) .2s cubic-bezier(.2,.8,.2,1) both;}
+.ldfuel .fring .orb circle{fill:#f0fdf4;transform-origin:center;transform-box:fill-box;filter:drop-shadow(0 0 4px var(--fc)) drop-shadow(0 0 9px var(--fc));animation:ldMBeat calc(1.4s * var(--ldk)) ease-in-out infinite alternate;}
+.ldfuel .fring .wv{fill:color-mix(in srgb,var(--fc) 42%,transparent);animation:ldFWave calc(3.2s * var(--ldk)) linear infinite;}
+.ldfuel .fring .wv.w2{fill:color-mix(in srgb,var(--fc) 24%,transparent);animation-duration:calc(5.1s * var(--ldk));animation-direction:reverse;}
+.ldfuel .fring .tank{fill:rgba(0,0,0,.25);stroke:color-mix(in srgb,var(--fc) 30%,transparent);stroke-width:1;}
+.ldfuel .fring .bub{fill:rgba(255,255,255,.55);animation:ldFBub calc(var(--d,3s) * var(--ldk)) ease-in infinite;animation-delay:var(--dl,0s);}
+.ldfuel .fring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1;pointer-events:none;}
+.ldfuel .fring .mid b{font:800 21px/1 "Sora",-apple-system,sans-serif;color:#f0fdf4;letter-spacing:-.5px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px var(--fc);}
+.ldfuel .fring .mid small{display:block;margin-top:3px;font:600 8px "JetBrains Mono",monospace;letter-spacing:1px;color:rgba(240,253,244,.75);text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+.ldfuel.f-crit .fring .arc{animation:ldFArc calc(1.6s * var(--ldk)) .2s cubic-bezier(.2,.8,.2,1) both,ldFCrit calc(1s * var(--ldk)) 1.8s ease-in-out infinite alternate;}
+.ldfuel .ftx{flex:1;min-width:0;}
+.ldfuel .fmain{font:700 12px "IBM Plex Sans",-apple-system,sans-serif;color:rgba(227,239,231,.7);}
+.ldfuel .fmain b{display:block;margin-top:2px;font:800 21px "Sora",-apple-system,sans-serif;color:#e3efe7;font-variant-numeric:tabular-nums;letter-spacing:-.3px;text-shadow:0 0 12px color-mix(in srgb,var(--fc) 45%,transparent);}
+.ldfuel .fsub{margin-top:3px;font:600 10.5px/1.35 "IBM Plex Sans",-apple-system,sans-serif;color:rgba(227,239,231,.6);}
+.ldfuel .fdays{display:flex;gap:3px;margin-top:8px;}
+.ldfuel .fdays span{flex:1;min-width:0;display:grid;justify-items:center;gap:2px;padding:4px 0 3px;border-radius:8px;font:600 7.5px "JetBrains Mono",monospace;text-transform:uppercase;color:rgba(227,239,231,.5);background:color-mix(in srgb,var(--fc) 16%,transparent);border:1px solid color-mix(in srgb,var(--fc) 35%,transparent);}
+.ldfuel .fdays span i{width:6px;height:6px;border-radius:50%;background:var(--fc);box-shadow:0 0 6px var(--fc);}
+.ldfuel .fdays span.used{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.07);}
+.ldfuel .fdays span.used i{background:rgba(255,255,255,.14);box-shadow:none;}
+.ldfuel .fdays span.now{color:#e3efe7;border-color:var(--fc);animation:ldFNow calc(1.5s * var(--ldk)) ease-in-out infinite alternate;}
+.ldfuel .fdays span.now i{animation:ldCBlink calc(1.1s * var(--ldk)) steps(2,jump-none) infinite;}
+@keyframes ldFArc{from{stroke-dashoffset:0;}}
+@keyframes ldFTip{from{transform:rotate(360deg);}}
+@keyframes ldFWave{from{transform:translateX(0);}to{transform:translateX(-50px);}}
+@keyframes ldFBub{0%{transform:translateY(0);opacity:0;}20%{opacity:.8;}100%{transform:translateY(-34px);opacity:0;}}
+@keyframes ldFCrit{from{opacity:1;}to{opacity:.45;}}
+@keyframes ldFNow{from{box-shadow:0 0 0 0 transparent;}to{box-shadow:0 0 10px -2px var(--fc);}}
+#dash.m-calm .ldxmas .xsky b,#dash.m-calm .ldfuel .fring .bub{display:none;}
+#dash.m-off .ldfuel .fring .arc{stroke-dashoffset:calc(100 - var(--to));}
+#dash.m-off .ldfuel .fring .orb{transform:rotate(calc(var(--to) * 3.6deg));}
+@media (prefers-reduced-motion:reduce){.ldxmas *,.ldfuel *{animation:none!important;}}
+.ldxgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px;}
+.ldxgrid button{padding:7px 0 5px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(227,239,231,.75);font:700 11px "JetBrains Mono",monospace;}
+.ldxgrid button em{display:block;margin-top:2px;font:600 8px "JetBrains Mono",monospace;font-style:normal;color:rgba(227,239,231,.45);}
+.ldxgrid button.lit{border-color:#4ade80;background:rgba(74,222,128,.16);color:#e3efe7;box-shadow:0 0 10px -3px #4ade80;}
+.ldxgrid button.lit em{color:#86efac;}
+.ldxgrid button.man{outline:1px dashed #fde68a;outline-offset:1px;}
+.ldxgrid button.fut{opacity:.5;}
 .ldlinks label{display:block;margin-top:8px;font-size:12.5px;color:rgba(227,239,231,.8);}
 .ldlinks label small{display:block;margin-bottom:4px;font-size:10.5px;color:rgba(227,239,231,.45);}
 .ldyprow{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:rgba(227,239,231,.8);}
@@ -937,6 +1038,23 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
       </div>
       <div class="slider-row" style="margin-top:10px"><span>Particles</span><input type="range" id="rngParticles" min="0" max="300" step="10"><b id="valParticles"></b></div>
       <div class="slider-row"><span>Arcs</span><input type="range" id="rngArcs" min="0" max="1" step="0.05"><b id="valArcs"></b></div>
+    </details>
+
+    <details class="acc">
+      <summary>🎄 Holiday mode <span class="sum" data-sum="holiday"></span></summary>
+      <div class="note" style="margin:0 0 8px">Nova wears a Santa hat, slow snow drifts down and red and green lights glow around the core. On Auto it runs from Dec 1 through Christmas Day and turns itself off on Dec 26.</div>
+      <div class="chips">
+        <button class="opt-btn" data-hol-mode="auto">Auto · Dec 1–25</button>
+        <button class="opt-btn" data-hol-mode="on">On all year</button>
+        <button class="opt-btn" data-hol-mode="off">Off</button>
+      </div>
+      <div class="mini-label">Pieces</div>
+      <div class="chips">
+        <button class="opt-btn" data-hol-tog="hat">🎅 Santa hat</button>
+        <button class="opt-btn" data-hol-tog="snow">❄️ Slow snow</button>
+        <button class="opt-btn" data-hol-tog="glow">🔴🟢 Red &amp; green glow</button>
+        <button class="opt-btn" data-hol-tog="lights">✨ Light string</button>
+      </div>
     </details>
 
     <details class="acc">
@@ -1196,6 +1314,8 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
       <button class="opt-btn" data-dash-card="beat">💚 Crew PC heartbeat</button>
       <button class="opt-btn" data-dash-card="upl">📼 Tonight's upload</button>
       <button class="opt-btn" data-dash-card="liam">🥽 Liam's weekend</button>
+      <button class="opt-btn" data-dash-card="xmas">🎄 Christmas streak</button>
+      <button class="opt-btn" data-dash-card="fuel">⛽ Crew fuel gauge</button>
     </div>
     <div class="sec-label">Card order</div>
     <div class="note">Drag a card by its handle, or use the arrows. The switch turns a card on or off. Your order shows on the wallpaper and in the app, and if the screen can't fit everything, cards at the bottom of your list are left out first.</div>
@@ -1267,6 +1387,23 @@ body.sh-work #dash .dcard::before{content:"";position:absolute;left:0;right:0;to
       <input class="inp" id="ldLiamPick" type="time" aria-label="Pickup time">
     </div>
     <div class="note" id="ldLiamNote">Left to right: the word in the event, any Friday his weekend starts, and pickup time (blank counts down to the start of Friday). The pattern repeats every 2 weeks for 3 days.</div>
+    <div class="sec-label" id="ldXmasSec">🎄 Christmas streak</div>
+    <div class="note">Counts down to Christmas and lights a green ornament for each day a Christmas hour goes live on NuMetal Ambience. Nova reads the channel's public uploads feed (no sign-in) and counts a long upload whose title sounds like Christmas: Christmas, Xmas, Noel, Nutcracker, Santa, carol, sleigh and the like. The card shows through December and hides itself the rest of the year.</div>
+    <div class="grid-2" style="margin-top:8px">
+      <input class="inp" id="ldXmasFrom" type="date" aria-label="First day of the streak">
+      <input class="inp" id="ldXmasWord" placeholder="Extra title words" maxlength="60" autocomplete="off" aria-label="Extra title words">
+    </div>
+    <div class="note">Left: the first day of the run (Dec 12 to start). Right: more title words to count, separated by commas.</div>
+    <div class="ldxgrid" id="ldXmasDays"></div>
+    <div class="note" id="ldXmasNote">Tap a day to fix it by hand: tap once to light it, again to turn it off, a third time to let Nova decide. Hand-set days have a gold outline.</div>
+    <div class="sec-label" id="ldFuelSec">⛽ Crew fuel gauge</div>
+    <div class="note">The ring drains through the week and fills back up when Claude Code's weekly limit resets. It runs on the clock, not on your real usage, because Nova can't see your Claude account. If the crew hits the limit early, mark it empty and it stays red until the reset.</div>
+    <div class="ldxgrid" id="ldFuelDay"></div>
+    <div class="grid-2" style="margin-top:8px">
+      <input class="inp" id="ldFuelTime" type="time" aria-label="Reset time">
+      <button class="opt-btn" id="ldFuelOut">🪫 Ran out early</button>
+    </div>
+    <div class="note" id="ldFuelNote">Pick the reset day above and the time on the left (your phone's time). It starts at Sunday 3 PM.</div>
     <div class="sec-label">Pinned links</div>
     <div class="grid-2" id="ldPinGrid"></div>
     <div class="sec-label">Goals &amp; checklists</div>
@@ -1538,6 +1675,8 @@ const DEFAULTS = {
   quality: 'balanced', camera: 'drift', gyro: 'full', persona: 'quirky', face: true, eyes: 'capsule', eye: {}, coreStyle: 'nucleus', touch: 'random', snow: 0, scene: 'neural', layers: Object.assign({}, SCENES.neural.layers)
 };
 const KEY = 'novaApexCfg';
+// Weekly build Dec 13: holiday mode (Santa hat, slow snow, red and green glow), Auto runs Dec 1 to 25
+const HOLIDAY_DEFAULTS = { mode: 'auto', hat: true, snow: true, glow: true, lights: true };
 const KEYS_KEY = 'novaApexKeys';
 const PERSONA = 'You are Nova, a futuristic AI assistant that lives in the user\'s phone wallpaper. Answers are read aloud, so keep them short (1-3 sentences), friendly and confident. No markdown.';
 const KEY_DEFAULTS = { gemini: '', claude: '', geminiModel: 'gemini-2.5-flash', claudeModel: 'claude-haiku-5-5', persona: PERSONA };
@@ -1557,6 +1696,7 @@ function loadCfg() {
   c.caption = Object.assign({}, CAPTION_DEFAULTS, c.caption || {});
   c.voice = Object.assign({}, VOICE_DEFAULTS, c.voice || {});
   c.layers = Object.assign({}, DEFAULTS.layers, c.layers || {});
+  c.holiday = Object.assign({}, HOLIDAY_DEFAULTS, c.holiday || {});
   if (!Array.isArray(c.commands)) c.commands = DEFAULT_COMMANDS.map(x => Object.assign({}, x));
   // Add the snow commands once for people who already had saved commands
   if (!c.snowCmds) {
@@ -3893,6 +4033,118 @@ function drawSnow(k) {
   ctx.globalAlpha = 1;
 }
 
+// ===== Weekly build Dec 13: holiday mode =====
+// Auto runs from Dec 1 through Christmas Day and turns itself off on Dec 26. Only drawing: no sound, mic or alarms.
+let holCache = { t: 0, on: false }, holFlakes = [], holN = -1;
+function holidayOn() {
+  const h = cfg.holiday || HOLIDAY_DEFAULTS;
+  if (h.mode === 'off') return false;
+  if (h.mode === 'on') return true;
+  const now = Date.now();
+  if (now - holCache.t > 30000) { const d = new Date(now); holCache = { t: now, on: d.getMonth() === 11 && d.getDate() <= 25 }; }
+  return holCache.on;
+}
+function holPiece(k) { return holidayOn() && (cfg.holiday || HOLIDAY_DEFAULTS)[k] !== false; }
+// Red and green glows orbit slowly behind the core, with a string of twinkling bulbs around it
+function drawHolidayGlow(t, cx, cy) {
+  const glow = holPiece('glow'), lights = holPiece('lights');
+  if (!glow && !lights) return;
+  const r0 = (26 + level * 14) * cfg.size;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  if (glow) {
+    for (let i = 0; i < 2; i++) {
+      const a = clock * 0.45 + i * Math.PI, px = cx + Math.cos(a) * r0 * 1.25, py = cy + Math.sin(a) * r0 * 0.95;
+      const rr = r0 * (2.6 + Math.sin(clock * 1.1 + i * 2) * 0.3);
+      const g = ctx.createRadialGradient(px, py, 0, px, py, rr);
+      const c = i ? '34,197,94' : '239,68,68', al = 0.36 + Math.sin(clock * 1.7 + i * 1.9) * 0.09;
+      g.addColorStop(0, 'rgba(' + c + ',' + al.toFixed(3) + ')'); g.addColorStop(0.45, 'rgba(' + c + ',' + (al * 0.35).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + c + ',0)');
+      ctx.fillStyle = g; ctx.fillRect(px - rr, py - rr, rr * 2, rr * 2);
+    }
+  }
+  if (lights) {
+    const n = 16, ra = r0 * 2.05, rb = r0 * 1.55, spin = clock * 0.18;
+    // the wire
+    ctx.globalAlpha = 0.22; ctx.strokeStyle = '#bbf7d0'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, ra, rb, 0, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < n; i++) {
+      const a = spin + i / n * Math.PI * 2, x = cx + Math.cos(a) * ra, y = cy + Math.sin(a) * rb;
+      const tw = 0.35 + 0.65 * Math.max(0, Math.sin(clock * 2.6 + i * 1.3));
+      const col = i % 3 === 2 ? '#fde68a' : i % 2 ? '#22c55e' : '#ef4444';
+      ctx.globalAlpha = tw; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10 * tw;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(1.6, 2.6 * cfg.size), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+  }
+  ctx.restore();
+}
+// A floppy Santa hat on top of Nova's core; the tip sways and the pom-pom bobs
+function drawSantaHat(t, cx, cy) {
+  if (!holPiece('hat')) return;
+  const r0 = (26 + Math.sin(phase * 3) * 5 + level * 14) * cfg.size;
+  const ox = (pers.ex || 0) * r0 * 0.12, bw = r0 * 2.05, bh = r0 * 0.36;
+  const sway = Math.sin(clock * 1.3) * 0.06, flop = Math.sin(clock * 1.7) * r0 * 0.12;
+  ctx.save();
+  ctx.translate(cx + ox, cy - r0 * 0.98);
+  ctx.rotate(-0.2 + sway);
+  // the red cone, curling over to the right
+  const tipX = r0 * 1.05 + flop, tipY = -r0 * 1.05 + Math.abs(flop) * 0.3;
+  const g = ctx.createLinearGradient(-bw / 2, 0, bw / 2, -r0 * 1.4);
+  g.addColorStop(0, '#7f1d1d'); g.addColorStop(0.45, '#dc2626'); g.addColorStop(1, '#ef4444');
+  ctx.fillStyle = g; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 14;
+  ctx.beginPath();
+  ctx.moveTo(-bw * 0.46, 0);
+  ctx.bezierCurveTo(-bw * 0.36, -r0 * 1.15, r0 * 0.15, -r0 * 1.75, tipX, tipY);
+  ctx.bezierCurveTo(r0 * 0.45, -r0 * 1.0, bw * 0.4, -r0 * 0.55, bw * 0.46, 0);
+  ctx.closePath(); ctx.fill();
+  // a soft highlight down the left side
+  ctx.shadowBlur = 0; ctx.globalAlpha = 0.25; ctx.strokeStyle = '#fecaca'; ctx.lineWidth = Math.max(1, r0 * 0.06); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-bw * 0.3, -r0 * 0.12); ctx.quadraticCurveTo(-bw * 0.22, -r0 * 0.9, r0 * 0.1, -r0 * 1.3); ctx.stroke();
+  ctx.globalAlpha = 1;
+  // fluffy white brim
+  ctx.fillStyle = '#f8fafc'; ctx.shadowColor = 'rgba(255,255,255,.8)'; ctx.shadowBlur = 10;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); else ctx.ellipse(0, 0, bw / 2, bh / 2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(203,213,225,.55)';
+  for (let i = 0; i < 7; i++) { const x = -bw * 0.42 + i * bw * 0.14; ctx.beginPath(); ctx.arc(x, bh * 0.12 * ((i % 2) ? 1 : -1), bh * 0.16, 0, Math.PI * 2); ctx.fill(); }
+  // pom-pom
+  const pr = r0 * 0.24, py = tipY + Math.sin(clock * 3.4) * r0 * 0.05;
+  ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 16;
+  ctx.beginPath(); ctx.arc(tipX, py, pr, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(203,213,225,.6)';
+  ctx.beginPath(); ctx.arc(tipX + pr * 0.25, py + pr * 0.3, pr * 0.45, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+// Slow, big flakes that drift on their own, separate from the Snow setting
+function drawHolidaySnow(k) {
+  if (!holPiece('snow')) { if (holFlakes.length) holFlakes = []; holN = -1; return; }
+  const n = cfg.quality === 'battery' ? 22 : 40;
+  if (holN !== n || !holFlakes.length) {
+    holN = n; holFlakes = [];
+    for (let i = 0; i < n; i++) holFlakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.6 + Math.random() * 2.6, v: 0.16 + Math.random() * 0.22, sw: Math.random() * 6.3, rot: Math.random() * 6.3, star: Math.random() < 0.35 });
+  }
+  ctx.save();
+  for (const f of holFlakes) {
+    f.sw += 0.012 * k; f.rot += 0.008 * k;
+    f.y += f.v * k; f.x += Math.sin(f.sw) * 0.25 * k;
+    if (f.y > H + 12) { f.y = -12; f.x = Math.random() * W; }
+    if (f.x < -12) f.x = W + 10; else if (f.x > W + 12) f.x = -10;
+    ctx.globalAlpha = 0.5 + 0.35 * Math.sin(f.sw * 1.3);
+    if (f.star) {
+      const L = f.r * 2.4;
+      ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.1; ctx.shadowColor = '#bae6fd'; ctx.shadowBlur = 6;
+      ctx.beginPath();
+      for (let j = 0; j < 3; j++) { const a = f.rot + j * Math.PI / 3; ctx.moveTo(f.x - Math.cos(a) * L, f.y - Math.sin(a) * L); ctx.lineTo(f.x + Math.cos(a) * L, f.y + Math.sin(a) * L); }
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#f8fafc'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 // ===== Full-screen motion layers =====
 let flowPts = [], circuitTraces = [], fwRockets = [], fwSparks = [], bubbleList = [], fireflyList = [];
 let meteorList = [], bolt = null, boltTimer = 0, fireflySprite = null, clock = 0;
@@ -4657,7 +4909,7 @@ function render(dt) {
   if (cfg.sprite !== false) {
     drawArcs(t, k, cx, cy);
     drawEmp(t, cx, cy, k);
-    P(() => { drawIdleGlow(t, cx, cy); drawCore(t, cx, cy); drawCoreInner(t, cx, cy); drawFace(t, cx, cy); });
+    P(() => { drawHolidayGlow(t, cx, cy); drawIdleGlow(t, cx, cy); drawCore(t, cx, cy); drawCoreInner(t, cx, cy); drawFace(t, cx, cy); drawSantaHat(t, cx, cy); });
   }
   ctx.restore();
   // screen-fixed HUD (not moved by the camera)
@@ -4667,6 +4919,7 @@ function render(dt) {
   drawTouch(t, dt);
   drawPersonaFx(t);
   drawSnow(dt);
+  drawHolidaySnow(dt);
   ctx.restore();
 }
 
@@ -4929,6 +5182,8 @@ function updateUI() {
   act('[data-touch]', b => b.dataset.touch === (cfg.touch || 'random'));
   act('[data-persona]', b => b.dataset.persona === (cfg.persona || 'quirky'));
   act('[data-face]', b => (b.dataset.face === '1') === (cfg.face !== false));
+  act('[data-hol-mode]', b => b.dataset.holMode === (cfg.holiday.mode || 'auto'));
+  act('[data-hol-tog]', b => cfg.holiday[b.dataset.holTog] !== false);
   act('[data-eyes]', b => b.dataset.eyes === (cfg.eyes || 'capsule'));
   const EY = eyeCfg();
   act('[data-eye-opt]', b => String(EY[b.dataset.eyeOpt]) === b.dataset.val);
@@ -4970,6 +5225,7 @@ function updateUI() {
   sum('motion', (cfg.camera || 'drift') + ' · gyro ' + (cfg.gyro || 'full'));
   sum('effects', (cfg.touch || 'random') + (cfg.snow ? ' · snow' : ''));
   sum('perf', cfg.quality);
+  sum('holiday', cfg.holiday.mode === 'off' ? 'off' : (holidayOn() ? 'on now' : 'auto · Dec 1–25'));
 }
 
 function showSceneGroup(g) {
@@ -5012,6 +5268,8 @@ function buildUI() {
   document.querySelectorAll('[data-touch]').forEach(b => b.onclick = () => set('touch', b.dataset.touch));
   document.querySelectorAll('[data-persona]').forEach(b => b.onclick = () => set('persona', b.dataset.persona));
   document.querySelectorAll('[data-face]').forEach(b => b.onclick = () => set('face', b.dataset.face === '1'));
+  document.querySelectorAll('[data-hol-mode]').forEach(b => b.onclick = () => { set('holiday', Object.assign({}, cfg.holiday, { mode: b.dataset.holMode })); holCache.t = 0; if (holidayOn()) setMood('happy', 2); });
+  document.querySelectorAll('[data-hol-tog]').forEach(b => b.onclick = () => { const k = b.dataset.holTog; set('holiday', Object.assign({}, cfg.holiday, { [k]: cfg.holiday[k] === false })); });
   const MOOD_PREVIEW = { happy: '😊 Happy', love: '😍 Love', starry: '🤩 Star eyes', surprised: '😮 Surprised', shocked: '😱 Shocked', confused: '😕 Confused',
     suspicious: '🤨 Suspicious', smug: '😏 Smug', sad: '😢 Sad', cry: '😭 Crying', angry: '😠 Grumpy', determined: '😤 Determined',
     nervous: '😅 Nervous', cool: '😎 Cool', dizzy: '😵‍💫 Dizzy', sleepy: '🥱 Sleepy', ko: '😵 KO', scrunch: '😖 Scrunch' };
@@ -5731,8 +5989,8 @@ window.onUpdate = function (type, text) {
 // favorites and looks don't carry your list and miles around.
 const DASH_KEY = 'novaDash', DASH_PX_KEY = 'novaDashPx2';
 // Card order: the default is the order the cards were built in; dash.order holds Colin's own order from DASH
-const LD_ORDER_DEFAULT = ['prompt', 'greet', 'sky', 'shift', 'liam', 'wx', 'goals', 'jarvis', 'money', 'crew', 'beat', 'upl', 'order', 'wrx', 'clock', 'week', 'prices', 'todo', 'watch', 'pc', 'yt', 'areas', 'cap', 'pins', 'vinyl', 'oil', 'goal'];
-const LD_CARD_NAMES = { prompt: 'Typing prompt', greet: 'Welcome card', sky: 'Living sky clock', wx: 'Weather', goals: 'Goals bar', wrx: 'WRX build & fixes', clock: 'Clock card', week: 'Week calendar', prices: 'Crypto prices', todo: "Today's list", watch: 'Crypto watch list', pc: 'Gaming PC setup', yt: 'YouTube pipeline', areas: 'Progress by area', cap: 'Syllabus cap', pins: 'Pinned links', vinyl: 'Obsidian Dominion vinyl', oil: 'WRX oil change', goal: 'Goal / note', shift: 'Shift strip', jarvis: 'OpenJarvis pulse', money: 'Monetization meter', crew: 'Agent crew', order: 'Tell the crew', beat: 'Crew PC heartbeat', upl: "Tonight's upload", liam: "Liam's weekend" };
+const LD_ORDER_DEFAULT = ['prompt', 'greet', 'sky', 'shift', 'liam', 'xmas', 'wx', 'goals', 'jarvis', 'money', 'crew', 'beat', 'upl', 'fuel', 'order', 'wrx', 'clock', 'week', 'prices', 'todo', 'watch', 'pc', 'yt', 'areas', 'cap', 'pins', 'vinyl', 'oil', 'goal'];
+const LD_CARD_NAMES = { prompt: 'Typing prompt', greet: 'Welcome card', sky: 'Living sky clock', wx: 'Weather', goals: 'Goals bar', wrx: 'WRX build & fixes', clock: 'Clock card', week: 'Week calendar', prices: 'Crypto prices', todo: "Today's list", watch: 'Crypto watch list', pc: 'Gaming PC setup', yt: 'YouTube pipeline', areas: 'Progress by area', cap: 'Syllabus cap', pins: 'Pinned links', vinyl: 'Obsidian Dominion vinyl', oil: 'WRX oil change', goal: 'Goal / note', shift: 'Shift strip', jarvis: 'OpenJarvis pulse', money: 'Monetization meter', crew: 'Agent crew', order: 'Tell the crew', beat: 'Crew PC heartbeat', upl: "Tonight's upload", liam: "Liam's weekend", xmas: 'Christmas streak', fuel: 'Crew fuel gauge' };
 function ldOrderList() { const o = (dash.order || []).filter(k => LD_ORDER_DEFAULT.indexOf(k) >= 0); return o.concat(LD_ORDER_DEFAULT.filter(k => o.indexOf(k) < 0)); }
 // Put the built cards in Colin's order; half-width cards that lose their partner go full width
 function ldSortCards(cards) {
@@ -5746,12 +6004,13 @@ function ldSortCards(cards) {
   close();
   return cards;
 }
-const LD_LIVING = { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 };
+const LD_LIVING = { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, xmas: 1, fuel: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 };
 const DASH_DEFAULTS = { motion: 'full', speed: 1, wxCity: 'Walker, Louisiana', wxLat: 30.488, wxLon: -90.862, wxAuto: true, wxV: 0, wxAsked: false, pins: ['a-homebase', 'a-fbo', 'a-career', 'a-tune'], checks: { 'g-tune': 1, 'g-cmc1': 1 }, win: null, ldv: 0, on: false, pos: 'mid', dense: false, gclock: true, lockAnim: true, lockCards: false, lockClock: false, lockDim: 0.3, op: 0.45, blur: 14, rad: 22, coins: 'xrp, hbar', goal: '', todos: [], oil: { now: '', last: '', every: 5000 },
   shiftTheme: true, words: { work: 'Work', off: 'OFF', wknd: 'Weekend' }, jvRepo: 'open-jarvis/OpenJarvis', jvKind: 'all',
   ypp: { subs: '', hours: '', shorts: '', t: 0, ms: 0 }, crewSt: { social: 'wait', zapier: 'off' }, crewOrders: [],
   opsLink: '', statusLink: '', liam: { word: 'Liam', anchor: '2026-12-11', every: 14, len: 3, pick: '' },
-  cards: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, greet: 1, clock: 0, week: 1, prices: 1, todo: 1, oil: 1, goal: 1, prompt: 1, sky: 1, wx: 1, goals: 1, wrx: 1, areas: 0, watch: 0, pc: 0, yt: 0, pins: 0, vinyl: 1, cap: 0 } };
+  xmas: { from: '2026-12-12', word: '', man: {} }, fuel: { day: 0, time: '15:00', out: 0 },
+  cards: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, xmas: 1, fuel: 1, greet: 1, clock: 0, week: 1, prices: 1, todo: 1, oil: 1, goal: 1, prompt: 1, sky: 1, wx: 1, goals: 1, wrx: 1, areas: 0, watch: 0, pc: 0, yt: 0, pins: 0, vinyl: 1, cap: 0 } };
 const COIN_IDS = { xrp: 'ripple', hbar: 'hedera-hashgraph', btc: 'bitcoin', eth: 'ethereum', sol: 'solana', doge: 'dogecoin', ada: 'cardano', xlm: 'stellar', link: 'chainlink', ltc: 'litecoin', dot: 'polkadot', avax: 'avalanche-2', shib: 'shiba-inu', bnb: 'binancecoin', sui: 'sui' };
 const CC_URL = 'https://claude.ai/artifact/8P38KRZjgFbQUCc8vNc6ND';
 const DASH_APPS = ['🌌', '🫧', '🧭', '📺', '🏎️', '🐾'];
@@ -5795,6 +6054,14 @@ function loadDash() {
     if (d.order.length) [['liam', 'shift'], ['beat', 'crew'], ['upl', 'beat']].forEach(([k, after]) => { if (d.order.indexOf(k) >= 0) return; const i = d.order.indexOf(after); d.order.splice(i >= 0 ? i + 1 : d.order.length, 0, k); });
     d.ldv = 4;
   }
+  d.xmas = Object.assign({}, DASH_DEFAULTS.xmas, d.xmas || {}); d.xmas.man = Object.assign({}, d.xmas.man || {});
+  d.fuel = Object.assign({}, DASH_DEFAULTS.fuel, d.fuel || {});
+  // Weekly build Dec 13: with his own card order, the Christmas streak goes under Liam's weekend and the
+  // fuel gauge under tonight's upload, once
+  if ((d.ldv || 0) < 5) {
+    if (d.order.length) [['xmas', 'liam'], ['fuel', 'upl']].forEach(([k, after]) => { if (d.order.indexOf(k) >= 0) return; const i = d.order.indexOf(after); d.order.splice(i >= 0 ? i + 1 : d.order.length, 0, k); });
+    d.ldv = 5;
+  }
   return d;
 }
 let dash = loadDash();
@@ -5830,10 +6097,10 @@ function dashClockHTML() {
 function dashGlassClock() { try { return !!(dash && dash.on && dash.gclock && !isAgent); } catch (e) { return false; } }
 // Keep the cards clear of Nova's clock: move them below (or above) it, and shrink them to fit if needed
 // Cards hidden first when the screen can't fit them all (last in the list goes first)
-const LD_HIDE_ORDER = ['sky', 'shift', 'wx', 'goals', 'jarvis', 'money', 'crew', 'beat', 'upl', 'wrx', 'prices', 'prompt', 'order', 'liam', 'vinyl', 'greet', 'clock', 'week', 'todo', 'oil', 'goal', 'yt', 'pc', 'watch', 'areas', 'cap', 'pins'];
+const LD_HIDE_ORDER = ['sky', 'shift', 'wx', 'goals', 'jarvis', 'money', 'crew', 'beat', 'upl', 'fuel', 'wrx', 'prices', 'prompt', 'order', 'liam', 'xmas', 'vinyl', 'greet', 'clock', 'week', 'todo', 'oil', 'goal', 'yt', 'pc', 'watch', 'areas', 'cap', 'pins'];
 const LD_MIN_SCALE = 0.9;
 function ldCardKey(h) {
-  const M = [['class="dcard ldc ldbeat', 'beat'], ['class="dcard ldc ldupl', 'upl'], ['class="dcard ldc ldliam', 'liam'], ['class="dcard ldc ldmoney', 'money'], ['class="dcard ldc ldcrew', 'crew'], ['class="dcard ldc ldorder', 'order'], ['class="dcard ldc ldshift', 'shift'], ['class="dcard ldc ldjv', 'jarvis'], ['class="ldterm"', 'prompt'], ['class="dgreet"', 'greet'], ['ldsky', 'sky'], ['ldwx', 'wx'], ['>Goals</span>', 'goals'], ['WRX build', 'wrx'], ['id="dashClock"', 'clock'],
+  const M = [['class="dcard ldc ldxmas', 'xmas'], ['class="dcard ldc ldfuel', 'fuel'], ['class="dcard ldc ldbeat', 'beat'], ['class="dcard ldc ldupl', 'upl'], ['class="dcard ldc ldliam', 'liam'], ['class="dcard ldc ldmoney', 'money'], ['class="dcard ldc ldcrew', 'crew'], ['class="dcard ldc ldorder', 'order'], ['class="dcard ldc ldshift', 'shift'], ['class="dcard ldc ldjv', 'jarvis'], ['class="ldterm"', 'prompt'], ['class="dgreet"', 'greet'], ['ldsky', 'sky'], ['ldwx', 'wx'], ['>Goals</span>', 'goals'], ['WRX build', 'wrx'], ['id="dashClock"', 'clock'],
     ['class="dweek"', 'week'], [' price</span>', 'prices'], ['class="dtodo"', 'todo'], ['📈', 'watch'], ['🖥️', 'pc'], ['🎵', 'yt'], ['Progress by area', 'areas'], ['ldcap', 'cap'],
     ['ldpins', 'pins'], ['ldvin', 'vinyl'], ['WRX oil change', 'oil'], ['>Goal</span>', 'goal']];
   const m = M.find(x => h.indexOf(x[0]) >= 0); return m ? m[1] : '';
@@ -5962,9 +6229,9 @@ const LD_PINS = [['a-homebase', '🏠', 'Home Base', 'KbGyM5nYNdaZMzVqiWCrAb'], 
   ['a-tasks', '🗂️', 'Tasks', 'S987Ky37y366xL8QZDc4jF'], ['a-offgrid', '🌾', 'Off-grid', 'X4ukcvaBwPfB383AMzq7Hy'], ['a-blackout', '🔦', 'Blackout kit', '8x7zhTpt8FaFxmc9wfZfoo'], ['a-greymane', '🐺', 'Greymane', 'N12e5AAsF6YKfda3FCK6zw']];
 const LD_SYLLABUS = LD_ART + 'BG8atNYaNc5sLPdqYqvNpJ';
 const LD_PRESETS = {
-  living: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 },
-  classic: { shift: 1, jarvis: 0, money: 1, crew: 0, order: 0, beat: 1, upl: 0, liam: 1, prompt: 0, greet: 1, sky: 0, clock: 0, week: 1, wx: 0, goals: 0, wrx: 0, prices: 1, todo: 1, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 0, cap: 0, oil: 1, goal: 1 },
-  all: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, prompt: 1, greet: 1, sky: 1, clock: 0, week: 1, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 1, watch: 1, pc: 1, yt: 1, areas: 1, pins: 1, vinyl: 1, cap: 1, oil: 1, goal: 1 }
+  living: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, xmas: 1, fuel: 1, prompt: 1, greet: 0, sky: 1, clock: 0, week: 0, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 0, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 1, cap: 0, oil: 0, goal: 0 },
+  classic: { shift: 1, jarvis: 0, money: 1, crew: 0, order: 0, beat: 1, upl: 0, liam: 1, xmas: 1, fuel: 0, prompt: 0, greet: 1, sky: 0, clock: 0, week: 1, wx: 0, goals: 0, wrx: 0, prices: 1, todo: 1, watch: 0, pc: 0, yt: 0, areas: 0, pins: 0, vinyl: 0, cap: 0, oil: 1, goal: 1 },
+  all: { shift: 1, jarvis: 1, money: 1, crew: 1, order: 1, beat: 1, upl: 1, liam: 1, xmas: 1, fuel: 1, prompt: 1, greet: 1, sky: 1, clock: 0, week: 1, wx: 1, goals: 1, wrx: 1, prices: 1, todo: 1, watch: 1, pc: 1, yt: 1, areas: 1, pins: 1, vinyl: 1, cap: 1, oil: 1, goal: 1 }
 };
 let ldStill = false, ldJust = '', ldPrevW = {}, ldSeenWin = (dash.win && dash.win.t) || 0, ldLastMin = -1;
 function ldOpen(u) { if (hasNative('openUrl')) Android.openUrl(u); else window.open(u, '_blank'); }
@@ -6037,6 +6304,7 @@ function ldCardsTop(out, C) {
   }
   if (C.shift) ldShiftCard(out);
   if (C.liam) ldLiamCard(out);
+  if (C.xmas) ldXmasCard(out);
   if (C.wx) {
     const w = readJson(LD_WX_KEY), c = w.data;
     const k = c ? ldWxKind(c.code, c.day) : 'partsun';
@@ -6057,6 +6325,7 @@ function ldCardsTop(out, C) {
   if (C.crew) ldCrewCard(out);
   if (C.beat) ldBeatCard(out);
   if (C.upl) ldUplCard(out);
+  if (C.fuel) ldFuelCard(out);
   if (C.order) ldOrderCard(out);
   if (C.wrx) {
     const fix = ldGroup('fix'), stages = ['build1', 'build2', 'build3'].map(ldGroup), cur = stages.find(g => ldDone(g) < g.items.length);
@@ -6278,6 +6547,7 @@ function ldCardSwitched(k) {
   if (k === 'jarvis') refreshJarvis(true);
   if (k === 'beat' || k === 'upl') { refreshCrewOps(true); refreshYtFeed(true); }
   if (k === 'liam') { if (hasNative('calendarStatus') && ldCalStatus() !== 'granted') ldCalConnect(); else refreshLiam(true); }
+  if (k === 'xmas') refreshYtFeed(true);
 }
 // ===== Weekly build Nov 29: monetization meter, agent crew tile, Tell the crew =====
 const LD_HQ = LD_ART + 'YY82SvHH6UMqu7Kiv7UXrk';
@@ -6602,7 +6872,7 @@ function ldParseFeed(xml) {
   }).filter(Boolean).sort((a, b) => b.at - a.at).slice(0, 15);
 }
 function refreshYtFeed(force) {
-  if (isAgent || !dash.on || !(dash.cards.beat || dash.cards.upl) || ldYtBusy) return;
+  if (isAgent || !dash.on || !(dash.cards.beat || dash.cards.upl || ldXmasWant()) || ldYtBusy) return;
   const c = readJson(LD_YT_KEY);
   if (!force && c.t && Date.now() - c.t < 10 * 60 * 1000) return;
   ldYtBusy = true;
@@ -6612,6 +6882,7 @@ function refreshYtFeed(force) {
     const items = r && r.status === 200 ? ldParseFeed(r.body) : [];
     if (items.length) { o.items = items; o.tOk = Date.now(); o.err = ''; } else o.err = r && r.status ? "YouTube's feed answered " + r.status : "Couldn't reach YouTube";
     try { localStorage.setItem(LD_YT_KEY, JSON.stringify(o)); } catch (x) {}
+    if (items.length) ldXmasMerge(items);
     ldBeatCheck(); renderDash(); renderDashUI();
   }).catch(() => { ldYtBusy = false; });
 }
@@ -6831,6 +7102,223 @@ setInterval(() => {
   if (card && !card.classList.contains('b-' + s)) { ldBeatCheck(); renderDash(); return; }
   document.querySelectorAll('#dash [data-ago]').forEach(b => { b.textContent = ldSince(Date.now() - +b.dataset.ago) + (b.dataset.agosuf || ''); });
 }, 30 * 1000);
+// ===== Weekly build Dec 13: Christmas streak countdown, crew fuel gauge =====
+// Christmas streak: counts down to Dec 25 and lights a green ornament for each day a Christmas hour went live,
+// read from the channel's public uploads feed (the same read the heartbeat uses). Crew fuel gauge: a ring that
+// drains through the week and refills when Claude Code's weekly limit resets. Read-only: nothing is sent
+// anywhere, and nothing here touches the mic, audio, notifications or alarms.
+var LD_XMAS_KEY = 'novaXmas', LD_FUEL_SEEN = 'novaFuelSeen', ldXmasNew = '', ldXmasDayN = -1;
+var LD_XMAS_RX = /christmas|x-?mas|no[eë]l|nutcracker|santa|sleigh|jingle|carol|yule|mistletoe|reindeer|silent night|holly|merry|north pole|🎄|🎅|❄/i;
+function ldXmasSeason(d) { d = d || new Date(); return d.getMonth() === 11; }
+function ldXmasWant() { return !!(dash.cards.xmas && ldXmasSeason()); }
+function ldXmasIs(t) {
+  t = String(t || '');
+  if (LD_XMAS_RX.test(t)) return true;
+  const lo = t.toLowerCase();
+  return String(dash.xmas.word || '').split(',').map(w => w.trim().toLowerCase()).filter(w => w.length > 1).some(w => lo.indexOf(w) >= 0);
+}
+// This year's run: from his start day (Dec 12 to begin with) through Christmas Day
+function ldXmasDays(n) {
+  n = n || new Date();
+  const m = /^\d{4}-(\d\d)-(\d\d)$/.exec(dash.xmas.from || ''), y = n.getFullYear();
+  const d0 = m && +m[1] === 12 ? Math.min(25, Math.max(1, +m[2])) : 12, out = [];
+  for (let d = d0; d <= 25; d++) out.push(new Date(y, 11, d));
+  return out;
+}
+// Fold the latest uploads into the streak. The feed only holds the newest 15 uploads, so lit days are kept here.
+function ldXmasMerge(items) {
+  const X = readJson(LD_XMAS_KEY), yr = String(new Date().getFullYear()), today = ldYmd(new Date());
+  const lit = X.lit = X.lit || {};
+  Object.keys(lit).forEach(k => { if (k.slice(0, 4) !== yr) delete lit[k]; });
+  if (X.cov && X.cov.slice(0, 4) !== yr) X.cov = '';
+  // Every day after the oldest upload in the first read is fully covered by the feed
+  const old = items[items.length - 1];
+  if (old && !X.cov) X.cov = ldYmd(ldDayAt(new Date(old.at), 1));
+  let fresh = '';
+  items.forEach(x => {
+    if (x.sh || !ldXmasIs(x.t)) return;
+    const d = new Date(x.at); if (d.getMonth() !== 11 || d.getDate() > 25 || String(d.getFullYear()) !== yr) return;
+    const k = ldYmd(d); if (lit[k]) return;
+    lit[k] = { t: String(x.t).split('|')[0].trim().slice(0, 80), at: x.at };
+    if (k === today) fresh = k;
+  });
+  try { localStorage.setItem(LD_XMAS_KEY, JSON.stringify(X)); } catch (e) {}
+  if (fresh && !isWall && dash.on && dash.cards.xmas && ldXmasSeason()) {
+    ldXmasNew = fresh;
+    setTimeout(() => { const s = ldXmasState().streak; ldToast("🎄 Tonight's Christmas hour is live" + (s > 1 ? ' · ' + s + '-day streak' : '')); ldSparks(innerWidth / 2, innerHeight * 0.36, 30); }, 500);
+    setTimeout(() => { ldXmasNew = ''; }, 5000);
+  }
+}
+function ldXmasState(n) {
+  n = n || new Date();
+  const X = readJson(LD_XMAS_KEY), lit = X.lit || {}, man = dash.xmas.man || {}, today = ldYmd(n);
+  const days = ldXmasDays(n).map(d => {
+    const k = ldYmd(d), mv = man[k];
+    let s;
+    if (mv === 1 || (mv !== 0 && lit[k])) s = 'lit';
+    else if (k > today) s = 'fut';
+    else if (k === today) s = 'today';
+    else if (mv === 0 || (X.cov && k >= X.cov)) s = 'miss';
+    else s = 'unk';
+    return { d: d, k: k, s: s, man: mv === 0 || mv === 1, info: lit[k] };
+  });
+  // The streak counts back from today, or from yesterday while tonight's hour is still to come
+  let i = days.length - 1; while (i >= 0 && days[i].k > today) i--;
+  if (i >= 0 && days[i].k === today && days[i].s !== 'lit') i--;
+  let streak = 0; for (; i >= 0 && days[i].s === 'lit'; i--) streak++;
+  const lits = days.filter(x => x.s === 'lit');
+  return { days: days, streak: streak, litN: lits.length, last: lits.filter(x => x.info).pop(), feed: readJson(LD_YT_KEY) };
+}
+function ldHms(ms) { const s = Math.max(0, Math.floor(ms / 1000)), p = v => String(v).padStart(2, '0'); return p(Math.floor(s % 86400 / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60); }
+var LD_XMAS_TREE = '<svg viewBox="0 0 56 62" aria-hidden="true"><defs><linearGradient id="ldXmasTree" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#166534"/></linearGradient></defs>' +
+  '<rect x="24" y="52" width="8" height="8" rx="1.5" fill="#92400e"/>' +
+  '<g class="tr"><path d="M28 9 L39 23 H33 L45 37 H37 L51 53 H5 L19 37 H11 L23 23 H17 Z"/>' +
+  [[24, 20, '#ef4444'], [33, 29, '#fde68a'], [20, 33, '#22c55e'], [30, 41, '#ef4444'], [17, 47, '#fde68a'], [40, 47, '#22c55e'], [26, 49, '#ef4444'], [37, 36, '#fde68a']].map((b, j) =>
+    '<circle class="bl" cx="' + b[0] + '" cy="' + b[1] + '" r="2" fill="' + b[2] + '" style="--j:' + j + ';filter:drop-shadow(0 0 2px ' + b[2] + ')"/>').join('') + '</g>' +
+  '<path class="st" d="M28 1.5 L29.6 5.4 L33.8 5.6 L30.6 8.2 L31.7 12.3 L28 10 L24.3 12.3 L25.4 8.2 L22.2 5.6 L26.4 5.4 Z"/></svg>';
+function ldXmasCard(out) {
+  const n = new Date(); if (!ldXmasSeason(n)) return;
+  const S = ldXmasState(n), N = S.days.length, xmas = new Date(n.getFullYear(), 11, 25), day = n.getDate();
+  let sky = '';
+  for (let i = 0; i < 10; i++) sky += '<b style="left:' + ((i * 41 + 7) % 97) + '%;--s:' + (2 + (i * 7) % 4) + 'px;--d:' + (7 + (i * 5) % 7) + 's;--dl:' + (-(i * 1.3)).toFixed(1) + 's;--x:' + (((i * 17) % 30) - 15) + 'px"></b>';
+  let h = '<div class="dcard ldc ldxmas' + (isWall ? '"' : ' ldtap" data-ldact="xmas"') + '><div class="xsky">' + sky + '</div>' +
+    '<div class="dhead"><span class="dlbl">🎄 Christmas streak · NuMetal</span><span class="xchip' + (S.streak >= 3 ? ' hot' : '') + '">' + (S.streak ? '🔥 ' + S.streak + '-day streak' : S.litN + ' of ' + N + ' lit') + '</span></div>' +
+    '<div class="xwrap"><div class="xtree">' + LD_XMAS_TREE + '</div><div class="xcd">';
+  if (day === 25) h += '<div class="xmerry">Merry Christmas, Colin</div><small><b>' + S.litN + '</b> of ' + N + ' Christmas hours went live 🎁</small>';
+  else if (day > 25) h += '<div class="xmerry">That\'s a wrap 🎁</div><small><b>' + S.litN + '</b> of ' + N + ' Christmas hours went live</small>';
+  else {
+    const ms = xmas - n, dd = Math.floor(ms / 864e5);
+    if (dd < 1) h += '<div class="big"><b id="ldXmasD">' + Math.floor(ms / 36e5) + '</b><span>hours till<br>Christmas 🎅</span></div><small>Christmas Eve · <b id="ldXmasCd" data-t="' + xmas.getTime() + '">' + ldHms(ms) + '</b></small>';
+    else h += '<div class="big"><b id="ldXmasD">' + dd + '</b><span>' + (dd === 1 ? 'day' : 'days') + ' till<br>Christmas</span></div><small>+ <b id="ldXmasCd" data-t="' + xmas.getTime() + '">' + ldHms(ms) + '</b> on the clock</small>';
+  }
+  h += '</div></div>';
+  // the garland: one ornament per day of the run, swinging and glowing once its hour went live
+  let path = 'M0 3';
+  for (let i = 0; i < N; i++) { const x = (i + 0.5) / N * 100, px = i ? (i - 0.5) / N * 100 : 0; path += (i ? ' Q' + ((px + x) / 2).toFixed(2) + ' 10 ' : ' L') + x.toFixed(2) + ' 3'; }
+  path += ' L100 3';
+  h += '<div class="xorn"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="' + path + '"/></svg>' +
+    S.days.map((x, i) => '<span class="o ' + x.s + (x.k === ldXmasNew ? ' new' : '') + '" style="--j:' + i + ';--h:' + (i % 2 ? 9 : 5) + 'px"><i></i><em>' + x.d.getDate() + '</em></span>').join('') + '</div>';
+  const F = S.feed, tonight = S.days.find(x => x.s === 'today');
+  let ft = '<b>' + S.litN + '</b> of ' + N + ' lit';
+  if (S.last) ft += ' · last: ' + dashEsc(S.last.info.t) + ' (' + ldClock(S.last.info.at) + ')';
+  else if (!F.tOk) ft += ' · reading your channel…';
+  if (tonight && day <= 25) ft += ' · tonight\'s still to come';
+  out.push(h + '<div class="xft">' + ft + '</div></div>');
+}
+function ldXmasTap(el) {
+  const n = new Date(), S = ldXmasState(n), r = el.getBoundingClientRect(), dd = Math.ceil((new Date(n.getFullYear(), 11, 25) - n) / 864e5);
+  ldToast(n.getDate() >= 25 ? '🎄 ' + S.litN + ' Christmas hours went live this season' : '🎄 ' + dd + (dd === 1 ? ' day' : ' days') + ' till Christmas · ' + (S.streak ? S.streak + '-day streak' : S.litN + ' lit so far'));
+  ldSparks(r.left + r.width / 2, r.top + r.height / 2, 28);
+  refreshYtFeed(true);
+}
+
+// Crew fuel gauge: Claude Code's weekly limit resets on a set day and time (Sunday 3 PM to start with).
+// The gauge runs on the clock, since Nova can't see his Claude account; "Ran out early" holds it at empty until the reset.
+function ldFuelMins() { const m = /^(\d{1,2}):(\d\d)/.exec(String(dash.fuel.time || '')); return m ? Math.min(23, +m[1]) * 60 + Math.min(59, +m[2]) : 15 * 60; }
+function ldFuelCycle(now) {
+  now = now || Date.now();
+  const day = Math.max(0, Math.min(6, Math.round(+dash.fuel.day) || 0)), mm = ldFuelMins(), d = new Date(now);
+  d.setHours(Math.floor(mm / 60), mm % 60, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() - day + 7) % 7));
+  if (d.getTime() > now) d.setDate(d.getDate() - 7);
+  const nx = new Date(d.getTime()); nx.setDate(nx.getDate() + 7);
+  const start = d.getTime(), next = nx.getTime(), out = (+dash.fuel.out || 0) >= start;
+  const pct = out ? 0 : Math.max(0, Math.min(100, (next - now) / (next - start) * 100));
+  return { start: start, next: next, pct: pct, out: out, st: out ? 'out' : pct < 15 ? 'crit' : pct < 40 ? 'low' : 'ok' };
+}
+function ldFuelWhen(t) { return new Date(t).toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + ldSlotName(t); }
+var LD_FUEL_WAVE = 'M0 2 Q12.5 -3 25 2 T50 2 T75 2 T100 2 T125 2 T150 2 V100 H0 Z', LD_FUEL_WAVE2 = 'M0 3 Q12.5 8 25 3 T50 3 T75 3 T100 3 T125 3 T150 3 V100 H0 Z';
+function ldFuelCard(out) {
+  const F = ldFuelCycle(), now = Date.now(), pc = Math.round(F.pct), y = (17 + (1 - F.pct / 100) * 66).toFixed(1), when = ldFuelWhen(F.next);
+  const DAY = 864e5, pills = Array.from({ length: 7 }, (_, i) => {
+    const s0 = F.start + i * DAY, cls = now >= s0 + DAY ? 'used' : now >= s0 ? 'now' : '';
+    return '<span class="' + cls + '"><i></i>' + new Date(s0).toLocaleDateString('en-US', { weekday: 'narrow' }) + '</span>';
+  }).join('');
+  const sub = F.out ? "Marked empty. The crew's Claude Code builds wait for the reset."
+    : F.st === 'crit' ? 'Last stretch before the weekly reset'
+    : F.st === 'low' ? 'Past the middle of the crew\'s week'
+    : 'Claude Code\'s weekly limit resets ' + when;
+  let bub = '';
+  if (pc > 8) [[38, 2, '2.8s', '0s'], [50, 1.6, '3.4s', '-1.2s'], [61, 2.2, '3s', '-2.1s'], [45, 1.4, '3.8s', '-.6s']].forEach(b => { bub += '<circle class="bub" cx="' + b[0] + '" cy="80" r="' + b[1] + '" style="--d:' + b[2] + ';--dl:' + b[3] + '"/>'; });
+  out.push('<div class="dcard ldc ldfuel f-' + F.st + (isWall ? '"' : ' ldtap" data-ldact="fuel"') + '><div class="dhead"><span class="dlbl">⛽ Crew fuel · Claude Code</span><span class="fchip">⟳ ' + when + '</span></div>' +
+    '<div class="fwrap"><div class="fring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="ldFuelClip"><circle cx="50" cy="50" r="33"/></clipPath></defs>' +
+    '<circle class="tr" cx="50" cy="50" r="42"/><circle class="tk" cx="50" cy="50" r="42" pathLength="100"/>' +
+    '<circle class="arc" cx="50" cy="50" r="42" pathLength="100" style="--to:' + F.pct.toFixed(1) + '"/>' +
+    (pc > 0 ? '<g class="orb" style="--to:' + F.pct.toFixed(1) + '"><circle cx="50" cy="8" r="3.4"/></g>' : '') +
+    '<circle class="tank" cx="50" cy="50" r="33"/>' +
+    '<g clip-path="url(#ldFuelClip)"><g transform="translate(0 ' + y + ')"><path class="wv w2" d="' + LD_FUEL_WAVE2 + '"/><path class="wv" d="' + LD_FUEL_WAVE + '"/></g>' + bub + '</g></svg>' +
+    '<div class="mid"><b>' + (F.out ? 'EMPTY' : pc + '%') + '</b><small>' + (F.out ? 'until reset' : 'of the week') + '</small></div></div>' +
+    '<div class="ftx"><div class="fmain">' + (F.out ? 'Refuels in' : 'Refills in') + '<b id="ldFuelCd" data-t="' + F.next + '">' + ldDur(F.next - now) + '</b></div>' +
+    '<div class="fsub">' + sub + '</div><div class="fdays">' + pills + '</div></div></div></div>');
+}
+function ldFuelTap(el) {
+  const F = ldFuelCycle(), r = el.getBoundingClientRect();
+  ldToast(F.out ? '🪫 Marked empty until ' + ldFuelWhen(F.next) : '⛽ ' + Math.round(F.pct) + '% of the week left · refills ' + ldFuelWhen(F.next));
+  ldSparks(r.left + r.width / 2, r.top + r.height / 2, 20);
+}
+// Countdowns tick every second; the gauge refills itself at the reset and the Christmas card turns over at midnight
+function ldTickDec13() {
+  if (paused || isAgent || !dash.on) return;
+  const now = Date.now();
+  const x = $('ldXmasCd');
+  if (x) {
+    const ms = +x.dataset.t - now, dd = Math.floor(ms / 864e5), dEl = $('ldXmasD');
+    if (ms <= 0 || (dEl && dd >= 1 && String(dd) !== dEl.textContent)) { renderDash(); return; }
+    x.textContent = ldHms(ms);
+    if (dEl && dd < 1) dEl.textContent = String(Math.floor(ms / 36e5));
+  }
+  if (dash.cards.fuel) {
+    const F = ldFuelCycle(now), seen = +localStorage.getItem(LD_FUEL_SEEN) || 0;
+    if (seen !== F.start) {
+      try { localStorage.setItem(LD_FUEL_SEEN, String(F.start)); } catch (e) {}
+      if (seen && F.start > seen) {
+        if (!isWall) { ldToast("⛽ Crew refueled: Claude Code's weekly limit just reset"); ldSparks(innerWidth / 2, innerHeight * 0.4, 32); }
+        renderDash(); return;
+      }
+    }
+    const f = $('ldFuelCd');
+    if (f) {
+      f.textContent = ldDur(+f.dataset.t - now);
+      const card = f.closest('.ldfuel'); if (card && !card.classList.contains('f-' + F.st)) renderDash();
+    }
+  }
+}
+setInterval(ldTickDec13, 1000);
+// The ring and the day dots move slowly, so the card is redrawn every 5 minutes
+setInterval(() => { if (!paused && !isAgent && dash.on && dash.cards.fuel && $('ldFuelCd')) renderDash(); }, 5 * 60 * 1000);
+var LD_WDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function ldBuildDec13UI() {
+  if (!$('ldXmasFrom')) return;
+  $('ldXmasFrom').onchange = e => { const v = e.target.value; dash.xmas.from = /^\d{4}-12-(0[1-9]|1\d|2[0-5])$/.test(v) ? v : DASH_DEFAULTS.xmas.from; saveDash(); };
+  $('ldXmasWord').onchange = e => { dash.xmas.word = e.target.value.trim().slice(0, 60); saveDash(); refreshYtFeed(true); };
+  $('ldXmasDays').onclick = e => {
+    const b = e.target.closest('[data-xd]'); if (!b) return;
+    const k = b.dataset.xd, mv = dash.xmas.man[k];
+    if (mv === undefined) dash.xmas.man[k] = 1; else if (mv === 1) dash.xmas.man[k] = 0; else delete dash.xmas.man[k];
+    const nv = dash.xmas.man[k], d = +k.slice(8);
+    saveDash();
+    ldToast(nv === 1 ? '🟢 Dec ' + d + ' lit by hand' : nv === 0 ? '⚫ Dec ' + d + ' off by hand' : '↻ Dec ' + d + ' back to automatic');
+  };
+  $('ldFuelDay').onclick = e => { const b = e.target.closest('[data-fd]'); if (!b) return; dash.fuel.day = +b.dataset.fd; saveDash(); ldToast('⛽ Resets on ' + LD_WDAYS[dash.fuel.day] + 's'); };
+  $('ldFuelTime').onchange = e => { dash.fuel.time = /^\d{1,2}:\d\d/.test(e.target.value) ? e.target.value : '15:00'; saveDash(); };
+  $('ldFuelOut').onclick = () => {
+    const F = ldFuelCycle();
+    if (F.out) { dash.fuel.out = 0; saveDash(); ldToast('⛽ Back on the clock'); }
+    else { dash.fuel.out = Date.now(); saveDash(); ldToast('🪫 Marked empty until ' + ldFuelWhen(F.next)); }
+  };
+}
+function ldRenderDec13UI() {
+  if (!$('ldXmasFrom')) return;
+  [['ldXmasFrom', dash.xmas.from], ['ldXmasWord', dash.xmas.word], ['ldFuelTime', dash.fuel.time]].forEach(([id, v]) => { if (document.activeElement !== $(id)) $(id).value = v || ''; });
+  const S = ldXmasState();
+  $('ldXmasDays').innerHTML = S.days.map(x => '<button class="' + (x.s === 'lit' ? 'lit' : x.s === 'fut' ? 'fut' : '') + (x.man ? ' man' : '') + '" data-xd="' + x.k + '">' + x.d.getDate() +
+    '<em>' + ({ lit: 'lit', today: 'tonight', miss: 'missed', unk: '?', fut: 'soon' })[x.s] + '</em></button>').join('');
+  const F = ldFuelCycle();
+  $('ldFuelDay').innerHTML = LD_WDAYS.map((w, i) => '<button class="' + (i === (+dash.fuel.day || 0) ? 'lit' : '') + '" data-fd="' + i + '">' + w + '</button>').join('');
+  $('ldFuelOut').textContent = F.out ? '⛽ Not empty after all' : '🪫 Ran out early';
+  $('ldFuelOut').classList.toggle('act', F.out);
+  $('ldFuelNote').textContent = 'Resets ' + LD_WDAYS[+dash.fuel.day || 0] + ' at ' + ldSlotName(F.next) + ' (your phone\'s time). Next refill: ' + ldFuelWhen(F.next) + '. ' + (F.out ? 'Marked empty for now.' : Math.round(F.pct) + '% of the week left.');
+}
 function ldBuildWeeklyUI() {
   const save = () => { dash.opsLink = $('ldOpsLink').value.trim(); dash.statusLink = $('ldStatusLink').value.trim(); saveDash(); refreshCrewOps(true); };
   $('ldOpsLink').onchange = save; $('ldStatusLink').onchange = save;
@@ -7026,6 +7514,8 @@ document.addEventListener('click', e => {
   if (el.dataset.ldact === 'opsset') { ldOpenDashSec('ldCrewDataSec'); return; }
   if (el.dataset.ldact === 'liamset') { ldOpenDashSec('ldLiamSec'); return; }
   if (el.dataset.ldact === 'liam') { ldLiamTap(el); return; }
+  if (el.dataset.ldact === 'xmas') { ldXmasTap(el); return; }
+  if (el.dataset.ldact === 'fuel') { ldFuelTap(el); return; }
   if (el.dataset.ldact === 'beat') { ldOpen(LD_HQ); return; }
   if (el.dataset.ldact === 'crew' || el.dataset.ldact === 'crewmic') { ldCrewOpen(null, el.dataset.ldact === 'crewmic'); return; }
   if (el.dataset.ldjv) ldJvMarkSeen();
@@ -7087,6 +7577,7 @@ function ldRenderUI() {
   ldRenderShiftUI();
   ldRenderCrewUI();
   ldRenderWeeklyUI();
+  ldRenderDec13UI();
   const act = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.classList.toggle('act', fn(b)));
   act('[data-ld-motion]', b => b.dataset.ldMotion === dash.motion);
   act('[data-ld-pin]', b => dash.pins.indexOf(b.dataset.ldPin) >= 0);
@@ -7111,6 +7602,7 @@ function ldBuildUI() {
   ldBuildShiftUI();
   ldBuildCrewUI();
   ldBuildWeeklyUI();
+  ldBuildDec13UI();
   $('ldPinGrid').innerHTML = LD_PINS.map(p => '<button class="opt-btn" data-ld-pin="' + p[0] + '">' + p[1] + ' ' + dashEsc(p[2]) + '</button>').join('');
   document.querySelectorAll('[data-ld-pin]').forEach(b => b.onclick = () => { const k = b.dataset.ldPin, i = dash.pins.indexOf(k); if (i >= 0) dash.pins.splice(i, 1); else dash.pins.push(k); saveDash(); });
 }
