@@ -2,6 +2,9 @@ name: Build Nova Apex Studio APK
 
 on:
   push:
+    branches:
+      - main
+      - 'claude/**'
   workflow_dispatch:
 
 permissions:
@@ -14,6 +17,8 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -50,12 +55,34 @@ jobs:
           path: NovaApex.apk
           if-no-files-found: error
 
-      # Builds from main become a release; the app checks the latest release for updates
+      # No merge needed: a successful build pushed to main or to any claude/ branch becomes the
+      # newest "Nova Apex build N" release, and the app installs it by itself. Two safety checks:
+      # a commit message with [no release] is built but not shipped, and a branch that doesn't
+      # contain the current release is not shipped, so a build can never drop last week's features.
+      - name: Decide whether to publish
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          publish=true
+          case "$MSG" in *"[no release]"*) publish=false; echo "::notice::[no release] in the commit message, so this build is not published." ;; esac
+          latest=$(gh api "repos/${{ github.repository }}/releases/latest" --jq .tag_name 2>/dev/null || true)
+          if [ "$publish" = true ] && [ -n "$latest" ]; then
+            git fetch --tags --force --quiet origin
+            if git rev-parse -q --verify "refs/tags/$latest" >/dev/null && ! git merge-base --is-ancestor "$latest" "$GITHUB_SHA"; then
+              publish=false
+              echo "::warning::This commit doesn't contain $latest, the build on Colin's phone. Start from that tag (git checkout -B <branch> $latest) so nothing is lost."
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
       - name: Publish release
-        if: github.ref == 'refs/heads/main'
+        if: steps.gate.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
           name: Nova Apex build ${{ github.run_number }}
           body: ${{ github.event.head_commit.message }}
           files: NovaApex.apk
